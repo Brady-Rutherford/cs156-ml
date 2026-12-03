@@ -1,0 +1,9 @@
+comparison,first_minus_second,scope,answers,mean_difference,ci95_low,ci95_high,first_better_share,source
+"B vs A, SFT",SFT-B minus SFT-A,all answers,986,-0.0143,-0.0185,-0.0099,0.57,"runs/perrow-7b.jsonl; 2,000 resamples of whole classes"
+"B vs A, SFT",SFT-B minus SFT-A,spoken,618,-0.0286,-0.0339,-0.0229,0.678,"runs/perrow-7b.jsonl; 2,000 resamples of whole classes"
+"B vs A, SFT+DPO",SFT+DPO-B minus SFT+DPO-A,all answers,986,-0.0125,-0.0172,-0.0075,0.539,"runs/perrow-7b.jsonl; 2,000 resamples of whole classes"
+"B vs A, SFT+DPO",SFT+DPO-B minus SFT+DPO-A,spoken,618,-0.0291,-0.0347,-0.0231,0.652,"runs/perrow-7b.jsonl; 2,000 resamples of whole classes"
+"DPO vs SFT, variant A",SFT+DPO-A minus SFT-A,all answers,986,0.0119,0.0108,0.0129,0.134,"runs/perrow-7b.jsonl; 2,000 resamples of whole classes"
+"DPO vs SFT, variant A",SFT+DPO-A minus SFT-A,spoken,618,0.0141,0.0128,0.0154,0.117,"runs/perrow-7b.jsonl; 2,000 resamples of whole classes"
+"DPO vs SFT, variant B",SFT+DPO-B minus SFT-B,all answers,986,0.0137,0.0128,0.0145,0.079,"runs/perrow-7b.jsonl; 2,000 resamples of whole classes"
+"DPO vs SFT, variant B",SFT+DPO-B minus SFT-B,spoken,618,0.0135,0.0127,0.0144,0.07,"runs/perrow-7b.jsonl; 2,000 resamples of whole classes"

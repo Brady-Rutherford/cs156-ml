@@ -1,0 +1,17 @@
+what,value,source,recomputed
+"word-mix distance to me, SFT-A (lower = closer)",31.7,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+"word-mix distance to me, SFT-B",30.0,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+"word-mix distance to me, DPO-A",30.7,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+"word-mix distance to me, DPO-B",27.8,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+blind picks won by DPO-B,11 of 16,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+blind picks won by SFT-B against DPO-B,2 of 7,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+blind picks won by DPO-A against DPO-B,3 of 9,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+8-bit copy on the Mac: loss on 300 held-out spoken answers,2.6701,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+full model on the same 300 answers,2.6701,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+"8-bit minus full, per token (95% -0.0006 to +0.0004)",-0.0001,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+grade model: Spearman with professors' grades (152 answers),0.24,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+content words shared with my real answer,6.7%,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+content words shared with an unrelated answer of mine,1.7%,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+answers closer in meaning to my real answer than to an unrelated one,80%,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+B makes the median held-out answer about this many times more likely than A,1.9,private write-up 'Minerva-GPT: how the model was built' (3 Nov 2026),False
+context-test blind picks so far (full / window / tail),2 / 2 / 0 of 4 screens,brady-gpt/NEXT_SESSION.md,False

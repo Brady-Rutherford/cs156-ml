@@ -1,0 +1,19 @@
+% Shared preamble of the math visuals (math_*.tex). Each is a standalone page, 6.5 in wide.
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns,fit,backgrounds}
+\input{palette.tex}
+\tikzset{
+  every picture/.style={line cap=round,line join=round},
+  flow/.style={-{Stealth[length=5pt,width=4pt]},line width=0.7pt,draw=cInkTwo},
+  box/.style={draw=#1,fill=#1!12,line width=0.8pt,rounded corners=2pt,inner sep=4pt,align=center},
+  tok/.style={draw=#1,fill=#1!14,line width=0.6pt,rounded corners=1.5pt,inner xsep=3.2pt,inner ysep=2.6pt,
+              font=\ttfamily\footnotesize,text=cInk,minimum height=14pt,text height=1.55ex,text depth=0.45ex},
+  note/.style={font=\footnotesize,text=cInkTwo,align=left},
+  lab/.style={font=\footnotesize,text=cInk,align=center},
+  keydot/.style={circle,fill=#1,inner sep=0pt,minimum size=5.5pt},
+}
+\newcommand{\keyitem}[2]{\tikz[baseline=-0.6ex]\node[keydot=#1]{};\,{\footnotesize\color{cInk}#2}}
+\newcommand{\figwidth}{16.2cm}

@@ -1,0 +1,48 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,-6.35) rectangle (\figwidth,3.35);
+  % ---------------- the sequence ----------------
+  \node[tok=cPrompt,anchor=west] (p1) at (0.3,1.6) {Professor:};
+  \node[tok=cPrompt,anchor=west] (p2) at ($(p1.east)+(0.07,0)$) {why};
+  \node[tok=cPrompt,anchor=west] (p3) at ($(p2.east)+(0.07,0)$) {did};
+  \node[tok=cPrompt,anchor=west] (p4) at ($(p3.east)+(0.07,0)$) {it};
+  \node[tok=cPrompt,anchor=west] (p5) at ($(p4.east)+(0.07,0)$) {overfit};
+  \node[tok=cPrompt,anchor=west] (p6) at ($(p5.east)+(0.07,0)$) {?};
+  \node[tok=cMine,anchor=west] (a1) at ($(p6.east)+(0.5,0)$) {So};
+  \node[tok=cMine,anchor=west] (a2) at ($(a1.east)+(0.07,0)$) {I};
+  \node[tok=cMine,anchor=west] (a3) at ($(a2.east)+(0.07,0)$) {think};
+  \node[tok=cMine,anchor=west] (a4) at ($(a3.east)+(0.07,0)$) {the};
+  \node[tok=cMine,anchor=west] (a5) at ($(a4.east)+(0.07,0)$) {trees};
+  \node[tok=cMine,anchor=west] (a6) at ($(a5.east)+(0.07,0)$) {memorised};
+  \node[tok=cMine,anchor=west] (a7) at ($(a6.east)+(0.07,0)$) {<end>};
+  \draw[decorate,decoration={brace,amplitude=4pt},draw=cPrompt,line width=0.7pt] ($(p1.north west)+(0,0.12)$) -- ($(p6.north east)+(0,0.12)$)
+        node[midway,above=5pt,lab,text=cPrompt,align=center] {$x$: the prompt (class context, the ask)\\[-1pt]{\footnotesize read by the model, never scored}};
+  \draw[decorate,decoration={brace,amplitude=4pt},draw=cMine,line width=0.7pt] ($(a1.north west)+(0,0.12)$) -- ($(a7.north east)+(0,0.12)$)
+        node[midway,above=5pt,lab,text=cMine,align=center] {$y = (y_1, \dots, y_T)$: what I really said, then end-of-text\\[-1pt]{\footnotesize every one of these tokens is scored}};
+  % ---------------- the per-token costs ----------------
+  \foreach \n/\v in {a1/1.9, a2/0.6, a3/0.9, a4/1.4, a5/3.1, a6/2.7, a7/0.4}{
+    \fill[cProb!40] ($(\n.south)+(-0.22,-0.18)$) rectangle ++(0.44,{-0.42*\v});
+    \node[font=\scriptsize,text=cProb,anchor=north] at ($(\n.south)+(0,{-0.2-0.42*\v})$) {\v};
+  }
+  \foreach \n in {p1,p2,p3,p4,p5,p6}{
+    \draw[draw=cMuted,line width=0.5pt,dash pattern=on 1.5pt off 1.5pt] ($(\n.south)+(-0.22,-0.18)$) -- ++(0.44,0);
+  }
+  \node[note,text=cMuted,anchor=north] at ($(p1.south)!0.5!(p6.south)+(0,-0.26)$) {no cost is counted here};
+  \node[note,text=cProb,anchor=north west,align=left,text width=5.3cm] at (0.3,0.62) {each bar: $-\log p_\theta(y_t \mid x, y_{<t})$ at one of my tokens: small where the model expected my word, large where it did not};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},draw=cProb,line width=0.7pt] ($(a1.south west)+(0,-2.0)$) -- ($(a7.south east)+(0,-2.0)$)
+        node[midway,below=5pt,lab,text=cProb] {the loss is the average of these bars: here $(1.9 + 0.6 + 0.9 + 1.4 + 3.1 + 2.7 + 0.4)/7 = 1.57$};
+  % ---------------- equation ----------------
+  \node[anchor=north,align=center] at (0.5*\figwidth,-2.55) {%
+    $\displaystyle \cm{cProb}{\mathcal{L}_\text{SFT}}(\cm{cPolicy}{\theta}) \;=\; -\,\frac{1}{\sum_{i \in \mathcal{B}} T_i}\;
+      \sum_{i \in \mathcal{B}} \; \sum_{t=1}^{T_i} \; \cm{cProb}{\log p}_{\cm{cPolicy}{\theta}}\!\left( \cm{cMine}{y_{i,t}} \;\middle|\; \cm{cPrompt}{x_i},\; \cm{cMine}{y_{i,<t}} \right)$};
+  \node[anchor=north,align=center,font=\footnotesize,text=cInk,text width=15.6cm] at (0.5*\figwidth,-3.95) {%
+    $\mathcal{B}$: the 32 examples of one step; $T_i$: the number of tokens in my answer $i$. The sums run over \cm{cMine}{my answer's positions only}.
+    \cm{cPolicy}{$\theta$} is the model being trained: the frozen pretrained weights plus the LoRA matrices, which are the only numbers that move.
+    A loss of 2.6 means $e^{2.6} \approx 13.5$: at each of my tokens the model is as unsure as a fair choice among about 13 of its 100{,}278.};
+  \node[anchor=north] at (0.5*\figwidth,-5.65) {%
+    \keyitem{cPrompt}{prompt tokens (inputs only)}\quad \keyitem{cMine}{my answer's tokens (scored)}\quad
+    \keyitem{cProb}{log-probability / loss}\quad \keyitem{cPolicy}{the model being trained}};
+\end{tikzpicture}
+\end{document}

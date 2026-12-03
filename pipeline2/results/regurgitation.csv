@@ -1,0 +1,6 @@
+step,answers_repeating_others,answers_checked,quoting_own_prompt_not_counted,source
+regurgitation: does either model repeat someone else's words?,0,3960,,runs/pod-20261031-2345.log
+[1b] regurgitation: does either model repeat someone else's words?,1,3944,,runs/pod-20261101-2013.log
+[1b] regurgitation,0,3944,,runs/pod-20261101-2013.log
+[7b] regurgitation: does either model repeat someone else's words?,2,3944,,runs/pod-20261101-2013.log
+[7b] regurgitation [dpobest],0,3944,1,runs/pod-20261101-2013.log

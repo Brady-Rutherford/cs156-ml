@@ -1,0 +1,17 @@
+run,size,variant,stage,tag,session,started,superseded,why,train_rows,val_rows,steps,minutes,tokens_per_s,train_seconds,mean_train_loss,kept_checkpoint_val_loss,trainable_params,all_params,spin_pairs,spin_skipped_cut_off,spin_skipped_length,gold_pairs,auto_pairs,train_logs,evals,source
+1B SFT A (no class context),1B,A,SFT,no class context,31 Oct (session 1),21:59:22,True,redone on 1 Nov with class context in every prompt,8982,990,281,6.3,8541,377.7,2.668,2.746,12058624,1496975360,,,,,,56,6,runs/pod-20261031-2345.log
+1B SFT B (no class context),1B,B,SFT,no class context,31 Oct (session 1),22:06:22,True,redone on 1 Nov with class context in every prompt,24570,5470,768,26.5,5309,1589.0,2.739,2.794,12058624,1496975360,,,,,,153,16,runs/pod-20261031-2345.log
+1B SFT A (class context),1B,A,SFT,class context,1 Nov (session 2),11:31:38,False,,8913,986,279,6.7,19115,403.1,2.631,2.694,12058624,1496975360,,,,,,55,6,runs/pod-20261101-2013.log
+1B DPO A (plain SPIN),1B,A,DPO,plain SPIN,1 Nov (session 2),11:41:48,True,answers ran to the length limit,,,,,,441.2,0.2828,,,,2641,,,0,0,33,0,runs/pod-20261101-2013.log
+1B SFT B (class context),1B,B,SFT,class context,1 Nov (session 2),11:56:26,False,,24501,5466,766,27.6,10716,1654.0,2.717,2.772,12058624,1496975360,,,,,,153,16,runs/pod-20261101-2013.log
+1B DPO B (plain SPIN),1B,B,DPO,plain SPIN,1 Nov (session 2),12:29:37,True,answers ran to the length limit,,,,,,442.3,0.2822,,,,2641,,,0,0,33,0,runs/pod-20261101-2013.log
+1B DPO A (skip cut-off pairs + SFT term),1B,A,DPO,skip cut-off pairs + SFT term,1 Nov (session 2),12:51:18,True,failed the length gate,,,,,,401.2,2.899,,,,2384,257,,0,0,29,0,runs/pod-20261101-2013.log
+1B DPO B (skip cut-off pairs + SFT term),1B,B,DPO,skip cut-off pairs + SFT term,1 Nov (session 2),13:06:22,True,failed the length gate,,,,,,409.4,2.882,,,,2436,205,,0,0,30,0,runs/pod-20261101-2013.log
+"1B DPO A (leash: beta 0.3, SFT weight 2, LR 2e-5)",1B,A,DPO,"leash: beta 0.3, SFT weight 2, LR 2e-5",1 Nov (session 2),13:30:18,True,failed the length gate,,,,,,395.3,5.321,,,,2384,257,,0,0,29,0,runs/pod-20261101-2013.log
+1B DPO A (length-normalized loss + SFT term),1B,A,DPO,length-normalized loss + SFT term,1 Nov (session 2),13:39:13,False,,,,,,,405.2,3.19,,,,2384,257,,0,0,29,0,runs/pod-20261101-2013.log
+1B DPO A (length-matched pairs (within 30%)),1B,A,DPO,length-matched pairs (within 30%),1 Nov (session 2),13:48:20,True,failed the length gate,,,,,,175.4,2.814,,,,959,257,1425,0,0,12,0,runs/pod-20261101-2013.log
+7B SFT A (class context) [first attempt],7B,A,SFT,class context,1 Nov (session 2),13:59:42,True,stopped early and restarted,8913,986,,,,,,,39976960,7337988096,,,,,,10,0,runs/pod-20261101-2013.log
+7B SFT A (class context),7B,A,SFT,class context,1 Nov (session 2),14:05:29,False,,8913,986,279,24.8,5171,1489.0,2.449,2.533,39976960,7337988096,,,,,,55,6,runs/pod-20261101-2013.log
+7B SFT B (class context),7B,B,SFT,class context,1 Nov (session 2),14:42:48,False,,24501,5466,766,102.4,2880,6145.0,2.569,2.657,39976960,7337988096,,,,,,153,16,runs/pod-20261101-2013.log
+7B DPO A (length-normalized loss + SFT term),7B,A,DPO,length-normalized loss + SFT term,1 Nov (session 2),16:48:13,False,,,,,,,1133.0,2.998,,,,2421,220,,0,0,30,0,runs/pod-20261101-2013.log
+7B DPO B (length-normalized loss + SFT term),7B,B,DPO,length-normalized loss + SFT term,1 Nov (session 2),17:19:05,False,,,,,,,1144.0,2.958,,,,2445,196,,0,0,30,0,runs/pod-20261101-2013.log

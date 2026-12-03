@@ -1,0 +1,250 @@
+% Written by paper_numbers.py from ../results/. Do not edit by hand.
+
+\newif\ifCvAdaptedIn
+\CvAdaptedIntrue
+\newif\ifCvIn
+\CvIntrue
+\newif\ifCvLargeIn
+\CvLargeIntrue
+\newif\ifLikeIn
+\LikeIntrue
+\newif\ifMetricsIn
+\MetricsIntrue
+\newif\ifTestIn
+\TestIntrue
+
+\newcommand{\AdaptEvidence}{ Each pass used about 276,000 pairs. On classes it had never read, the adapted encoder finds the true next fragment among 1,000 candidates 19\% of the time, against 12\% before, so it did learn the class text.}
+\newcommand{\AdaptProtocol}{ I adapted one encoder per fold, on that fold's training classes only, so no test class's text shaped the encoder that represents it.}
+\newcommand{\BlindPicks}{11 of 16}
+\newcommand{\BvsA}{\ensuremath{-0.029}}
+\newcommand{\BvsAAbs}{0.029}
+\newcommand{\BvsAAll}{\ensuremath{-0.014}}
+\newcommand{\BvsACi}{\ensuremath{-0.034} to \ensuremath{-0.023}}
+\newcommand{\BvsACiAbs}{0.023 to 0.034}
+\newcommand{\BvsAWins}{68\%}
+\newcommand{\ClassmateRatio}{5.3}
+\newcommand{\CopyChecked}{3,944}
+\newcommand{\CopyHits}{0}
+\newcommand{\CrosscheckGap}{0.0025}
+\newcommand{\CtxFull}{\ensuremath{-0.095}}
+\newcommand{\CtxFullAbs}{0.095}
+\newcommand{\CtxFullCi}{\ensuremath{-0.107} to \ensuremath{-0.083}}
+\newcommand{\CtxFullCiAbs}{0.083 to 0.107}
+\newcommand{\CtxFullLen}{1.36}
+\newcommand{\CtxFullLong}{\ensuremath{-0.092}}
+\newcommand{\CtxFullLoops}{55}
+\newcommand{\CtxFullMeaning}{83\%}
+\newcommand{\CtxFullTag}{\ensuremath{-0.072}}
+\newcommand{\CtxFullTokens}{7,410}
+\newcommand{\CtxFullTop}{\ensuremath{-0.084}}
+\newcommand{\CtxFullWins}{82\%}
+\newcommand{\CtxOverlap}{10\%}
+\newcommand{\CtxOverlapOther}{4\%}
+\newcommand{\CtxPcw}{\ensuremath{-0.001}}
+\newcommand{\CtxPcwCi}{\ensuremath{-0.003} to \ensuremath{0.000}}
+\newcommand{\CtxPcwN}{299}
+\newcommand{\CtxTail}{\ensuremath{-0.081}}
+\newcommand{\CtxWindowLen}{1.11}
+\newcommand{\CtxWindowLoops}{81}
+\newcommand{\CtxWindowLoss}{2.609}
+\newcommand{\CtxWindowMeaning}{78\%}
+\newcommand{\CtxWindowTokens}{743}
+\newcommand{\CurveTrainFirstThird}{2.57}
+\newcommand{\CurveTrainLastThird}{2.36}
+\newcommand{\CurveValBest}{2.533}
+\newcommand{\CurveValBestAt}{72\%}
+\newcommand{\CurveValFirst}{2.571}
+\newcommand{\CurveValLast}{2.535}
+\newcommand{\CutDpoB}{10\%}
+\newcommand{\CvAdaptedApw}{0.078 (95\% interval 0.070 to 0.086)}
+\newcommand{\CvAdaptedClause}{That moves AP$_w$ by \ensuremath{+0.001} over plain bge-large (95\% interval \ensuremath{-0.003} to \ensuremath{+0.006}), which includes zero}
+\newcommand{\CvAdaptedReading}{so adapting the encoder to these classes made no measurable difference}
+\newcommand{\CvAgrees}{which agrees with}
+\newcommand{\CvApw}{0.069 (95\% interval 0.062 to 0.076)}
+\newcommand{\CvLargeApw}{0.076 (95\% interval 0.069 to 0.085)}
+\newcommand{\CvLargeClause}{The larger embedding raises AP$_w$ by 0.007 (95\% interval \ensuremath{+0.003} to \ensuremath{+0.011})}
+\newcommand{\CvLargeReading}{so the size of the encoder was part of what limited Pipeline 1}
+\newcommand{\CvOldTest}{0.072 (95\% interval 0.056 to 0.091)}
+\newcommand{\CvRaises}{2,674}
+\newcommand{\CvRandom}{0.024}
+\newcommand{\CvRight}{6.4\%}
+\newcommand{\CvSessions}{446}
+\newcommand{\CvTimesRandom}{2.9}
+\newcommand{\CvWarned}{136}
+\newcommand{\DetBase}{0.98 (95\% interval 0.97 to 0.99)}
+\newcommand{\DetFew}{0.94 (95\% interval 0.92 to 0.95)}
+\newcommand{\DetFinal}{0.67 (95\% interval 0.64 to 0.70)}
+\newcommand{\DpoBMinutes}{19}
+\newcommand{\DpoVsSft}{\ensuremath{+0.014}}
+\newcommand{\DpoVsSftCi}{\ensuremath{+0.013} to \ensuremath{+0.014}}
+\newcommand{\DpoVsSftWins}{7\%}
+\newcommand{\GenBaseCut}{38\%}
+\newcommand{\GenBaseLen}{2.02}
+\newcommand{\GenBaseLike}{4.9}
+\newcommand{\GenBaseMeaning}{68\%}
+\newcommand{\GenBaseStop}{49\%}
+\newcommand{\GenFewCut}{40\%}
+\newcommand{\GenFewLen}{2.63}
+\newcommand{\GenFewLike}{15.9}
+\newcommand{\GenFewStop}{50\%}
+\newcommand{\GenFinalCut}{11\%}
+\newcommand{\GenFinalLen}{1.18}
+\newcommand{\GenFinalLike}{47.2}
+\newcommand{\GenFinalMeaning}{80\%}
+\newcommand{\GenFinalStop}{0\%}
+\newcommand{\GenMyLike}{47.4}
+\newcommand{\GenWindowCut}{7\%}
+\newcommand{\GenWindowLen}{1.05}
+\newcommand{\GenWindowLike}{49.3}
+\newcommand{\GenWindowStop}{0\%}
+\newcommand{\GradeSpearman}{0.24}
+\newcommand{\HabLikeGpt}{64.3}
+\newcommand{\HabLikeMates}{33.0}
+\newcommand{\HabLikeMe}{44.7}
+\newcommand{\HabSoGpt}{11.1}
+\newcommand{\HabSoMates}{13.6}
+\newcommand{\HabSoMe}{11.8}
+\newcommand{\HabThinkGpt}{9.4}
+\newcommand{\HabThinkMates}{6.8}
+\newcommand{\HabThinkMe}{5.9}
+\newcommand{\HabYeahGpt}{5.4}
+\newcommand{\HabYeahMates}{9.2}
+\newcommand{\HabYeahMe}{6.8}
+\newcommand{\LenDpoA}{1.18}
+\newcommand{\LenDpoB}{1.25}
+\newcommand{\LenSftB}{1.35}
+\newcommand{\LikeBaseRatio}{0.89}
+\newcommand{\LikeHighAll}{67}
+\newcommand{\LikeLowAll}{64}
+\newcommand{\LikeN}{618}
+\newcommand{\LikeRatio}{1.4}
+\newcommand{\LikeRatioCheck}{0.99}
+\newcommand{\LikeRatioCi}{0.95 to 1.02}
+\newcommand{\LikeVerdict}{The interval includes 1, so the model is calibrated on my words and the extra ones build up when it writes freely: the fix belongs in how answers are sampled}
+\newcommand{\LoraAttnBlock}{524,288}
+\newcommand{\LoraBlock}{1,249,280}
+\newcommand{\LoraLogged}{39,976,960}
+\newcommand{\LoraMlpBlock}{724,992}
+\newcommand{\LoraShare}{0.545\%}
+\newcommand{\LoraTotal}{39,976,960}
+\newcommand{\ModelBillions}{7.3}
+\newcommand{\NAllClasses}{477}
+\newcommand{\NDisclosure}{286}
+\newcommand{\NMyTest}{1,025}
+\newcommand{\NMyTrain}{2,950}
+\newcommand{\NMyVal}{986}
+\newcommand{\NTestAnswerClasses}{93}
+\newcommand{\NTestClasses}{94}
+\newcommand{\NTestClassmates}{5,099}
+\newcommand{\NTestPcw}{173}
+\newcommand{\NTestPcwLine}{323}
+\newcommand{\NTestPolls}{177}
+\newcommand{\NTestSpoken}{675}
+\newcommand{\NTestSpokenClasses}{85}
+\newcommand{\NTrainClasses}{289}
+\newcommand{\NTrainClassmates}{15,588}
+\newcommand{\NTrainPcw}{548}
+\newcommand{\NTrainPcwLine}{1,100}
+\newcommand{\NTrainPolls}{516}
+\newcommand{\NTrainSpoken}{1,886}
+\newcommand{\NTrainSpokenClasses}{264}
+\newcommand{\NValAnswerClasses}{93}
+\newcommand{\NValClasses}{94}
+\newcommand{\NValClassmates}{4,480}
+\newcommand{\NValPcw}{192}
+\newcommand{\NValPcwLine}{333}
+\newcommand{\NValPolls}{176}
+\newcommand{\NValSpoken}{618}
+\newcommand{\NValSpokenClasses}{84}
+\newcommand{\NormPairsWonEnd}{61\%}
+\newcommand{\OneBSftAMinutes}{7}
+\newcommand{\OneBSftAVal}{2.694}
+\newcommand{\PlainPairsWon}{93\%}
+\newcommand{\PoneApw}{0.076}
+\newcommand{\PoneApwCi}{0.059 to 0.096}
+\newcommand{\PoneMlpAp}{0.0276}
+\newcommand{\PoneRaises}{533}
+\newcommand{\PoneTestSessions}{86}
+\newcommand{\PoneTreesAp}{0.0270}
+\newcommand{\PplOneB}{15}
+\newcommand{\PplSevenB}{13}
+\newcommand{\RecallTrainMax}{0.2\%}
+\newcommand{\RecallUnseenMax}{0.4\%}
+\newcommand{\SftAMinutes}{25}
+\newcommand{\SftARows}{8,913}
+\newcommand{\SftASteps}{279}
+\newcommand{\SftBMinutes}{102}
+\newcommand{\SftBRows}{24,501}
+\newcommand{\SftBSteps}{766}
+\newcommand{\SizeGapA}{0.17}
+\newcommand{\SizeGapB}{0.16}
+\newcommand{\SlmAuc}{0.84 (95\% interval 0.81 to 0.86)}
+\newcommand{\SlmBase}{15\%}
+\newcommand{\SlmFinal}{66\%}
+\newcommand{\SlmMates}{19\%}
+\newcommand{\SlmMine}{72\%}
+\newcommand{\SpinCutA}{220}
+\newcommand{\SpinCutB}{196}
+\newcommand{\SpinEligible}{2,641}
+\newcommand{\SpinPairsA}{2,421}
+\newcommand{\SpinPairsB}{2,445}
+\newcommand{\SweepFixCut}{32\%}
+\newcommand{\SweepFixLen}{2.66}
+\newcommand{\SweepLeashCut}{26\%}
+\newcommand{\SweepLeashLen}{2.24}
+\newcommand{\SweepMatchCut}{19\%}
+\newcommand{\SweepMatchLen}{1.91}
+\newcommand{\SweepNormCut}{7\%}
+\newcommand{\SweepNormLen}{1.11}
+\newcommand{\TempDistinctCool}{22.0\%}
+\newcommand{\TempDistinctHot}{25.0\%}
+\newcommand{\TempDistinctMe}{24.6\%}
+\newcommand{\TempLikeHot}{57}
+\newcommand{\TempLikeMe}{35}
+\newcommand{\TempLoopsCool}{5}
+\newcommand{\TempLoopsHot}{1}
+\newcommand{\TestAClause}{variant B is better than variant A by 0.017 per token (95\% interval 0.012 to 0.022; ahead on 57\% of answers)}
+\newcommand{\TestBaseClause}{Brady-GPT is better than the pretrained model by 0.324 per token (95\% interval 0.299 to 0.350; ahead on 97\% of answers)}
+\newcommand{\TestBaseLoss}{2.996}
+\newcommand{\TestBaseNoEos}{2.969}
+\newcommand{\TestBasePpl}{19.5}
+\newcommand{\TestBradyLoss}{2.632}
+\newcommand{\TestBradyNoEos}{2.644}
+\newcommand{\TestBradyPpl}{13.9}
+\newcommand{\TestBySource}{2.26 on my pre-class work, 2.61 on what I say in class, 3.07 on my poll answers}
+\newcommand{\TestDpoALoss}{2.649}
+\newcommand{\TestFewClause}{Brady-GPT is better than the pretrained model shown the 8 examples by 0.178 per token (95\% interval 0.153 to 0.199; ahead on 90\% of answers)}
+\newcommand{\TestFewNoEos}{2.822}
+\newcommand{\TestFewVsBaseClause}{the prompt with 8 examples is better than the plain prompt by 0.146 per token (95\% interval 0.130 to 0.164; ahead on 95\% of answers)}
+\newcommand{\TestFullClause}{the whole-class prompt is better than the trained prompt by 0.110 per token (95\% interval 0.091 to 0.130; ahead on 80\% of answers)}
+\newcommand{\TestFullLoss}{2.503}
+\newcommand{\TestRows}{1,025}
+\newcommand{\TestSftBLoss}{2.619}
+\newcommand{\TestSftClause}{the SFT-only model is better than Brady-GPT by 0.014 per token (95\% interval 0.013 to 0.014; ahead on 90\% of answers)}
+\newcommand{\TestSpokenVsVal}{On spoken answers alone it is 2.613 on test against 2.609 on validation, and on polls 3.067 against 3.084; most of the gap comes from my pre-class work answers (2.262 against 2.054).}
+\newcommand{\TestVoiceAuc}{0.832 (95\% interval 0.807 to 0.856)}
+\newcommand{\TestVoiceAucA}{0.610 (95\% interval 0.575 to 0.642)}
+\newcommand{\TestVoiceVerdict}{above}
+\newcommand{\TestVsVal}{0.046 higher than on validation}
+\newcommand{\ThinkRatio}{1.6}
+\newcommand{\ThinkRatioCheck}{1.00 (95\% interval 0.91 to 1.12)}
+\newcommand{\TokenAccHigh}{48\%}
+\newcommand{\TokenAccLow}{44\%}
+\newcommand{\TrainValGap}{0.18}
+\newcommand{\ValAllDpoA}{2.598}
+\newcommand{\ValAllDpoB}{2.586}
+\newcommand{\ValAllSftA}{2.586}
+\newcommand{\ValAllSftB}{2.572}
+\newcommand{\ValOneBSftA}{2.759}
+\newcommand{\ValOneBSftB}{2.730}
+\newcommand{\ValPcwDpoB}{2.05}
+\newcommand{\ValPollsDpoB}{3.08}
+\newcommand{\ValSpokenDpoA}{2.638}
+\newcommand{\ValSpokenDpoB}{2.609}
+\newcommand{\ValSpokenDpoBShort}{2.61}
+\newcommand{\ValSpokenSftA}{2.624}
+\newcommand{\ValSpokenSftB}{2.595}
+\newcommand{\Vocab}{100,278}
+\newcommand{\VoiceAucOneBA}{0.611}
+\newcommand{\VoiceAucVal}{0.839}
+\newcommand{\VoiceAucValN}{300}

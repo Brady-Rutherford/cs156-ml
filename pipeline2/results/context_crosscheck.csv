@@ -1,0 +1,4 @@
+prompts,items,mean_abs_gap,mean_signed_gap,largest_gap,passed,limit_mean_abs,limit_signed,source
+all,30,0.0025,0.0003,0.0108,True,0.01,0.005,data/generations/7b/context-crosscheck.json
+"over 4,096",18,0.0023,-0.0003,0.0069,True,0.01,0.005,data/generations/7b/context-crosscheck.json
+"over 8,192",11,0.0022,-0.0,0.0068,True,0.01,0.005,data/generations/7b/context-crosscheck.json

@@ -1,0 +1,44 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,-7.85) rectangle (\figwidth,3.3);
+  % ================= left: one answer, scored under two tags =================
+  \node[lab,anchor=west] at (0.1,2.85) {\textbf{One answer, read twice by the same model}};
+  \node[box=cInkTwo,fill=white,minimum width=2.3cm,minimum height=2.5cm,align=center] (y) at (1.35,0.55) {an answer $y$\\[2pt]{\footnotesize mine, or a}\\[-2pt]{\footnotesize classmate's}};
+  \node[box=cPrompt,minimum width=3.9cm,anchor=west,font=\footnotesize] (tb) at (3.0,1.4) {\texttt{Answer as: Brady}\\[-1pt]prompt $x^{\text{Brady}}$};
+  \node[box=cPrompt,minimum width=3.9cm,anchor=west,font=\footnotesize] (tc) at (3.0,-0.3) {\texttt{Answer as: a classmate}\\[-1pt]prompt $x^{\text{classmate}}$};
+  \node[lab,anchor=west,text=cProb] (lb) at (7.45,1.4) {$\log p_\theta(y \mid x^{\text{Brady}})$};
+  \node[lab,anchor=west,text=cProb] (lc) at (7.45,-0.3) {$\log p_\theta(y \mid x^{\text{classmate}})$};
+  \draw[flow] (y.east) -- ++(0.25,0) |- (tb.west);
+  \draw[flow] (y.east) -- ++(0.25,0) |- (tc.west);
+  \draw[flow] (tb) -- (lb);
+  \draw[flow] (tc) -- (lc);
+  \node[note,anchor=west,align=left] at (3.0,-1.45) {the difference is the voice score $V$: fluency, length and topic\\[-1pt]are in both readings and cancel; what is left is \emph{whose} it sounds like};
+  % ================= right: two distributions =================
+  \begin{scope}[shift={(11.2,-0.9)}]
+    \draw[draw=cAxis,line width=0.6pt] (-0.2,0) -- (4.9,0);
+    \draw[draw=cMuted,line width=1.1pt,fill=cMuted!22,domain=0:3.6,samples=60,smooth] plot (\x,{2.3*exp(-(\x-1.55)*(\x-1.55)/0.5)}) -- (3.6,0) -- (0,0) -- cycle;
+    \draw[draw=cMine,line width=1.1pt,fill=cMine!22,fill opacity=0.75,domain=1.0:4.7,samples=60,smooth] plot (\x,{2.3*exp(-(\x-2.85)*(\x-2.85)/0.5)}) -- (4.7,0) -- (1.0,0) -- cycle;
+    \node[font=\footnotesize,text=cInkTwo,anchor=south] at (1.25,2.4) {classmates' answers};
+    \node[font=\footnotesize,text=cMine,anchor=south] at (3.35,2.4) {my answers};
+    \node[font=\footnotesize,text=cInkTwo,anchor=north] at (2.35,-0.1) {voice score $V$ $\longrightarrow$ more like me};
+    \node[font=\scriptsize,text=cMuted,anchor=north] at (2.35,-0.6) {(schematic; the measured AUC is below)};
+  \end{scope}
+  \node[lab,anchor=west] at (10.9,2.85) {\textbf{Does $V$ separate us?}};
+  % ================= equations =================
+  \node[anchor=north,align=center] at (0.5*\figwidth,-2.75) {%
+    $\displaystyle V(x, y) \;=\; \frac{1}{T} \sum_{t=1}^{T} \Big[ \cm{cProb}{\log p_\theta}\!\left( y_t \mid \cm{cPrompt}{x^{\text{Brady}}},\, y_{<t} \right)
+      - \cm{cProb}{\log p_\theta}\!\left( y_t \mid \cm{cPrompt}{x^{\text{classmate}}},\, y_{<t} \right) \Big]$};
+  \node[anchor=north,align=center] at (0.5*\figwidth,-4.25) {%
+    $\displaystyle \text{AUC} \;=\; P\Big( V(\cm{cMine}{\text{one of my answers}}) \;>\; V(\cm{cInkTwo}{\text{one of a classmate's}}) \Big)$
+};
+  \node[anchor=north,align=center,font=\footnotesize] at (0.5*\figwidth,-5.2) {0.5 = chance, 1 = always. Brady-GPT (7B, variant B) on validation: 0.839, from 300 of my answers against 300 of my classmates'.};
+  \node[anchor=north,align=center,font=\footnotesize,text=cInk,text width=15.6cm] at (0.5*\figwidth,-5.85) {%
+    The two prompts are identical except for their first line, the speaker tag that variant B was trained with. $T$ is the number of tokens in $y$.
+    A bland, very probable answer scores near zero, because it is equally probable under both tags.};
+  \node[anchor=north] at (0.5*\figwidth,-7.15) {%
+    \keyitem{cPrompt}{the prompt, under each speaker tag}\quad \keyitem{cProb}{log-probability}\quad
+    \keyitem{cMine}{my real answers}\quad \keyitem{cMuted}{classmates' real answers}};
+\end{tikzpicture}
+\end{document}

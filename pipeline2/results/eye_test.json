@@ -1,0 +1,751 @@
+{
+ "rule": "30 spoken asks from the test classes, drawn by a seeded shuffle (seed 0) of the 672 asks every system answered; none picked by hand. An ask was replaced by the next in that order only if a name scan (2 replaced) or the 12-word copying check (0 replaced) failed on the text shown.",
+ "systems": [
+  {
+   "key": "base",
+   "label": "Pretrained only (base OLMo 3 7B)"
+  },
+  {
+   "key": "base_fewshot8",
+   "label": "Pretrained + 8 of my past answers in the prompt"
+  },
+  {
+   "key": "sft_B",
+   "label": "Fine-tuned, before DPO (SFT-B)"
+  },
+  {
+   "key": "dpo_A",
+   "label": "Fine-tuned on my data only (DPO-A)"
+  },
+  {
+   "key": "dpo_B_window",
+   "label": "Brady-GPT (DPO-B), prompt as trained"
+  },
+  {
+   "key": "dpo_B_final",
+   "label": "Brady-GPT (DPO-B), whole class in the prompt"
+  }
+ ],
+ "examples": [
+  {
+   "course": "B145 Venture Initiation and Valuation",
+   "session": "B145 Session 17 - The Venture Capital Method: Valuing Pre-Revenue Startups II",
+   "minute": null,
+   "question": "It's maintaining your ownership level. Right? So whatever that conversion is, it's meant to protect your... Against lower pricing in your down rounds. And so you would be able to preserve the percentage such that whatever it converts into, it would still be that same initial percentage.",
+   "replies": 0,
+   "mine": "But the percentage remains the same, but that's it. Yeah. So it could be more or less shares, but it wouldn't matter because it would still",
+   "answers": {
+    "base": "Student: So, based on the information from Johnson (2004) and the structured reflection activity, we discussed the importance of valuation methods, particularly the Venture Capital method, for pre-revenue startups. The key takeaway was how the Venture Capital method, which balances revenue-based and market-based valuation approaches, can significantly influence the equity structure, especially the conversion of ownership percentages during financing rounds.\n\nThe Venture Capital method involves complex calculations, including the adjustment of pre- and post-financing valuations and the understanding of capitalization tables to ensure investors and founders are compensated fairly. This method considers the dynamics of equity, debt, and capitalization tables and is pivotal in preparing a startup's financial structure and negotiation power.\n\nThe class emphasized the importance of a deep dive into the Venture Capital method, encouraging students to grasp its application in real-world startup scenarios. It also highlighted the need for a professional and expressionist approach in delivering work products, underscoring the value of effective communication and analysis in presenting complex information to an audience.\n\nIn essence, the discussion reinforced the idea that a comprehensive understanding of the Venture Capital method is crucial for anyone involved in the entrepreneurial ecosystem. It underscored the need for meticulous financial planning and the strategic application of valuation techniques to secure fair and equitable arrangements for all stakeholders.",
+    "base_fewshot8": "Is",
+    "sft_B": "And then one last question. It's kinda like a gut feeling thing. What do you think a more mature company, like, has a more mature product, maybe less growth potential, but more a solid runway already provided? Do you believe that if we're in a highly volatile country like the US, that would it be more worth accepting risk from some venture capital on them to... Like, you're an investor, let's say, you have a CS corporation, and you make a bunch of debt to be able to expand rapidly and things like that, but not... Like, you don't, like, lose. Like, because they are gonna have a positive NPV. Right? So they're gonna have a profit that they get from this debt. But then if they actually go completely bankrupt, do you believe it would still be worth it because they do make this... They still have a profit, or would they choose to, like, say, no? How do you make that decision? And do you consider that as a VC?",
+    "dpo_A": "Brady? I want to ask the flip side of that. If if it does go through a lower percentage, do you get to, like, re negotiate? It is... This one... Is it like the the new terms, or is it like... That's part of the five year vest... Okay. I got you. Okay.",
+    "dpo_B_window": "And then one last question. It's kinda like a gut feeling thing. But if I was a VC and I invested into this seed round, how do you think I would view this company based on what you just said? Like, is this one I want in my belt as a good equity part... Portfolio company?",
+    "dpo_B_final": "No. What I'm saying is, like, the reason that I'm not convinced by this is that now there is a 25% share, but if your valuation goes up from 1.3 m, like, if we go to 3 m in the next round, then does the full ratchet keep them to be in the back when the company that's worth more, or would you now be able to, like, maybe negotiate to get less equity now that you have this extra cash? And so that would that would increase your ownership of the company. So, I'm just not sure, but I think you may be missing a term where with a full ratchet, that doesn't happen, and it protects you until the next round or the next funding round. Does that... Because what I'm saying is you wouldn't keep the ownership at 25% if your valuation increases. I think you'd have an opportunity to increase equity."
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B111 Financial Planning, Budgeting and Modeling",
+   "session": "B111 Session 5 - Is marketing an investment or an expense?",
+   "minute": null,
+   "question": "Yeah. But it it is in the end the composition, mostly the product mix, how much they're earning from electronics and how much they're earning from the low price. When you look at it, I wouldn't say Walmart is an electronic store. I would call media market, for instance, but Walmart for me is is low price. I I go there to buy a t shirt. You know, I don't go there anymore, but I I would go there to buy a cheap t shirt or, like, maybe chocolates, some, you know, toiletry, you know, stuff like that rather than I wanna go to Walmart and buy a buy a TV. Right? You won't you won't do that. Yeah. So equity multiplier, Brady, what do you wanna say about equity multiplier?",
+   "replies": 0,
+   "mine": "It's just very interesting to see that comparatively Amazon has had a decrease in the equity multiplier throughout the years. Mhmm. And then conversely, Walmart has kinda stayed steady, which makes sense. And we could maybe attribute this to, like, a warm... Amazon is either, like, paying off loans. So, the the... What they're owe... Owing is, like, getting lower, or they're, like, finding a way to improve, like, how they're making money. So before, these assets were, like, relied on, like, purchasing these big pieces of land, and now they're actually managing to make sales, like, especially with their web services. So before, they were mostly physical, and now because they're introducing web sales, they're decreasing a lot of those costs. And so they... They're creating, like, a better, I guess, like, cash flow.",
+   "answers": {
+    "base": "I think the equity multiplier is a useful ratio because it helps you understand how much equity capital is being used to finance the company's assets. It shows the proportion of equity capital compared to total assets, which can be helpful in understanding the leverage of the company. However, one downside is that it doesn't account for the risk associated with the company's capital structure. A higher equity multiplier can indicate a higher level of leverage, which can increase the risk of the company. So, while it provides useful information about the company's capital structure, it should be considered in conjunction with other financial indicators.",
+    "base_fewshot8": "The equity multiplier is a measure of financial leverage. To calculate equity multiplier, we divide the total assets by the total equity. To understand the equity multiplier, we need to define assets and equity. Assets is the firm's total resources, including short term and long term debts, fixed assets, current assets, and working capital. Equity is the amount of money invested in the company, including common stockholders, preferred stockholders, long term debt, and short term debt. Another way to think about equity is how much of a company is owned by the company's stakeholders, including shareholders. An equity multiplier of one means a company has financed itself entirely with equity, which is common in the early days of a business. An equity multiplier greater than one shows the company has taken on more debt than equity, indicating the company is leveraging itself to grow. If a company's equity multiplier is 1.5, for instance, this means that for every dollar of equity, it has taken on $1.50 of debt. While leveraging a business can grow the company, it can also increase the business's financial risk. The more debt the company accumulates, the less capital it has in the event of a financial crisis. Also, the interest rate and sinking fees on debt must be",
+    "sft_B": "I think it's kinda interesting because I kinda took an inverse position to what you said. I think it it does show, like, in their scale, like, how they how they finance themselves, what they actually do and what they're good at. And I think what this is, like, telling the story of is because they... Because they have so many... Like, they're a thousand people, and they have, like, 20,000 employees, so they don't really need debt. They can buy back into their equity. So they spend their their earnings back into their business, and they make themselves... Like, a lot of times, I I think, companies in our if a company is really good at making themselves profitable, they they they go into credit. They they... They spend more money. They buy more stuff. But they're Walmart's wasn't really... They didn't need to do that because they were so capital heavy from their start. So I think that's interesting is, like, tell, like, a story about their scale. Like, because if they weren't a company that was, like, this many... Yeah. 30,000 something employees, they could not buy themselves back. It would be totally unnecessary to",
+    "dpo_A": "I think it's kinda interesting that the... I had a lot of exposure with equity. Multipliers because it's, like, how I learned corporate finance, and it's very interesting because I think in itself it's not very insightful. Like, whenever I looked at it in, like, all of the examples from what we've been seeing in class, it... It's just a number. Like, it doesn't have it doesn't show anything, but it's very interesting. This example. Like, if we do this... Here's all our, like, long term debt capital and they got this. So it's very interesting. But in itself, like, equity multiplier in itself doesn't make sense, but in this instance, it's very interesting because you can look at it, and the more you spend on marketing, there's this diminishing returns and to an extent, you can see a good opportunity for, like, you could create brand awareness and start expanding into more states in America and build your brand image. And if you're a low price Walmart, then it makes sense. But if you're more of an high-end product company, if you have... Like like, Can you see the dog on the left? Yeah. This is where the",
+    "dpo_B_window": "I think it's kinda interesting because I... I had a lot of exposure to this. I did a case study for, like, I think it was Called Emoji. Did I know what I think is called Emoji? And it's a free on iPhone, like, apps that, like, had ads and stuff like that. And... Because it was purchased by the VCs. They didn't have to turn on a profit. They had to get, like, growth, so they had to market it. And they made it... Their plan was to spend money to grow. And so because they were... It was a VC investment and it was so early, like, still a startup, if they tried to take the growth and then they could try to take 3x their equity because they are the maker of the app, but they have to bear the risk to make sure they're successful. Because at such a small age, you could lose everything from marketing, you can have a high distribution cost. So I think that's pretty interesting.",
+    "dpo_B_final": "So what is... I was gonna talk about how, like, you know, when you... If you depreciate more of your assets, then your equity becomes a lot less. And so I was gonna say that, like, although you might have a higher ROA because you depreciate so much and you have so much debt, your ROE becomes a lot less. But with Amazon, they don't have that much investment. So, like, their ROE was higher, but the ROA was lower because they depreciated way less of their assets over time."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": true,
+    "sft_B": true,
+    "dpo_A": true,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B110 Market Dynamics and Product Analytics",
+   "session": "B110 Session 19 - What is the role of Promotion and Place?",
+   "minute": null,
+   "question": "Yeah. So we have, you know, product, place, promotion, and price, and so on. So these are the classic four p's. Are there more?",
+   "replies": 0,
+   "mine": "Like, more p's? Yeah. Okay. I don't know of any p specifically. Like",
+   "answers": {
+    "base": "0",
+    "base_fewshot8": "No, there are typically the four p's: product, price, place, and promotion. These are the classic elements of the marketing mix that are commonly used to manage and control marketing activities. They represent different aspects of a company's strategy to reach and sell its products or services. Product refers to what is being sold, price refers to how much it will cost, place refers to where it will be sold or distributed, and promotion refers to how the product will be advertised and promoted to the customer.",
+    "sft_B": "I mean, I can't really think of anymore, but that... But I would say, like, service. Yeah. Service and product.",
+    "dpo_A": "I I would argue [NAME] point about value, which is, like, a very pivotal thing. You know, not only do you have to ask, like, how am I gonna sell, what do I sell, where do I sell, etcetera? But you should also look at yourself as a business and be, like, okay. What am I doing? You know? What is value to us? What is value to our customers? And, I guess, going through that means, like, negotiating with itself to determine, I guess, value.",
+    "dpo_B_window": "I mean, I can't really think of anymore, but that... But I would say, like, service. it's definitely a very important p, but I feel like it's not something necessarily that we have to discuss, so what would be an effective version?",
+    "dpo_B_final": "Oh, I think more recently, like, the whole, like, the digital shift where, I think something called customer experience was, like, brought up, and I think that's another P because I think it was much more well recently. But before that, what is considered promotion was considered also advertising. Right? It was a one to many thing, but now, it's more into a relationship. So I think that'd be a good one to add, actually, to help with the current era, but I think it's quite similar to place and point, but it's more individual. You you have something called personal sales promotion, which is great for personal relationships. So then that's a kind of, I guess, considering the modern era, you you actually have customer experience, which I think is very important."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B145 Venture Initiation and Valuation",
+   "session": "B145 Session 17 - The Venture Capital Method: Valuing Pre-Revenue Startups II",
+   "minute": null,
+   "question": "It's okay. You can slow down. Take it step by step. It's okay.",
+   "replies": 1,
+   "mine": "So so so it makes sense, and I agree. But then I'm just a bit confused because in the reading, I didn't really grasp it entirely, but they showed how, like, if it's a second round when you're getting diluted, you... There's an additional step to that calculation. And now I'm... I I can't... What is that? Like, don't we have to, like, add something? Or... I think there's something we're missing. I know this is right, but, like, I think there's something more we should be doing.",
+   "answers": {
+    "base": "Brady's a good point. Indeed, in this context, the 'stake' term refers to the founders' percentage ownership in their company. In our case, it is 75%, or as a decimal, 0.75.",
+    "base_fewshot8": "Okay. So what we have is we want to convert the equity into a percentage. We want to understand how much an investor is getting in terms of the equity of the of the final values, which is the post-money value. So we want to just go back and look at the percentage of the final equity that the investor gets. So we are going to define a function that just calculates this final equity. We're gonna call it right. And we're gonna calculate the percent equity. So we need to pass in the post money valuation and the investment. And then we're gonna basically do that function by multiplying the post money valuation and then subtracting the investment.\n\nOkay. So we are not using the current equity and the pre money valuation for that. We're taking the post money valuation and then we're subtracting the investment. Okay. So we're basically saying that the post money valuation equals our previous calculation of the pre money valuation that we did at the beginning of the loop added to our investment. Right.\n\nNow, when we're calculating that post money valuation, that post money valuation is actually going to be a different function that we create here called post money valuation function. So we're gonna go back and look at that code cell that I created. And we",
+    "sft_B": "Would the investments a multiple or is this net income?",
+    "dpo_A": "Would the investments a 25% lower if we reached an earlier seed? So if it was another year later, then would it be 375,000?",
+    "dpo_B_window": "Would the investments a multiple or is this net income?",
+    "dpo_B_final": "No. I think it's more interesting. I guess, [NAME], go ahead. But, like, maybe [NAME] can shed on this. It's like... I think there's a case... Two cases to address. It's like the first case is we're a pre money valuation company that wants some money, and then the second is we're a post money valuation company that wants some money. And that's why we're separated in the reading. Because I think you can make an argument that the VAC method is only suitable if you're, like, pre money, or it's the correct method, but you're not allowed to enter into the post money. But I think you actually do have to enter into post money because if you're a VC, generally, you can only exit once you have a valuation, and you use this this method. And that's why you have both. But this can also just be a way to, like, protect. Like, even if you're in post money, you can't give yourself X amount of. But, yeah, it might be a little odd. But if you're doing this, it is useful because you might... It depends. But if you're trying to make a money, you"
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": true
+   }
+  },
+  {
+   "course": "CS111 Single and Multivariable Calculus",
+   "session": "CS111 Session 9 - (5.1) Multivariable Differentiation I",
+   "minute": null,
+   "question": "your comment?",
+   "replies": 0,
+   "mine": "Do you have advice on how to deal with the double breakout room? Because I get maybe there's a strategy to it, but personally, I struggle doing math and coding and stuff like that with someone else. I feel like it's a very own pace kind of thing. So I don't wanna just be resistant. So, like, what is an advice maybe work better? Because sometimes if they're just ahead of you at a different level, if they're not as good at the same level, it's just... It really makes it tricky to work together.",
+   "answers": {
+    "base": "As an AI language model, I am programmed to assist and provide information on various topics. I appreciate the positive feedback, and if there's anything you'd like to discuss or know more about, please let me know!\n</think>\n\nSure! I'd be happy to help. Let me know if you have any specific questions or need assistance with something.",
+    "base_fewshot8": "I'm glad you're engaging with the topic of multivariable calculus! It's important to understand concepts like tangent planes and horizontal planes to fully grasp the geometry of surfaces in three dimensions. Remember, the key steps involve calculating partial derivatives and then applying them to find the plane at a specific point. If you're having any difficulties with calculations or concepts, don't hesitate to ask!",
+    "sft_B": "Oh, sorry. I just I just wanted to say, like, on my prework, the horizontal tangent planes, like, did did we all get it right, or are, like, some of the steps wrong? Because because my partner said that, like,",
+    "dpo_A": "Oh, sorry. I just I wanted to ask. Like, I did my derivation. I wanna make sure I did it right. But can you also explain the intuition behind it, like, how you would you would explain that?",
+    "dpo_B_window": "Oh, sorry. I just I just wanted to say, like, on my break. I wanna clarify a bit more. So... Yeah. Because there's only one point.",
+    "dpo_B_final": "No. I just wanted to ask... Okay. Let me just reload you and then I can ask you again. So I can hear you now? Yeah. And then"
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "CS114 Probability, Statistics, and the Structure of Randomness",
+   "session": "CS114 Session 23 - [13.2] Synthesis: Review of continuous and multivariate distributions",
+   "minute": null,
+   "question": "including, but also, like, it's... This is technically you is also a uniform. Right? So the probability at this point at this point, zero, and so this is two pi, is uniform. So the the the PDFs, the... These densities are the same at this point and at this point. Same height. It's also the same as here. Here. Yeah. So then it satisfies simple unified transformation of the uniform distribution would basically give the answer. Any other way of doing it? Brady, you have a",
+   "replies": 0,
+   "mine": "question? I have another way of doing it. Like, the the the end of last class. I... I'm not sure if it would work, but it's kinda what I was just reading about is, like, if you do it from three... So I define the angles as, like, not zero and two pi as a support, but instead 360 degrees because every every angle exists within the range of three sixty. And if you just clean the data before... So whatever data you get and you divide by three sixty, whatever the angle may be, a random variable angle Yeah. You will always get it within that range. So you can make it a binomial transformation, and you have the support from zero to one. And then under that range of zero to one of 360 degrees, you can always find any angle between zero and three sixty by a percentage of the zero to one binomial transformation on the angle. And so that... I was thinking of, like, that bridge instead.",
+   "answers": {
+    "base": "It seems like you have a real-world scenario where you're dealing with a scenario that involves waiting times or events occurring in a continuous manner, much like waiting for buses or events happening at a certain rate. This is exactly the kind of situation where the gamma distribution is particularly useful.\n\nLet's break down a real-world example:\n\nScenario: Bus Waiting Times\n\nImagine you're planning a visit to a city where buses run at regular intervals. The time it takes to wait for a bus can be modeled by a gamma distribution, especially if you're interested in the time until the next bus arrives, given the arrival times follow a Poisson process.\n\nIn this scenario:\n\n- The rate of buses arriving at the bus stop is high enough that the intervals between buses are fairly consistent but not perfectly regular. This is the 'rate parameter' of the gamma distribution.\n- The average time between buses could be used to estimate this rate, if you knew the average number of buses arriving per hour.\n\nWhy Gamma Distribution?\n\nThe gamma distribution is particularly well-suited for scenarios where you have a sum of waiting times. For instance, if you're waiting for multiple buses, the total time spent waiting is the sum of the individual waiting times. In our scenario, if you wait for the first bus,",
+    "base_fewshot8": "Sure. What I can think of is, like, the gamma distribution is linked to the Poisson distribution. And so if we take a Poisson distribution. Maybe like, just as a way to remember it. And then there is some number, lambda and some values. Lambda can be any positive value. And so with the gamma distribution, it's like lambda multiplied by number of times of. What was that? Yes. So now we can plot the PDF of gamma distribution. And then we can do it graphically. And you will see the plot of gamma distribution, especially gamma is like a very positive value or value that is greater than one. And then we get this distribution and then we'll get the plot. And this resembles with the distribution of the PDF of the gamma distribution which gives us the number of times of an experiment where the experiment is successful, so it's like, let's say, one egg and then if we repeat it N times and we see how many of these eggs are successful. The Poisson distribution will help us in terms of... how many are successful. And then gamma distribution will help us in determining how many... determining the intervals of when our experiment was successful. The lambda is the same value from the Poisson distribution and N",
+    "sft_B": "question? Oh, no. I just wanted to add... Like, I was thinking about, like, what happens in this kind of instance. Like, I think that it shows, like, the value between two variables because in a standard... When we do the probability density function, it kind of goes between the two values, not between minus infinity and infinity. And so it's kind of weird when you see something from a gamma distribution because in theory, a gamma distribution, you should be able to split it, like, in multiple different ways, and that's not necessarily... There's only two possible answers. Like, one is 0.2 or one is 0.8. But then you can't decide that this is only, like, between the 0.2 or 0.8. Like, what's the reasoning behind that? I feel like that's actually an interesting question. We... Or there isn't one. We just...",
+    "dpo_A": "formula. Oh, we had, like, the formula... Formula, I think, or, like, the diagram.",
+    "dpo_B_window": "question? Oh, no. I just wanted to add... Like, I was gonna add with [NAME] and him. Like, we did is, I think, it's a transformation of the normal, so you change the standard deviations. So it can form a gamma distribution.",
+    "dpo_B_final": "question? Yeah. I just wanna ask, what other, like, language, like, or words... Key words we can use for this to, like, acknowledge it? Like, we know it's not two pi times x. Like, what would we say to be, like, not two pi over x? I feel like I haven't given this enough attention. But, yeah, it doesn't come to me right now. That..."
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B113 Enterprise, Design and Optimization",
+   "session": "B113 Session 17 - Sales Force Strategy",
+   "minute": null,
+   "question": "Yep. Yep. Because kinda when I when I read the case, I actually thought, well, I mean, what really they are doing is kinda like this. Right? So they're trying to do something... Putting much more effort into this, but actually performance goes down. Right? So, I mean, performance being the percentage of of profit because they cost money to throw in more people into the field. Brady?",
+   "replies": 0,
+   "mine": "Yeah. And, also, sales is a very interesting thing where it's like... It's hard to measure it and it's hard to, like, I guess, account for it because a part of selling something like this, like, not trying hard enough and or trying too hard, people start to get suspicious if you're, like, really trying to sell them something. Like, when you're walking in a in a mall or something and someone's, like, coming to you, like, let me shine your shoes. Like, no, bro. Please. But, like, you... Your shoes probably need cleaning. Like, they're probably dirty. But you just don't like how, like, full this person is and how they're, like, they really want to sell you this thing. And it's, like, people people will buy what they want. And so you... There's just a limit to what you can do as a salesman. And the best salesman aren't the most influential smooth talkers. They just know who to sell to, and they know when to stop as well. Like, don't waste some time on people that are clearly not gonna buy. Yeah.",
+   "answers": {
+    "base": "Instruction: Emphasize the performance of high-performance mR's and low-performance mR's.\n\nParkin could really ramp up their sales effectiveness by honing in on the performance of their high-performance and low-performance marketing reps. I mean, the high performers are kind of the bright spots, right? They've got all these skills that could be duplicated across the board, like those razor-sharp closing abilities and solid customer engagement. Parkin could crack down on getting the word out about what these reps are doing and ramp up the training for everybody else. Think about how they use those strengths to benefit the whole team. And then, for the low performers, it’s time for a real shake-up. Maybe they need to step back, retrain, or consider letting go. They might need to ramp up the training efforts a bit more to make sure that all reps, whether they’re rock stars or not so much, are hitting their targets.",
+    "base_fewshot8": "Yeah, so I think they maybe got a little bit too focused on training for people who weren't actually a part of the sales team. So they might've gotten really intensive and maybe had people that didn't even work with the they should have been more selective with who they like put through this intense training and like put them on the sales team right and so it should have been more of like, hey, let's really focus, like, hey, if they're gonna be part of the sales team, let's, like, let's really train them really well or, like, if they're part of the sales team, let's keep them in there and continue to train them really well, like, just you know, if they get pulled off, like, we should definitely spend that money training them because they do make for a good rep. And then, of course, just, like, the numbers game, like, we know it's like a little graph and, like, maybe Parkin should just look at it. Look at it. And now you're learning more as a field and, like, what what they're doing is essentially just more statistically like appropriate for this one right and more of a data based like what they can what they can expect",
+    "sft_B": "Oh, I was gonna speak on that first. That's that's a 100% correct. Like, definitely raises cost when there's more people, but that's not necessarily a factor you should consider when thinking about ROI because, like... Or, like, you're thinking about that is it making money in the profit. So it's important to consider, like, looking at what your cost are. So when you have a higher field salesmen, cost goes up, but it's not like the profit of field salesman... Like, field salespeople go up because they're not focused on conversion rate. And so even if a... Like, if they bought the highest amount, let's say, field sale, but it's, like, 10% conversion rate. They don't really... Doesn't matter how much they're taking. Like, they're not getting the profit because they're not converting them. So so even though it looks great to buy more... Like, spend more into field salespeople, it doesn't really help the profit rate. It's the conversion rate as well. And then if they improve their conversion rate, then they do become, like, more profitable. And so it's actually just showing this, like, race to the",
+    "dpo_A": "Oh, I thought the same, like, high performance. Like, because you you you're batching more. But it's interesting because they... [NAME] brought up the the gross margins. So, like, gross margin is, like... Or, like, you're thinking of that as an assumption. And I think that's wrong because the marketing staff is expensive, and they're giving way more money to them to create the marketing strategy. So they might be incurring higher costs. So you you have this, like... It's still kind of an assumption because you haven't accounted for that extra amount of cost. And that's where if you actually wanted the highest performance, then you would need to... Don't assign more of the marketing staff as marketing staff. You would bring them into the field. Right? And that's where we see, like, sales people, and so they already... They do marketing. They're understanding people. Right? They're... They're more effective at getting sales. Whereas this marketing stuff is, like, a very expensive cost that can kinda just go away. Okay.",
+    "dpo_B_window": "Oh, I was gonna speak on that first. That's that's a 100% correct. Like, definitely raises cost when there's more people, but that's not necessarily a factor you should consider when thinking about ROI because, like... Or, like, you're thinking about that is it making money, not profit. So it's important to consider, like, looking at what your cost are. So when you have a higher field salesmen, cost decreases in terms of, oh, you you have this field salesman. He's he's generating $1,000 of profit for you. But then it increases because people cost money, but usually, the the ROI always stays high. And so that... When you consider both of those factors, you consider the field. Field",
+    "dpo_B_final": "Actually, I think they're paying a lot more for the people who are providing a lower outcome than they are for the people who are providing the higher outcome. Like, they're paying them equally. And so this isn't necessarily making them more profitable. But it would be interesting if they changed the structure of the pay to say, like, the more you perform, you get a higher commission. Because currently, they're paying the same amount and they're having, like, a lower outcome. And, like, this kind of, like, incentive... Incentivizing people, I'm sure they they probably have some system, but I'm sure there's some inefficient system here, and they may maybe incentivize people."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": true,
+    "sft_B": true,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "CP192 Capstone Seminar",
+   "session": "CP192 Session 6 - Progress and #navigation",
+   "minute": null,
+   "question": "But other than that, like, you're not gonna benefit. If you took the time, you would get it alright. So you see what I'm saying? I get that. I'm not saying it's right. It's wrong, but I get it. And if it's a purse... If it's a project, if you're doing software development for class and you're graded on the final product and your professor is okay with AI, I have no problem with asking AI to do things that you can't do, that you don't know how to do. Like, what... What's the problem with that? Like, as long as... You should tell the professor what you did, but, like, what's the problem with that? Obviously, it requires a lot of brilliance and a lot of a lot of skills to to vibe code a complex app effectively is a really hard thing to do, actually. It's not easy.",
+   "replies": 2,
+   "mine": "Brady. And what I wanted to add to... Onto that, and I talked to you about this before profit, I feel like our gen... Like, our class, specifically, I think there's a two year old, three year window. Yeah. We're we're, like, the OG in the world, and there will never be someone that comes after us that's as good as us, and there isn't someone before us that's as good as us in terms of, like, AI nativeness. Because I think we grew up in high school without AI, and it gave us fundamental understanding of of of logic and understanding. And then now that we're in university, we have AI, and I think that's the perfect time to be introduced to AI. Like, ideally, even when it started getting good was our second year, and I think we're, like, supremely AI native because of that, and I think we can, like, vibe code better than almost any other generation. Like, people ten years our senior who even are way better programmers than us, I think we understand how to use AI better than them even though they're more technical than And I... I'm really worried about kids who are coming out of high school right now because I think they're gonna lose a lot of fundamental understanding of, like, math and English, etcetera.",
+   "answers": {
+    "base": "{response: Okay, let's summarize the AI agent's key points and then paraphrase its thoughts as if it were made by a human learner in CP192 for me, Brady. What are the core concepts the AI agent wants to convey? What would you, as a fellow human student, say to me after hearing the AI agent’s perspective? Make your response as if you just summarized the agent’s viewpoint and then offered your own take on it, completely in my own words, not as a quote from the AI. Use my CP192 example prompt. The goal is that I would understand my agent’s key points and your response, so it would be best if your answer could take place in the same conversation.}",
+    "base_fewshot8": "Thank you, Max and T. The key distinction is leveraging AI to augment one's own limitations versus using it as a shortcut to bypass critical thinking and hands-on problem-solving, which, in the long term, hinders genuine learning and skill acquisition. I completely get your point, M., and I’m on board with pushing boundaries when the use case aligns with academic goals and if the professor allows it. However, I aim to strike the right balance between AI-assisted efficiency and maintaining ownership over the learning process. The class discussion today focused on the ethical and practical boundaries of AI use in coursework, emphasizing that using AI responsibly means it should enhance human capabilities, not replace them. On that note, I believe the discussion today touches on an important aspect of capstone development—effective process documentation. Since you asked, Brady, I’d love to hear what feedback you’re seeking from the class today regarding your progress on WBS. Please share your thoughts and any additional questions you might have!\nMy pre-class work: (If you compare your current WBS (which I cannot see, and, if it makes sense, I would like to see it …) I can share my list with the class. As Brady said, I do not have any documents with the content or",
+    "sft_B": "Yeah. Just wanna ask a question. In AI, we can also run NPI in... Into the AI, and so, like, you take your code, and, like, it gives you, like, a next iteration or a next review. So, like, you can also run that through your course capstone ideas, and then it, like, helps you think of new things. So I think you get a similar benefit, but still. We're putting you through the journey ourselves.",
+    "dpo_A": "I mean, isn't it similar to, like, we can't run a mile in... No one can run a mile in a minute because there's only so much energy you have. But what, like, how does... With a system, like, a human could do it for two hours, but then I guess a chatbot or something else can do it for an hour and a half. Right? So we're just we're just reshaping the same amount of energy into less time. Right? And if you've seen anyone run marathons or something, everyone has the same speed but different times. Right? Yeah.",
+    "dpo_B_window": "Yeah. Just wanna ask a question. In AI chat, can we run a code in... Does it run in our scope? So can you take the code for me, and I can paste it, and then you copy and paste, and then I get a new CS 301 code or something?",
+    "dpo_B_final": "sorry? The problem I have with my [NAME] [NAME]. I I love you. Okay. Oh, thank you, professor. Good."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "CS113 Theory and Applications of Linear Algebra",
+   "session": "CS113 Session 4 - (2.2) Matrix Operations",
+   "minute": null,
+   "question": "is one of our first cases of seeing it in this class. So the theme is that many algorithms can be expressed as matrix multiplication. What's the first algorithm we learned in this class? Converting things to... [NAME], what's the four letter acronym? to convert it to REF. I think it was called Gaussian elimination. Yeah. Yeah. It's things like Gaussian elimination. So those steps, which are like procedures that you think of, you know, you think of which procedures to do, that whole chain of events can be expressed as a chain of matrix multiplications, and we're gonna see that over and over in this class. Alright. So now on to your breakout. If there's any questions or whatever that I didn't cover, please, ask me later. Alright. So breakout, you're gonna look at a few properties and then go into the mark off processes. I'm here to help.",
+   "replies": 0,
+   "mine": "Hello. Wait. Can you say something? Hi. Okay. Where's the... Okay. Nice. Can you think of anything off the top of your head? Let's just get a a.",
+   "answers": {
+    "base": "Alright, we're gonna start off with breakouts, I want to answer a few questions. The first question was, as we go over matrix multiplication, matrix multiplication is commutative, but matrix multiplication isn't an operation because it is not associative, right? Okay, so, that's not an operation. But matrix multiplication is associative. It's not commutative, yeah. It's not commutative. So matrix multiplication is associative. Good. Okay, alright, good job. So, what we're going to look at first is these breakouts are going to be matching vectors and matrices, so it's going to be similar to what we saw in a different group, but not the same. So the first thing is, the correct answer is of course the first two matrices go with each other, and we can check this by performing the matrix multiplication. If we do that, well, we're using it as a function, right? So the input in our first one, we're gonna have the [3, 1, 3] to the first matrix, but the dimension doesn't work out, so it's not like we'll get a 1x2 out, but it won't work, okay? So the first two are",
+    "base_fewshot8": "Professor: When you multiply two matrices, the number of columns in the first matrix must match the number of rows in the second matrix. For example, if matrix A has dimensions m x n and matrix B has dimensions n x p, then A and B can be multiplied and the result will be a matrix of dimensions m x p. So if A is 3 x 4 and B is 4 x 2, then AB will be a 3 x 2 matrix.\n\nAnother way to think about it is that each element in the resulting matrix is a dot product of a row from the first matrix with a column from the second matrix. If the inner dimensions don't match, you can't align the rows and columns properly to calculate these dot products, so multiplication isn't possible.\n\nRegarding the elementary matrix for subtracting two times the first row from the second row of a 3 x 3 matrix, it would be:\n\n[1 0 0]\n[-2 1 0]\n[0 0 1]\n\nThis matrix, when multiplied by another matrix, will subtract 2 times the first row from the second row of the resulting matrix, while leaving the first row unchanged and the third row as is.\n\nIn your breakout, if you have further",
+    "sft_B": "Alright. See you. Next time. Please stay away from the food if you have something in your mouth. You don't want to chew. Bye.",
+    "dpo_A": "Alright. See you. Next time. Please stay away from the food.",
+    "dpo_B_window": "Alright. Brady, lead the way. Please lead the way. So question one is do the properties of matrix multiplication matter as much for understand... Understanding? Like... No.",
+    "dpo_B_final": "Thanks, prof. So we did it for b, like, the geometric one. What's"
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B155 Capital Allocation and Value Creation",
+   "session": "B155 Session 6 - Working Capital Management in a Growth Business: Case",
+   "minute": null,
+   "question": "Yeah. It's the same logic as payables. Yeah. And good job tying into the business strategy. So overall, it seems that they're getting better at managing receivables and inventory, but at the same time, taking up more than expected in terms of working capital because your payables is declining. So whatever they're getting on the asset side, they're losing on the liability side. So net net, it looks worse off than the original estimates, and we can see that at the bottom table, between rows forty one and forty nine. So just high level, what's going on with this table? no numbers. Just starting with row 40, what's the goal here? Yeah. Brady.",
+   "replies": 0,
+   "mine": "Is this just not... We're trying to understand what our cash uses and what our cash sources so that we can just understand our working capital?",
+   "answers": {
+    "base": "To continue with a high growth strategy, we need to increase in working capital. That's the first point we have in row 40. This, of course, is intuitive: what we should understand is how can we get this goal?",
+    "base_fewshot8": "well, it seems like they're trying to optimize the borrowing cost, so i would guess that they're taking on a lot of... They're thinking that they're gonna cover for it with... They have so much growth potential so that they can buy another machine. yeah, and that they think that borrowing cost is cheaper than what they're paying. they're paying less of a premium for that. yeah, that would be my take from that table, but it's interesting that, like, you're right that they are taking on a lot more and the... The interest is decreasing. So on the flip side, the more that you're paying in terms of interest, the lower it should get because, like, if your loan is not… if your company is not growing, your interest rate may stay the same, and that, like, at a different growth would lend itself to less and less expense per dollar that you are borrowing. Right? so, a good point there. It might be worth while seeing if this correlates with cash flow decline or assets decline as your DOL increases. Yeah. What's that? Yeah. So the difference of those numbers between row forty nine and forty one is the same thing that we saw in the case. Right? Well,",
+    "sft_B": "Is it we can see where we are efficient and not efficient in terms of working capital management? That... Yeah. There you go. Nice.",
+    "dpo_A": "Is it we can see where we are efficient and not efficient in working capital? So",
+    "dpo_B_window": "Is it we can see where we are efficient and not efficient in terms of working capital management? That... Yeah. There you go. Nice.",
+    "dpo_B_final": "Yeah. So I think all of these are metrics that we just need to think about, how do we frame these metrics? For example, we have a great ROA in the previous year. Is that just because we are light on debt, or is that because we have a lot of assets? This helps us frame, like, what's the explanation of this increase in net margin. But, again, we don't wanna just look at the number or the percentage, but we wanna know why did this improve, and is this an improvement that matters for us? I think it also depends on, like, the industry. I think ROE is a bit more normalized across industry. But, I mean, maybe we can we can"
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B155 Capital Allocation and Value Creation",
+   "session": "B155 Session 6 - Working Capital Management in a Growth Business: Case",
+   "minute": null,
+   "question": "It's okay. What do you guys think?",
+   "replies": 3,
+   "mine": "Brady. Wait. Wait. I still don't I still don't get it. Because if you take whether it was actual and you minus the estimated, for it to be a negative number, your estimated would have to have been higher than actual. No? Meaning that you estimated too much, and you actually have more.",
+   "answers": {
+    "base": "The team suggests that Dell Fund uses retained earnings and equity to fill the funding gap, considering the use of interest-bearing accounts. You can add that when revenues grow, the funding gap narrows, and net working capital is likely less negative.\n\nWhat say?",
+    "base_fewshot8": "I think another reason it is 86.4 is that it uses retained earnings to fund its financing gap, which is coming from cash flow. and since working capital is funded by primarily retained earnings, and working capital decreased the firm between 1997 and 1998, so we would add those $334 449 to the funding gap from 1996, which is another reason why it is $96.2 million.",
+    "sft_B": "Yes. I just wanna be like, I'm very new to this. Can you paste the... Can you give us the exhibit again that shows, like, the funding gap? Because I have another way that seems more likely that I can't find.",
+    "dpo_A": "Yes. I just saying, like, why is this new portion... I'm trying to run the new portion. I can't run that new portion. Why is...",
+    "dpo_B_window": "Yes. I just wanna be like, I'm very new to this. Can you paste the the link? And then can you can you reask? Because I... I know what you're saying, but, like, I can't remember the breakdown. Like, I looked at the link, but I don't know if I'm interpreting it right. So, like, I'll paste the link for you, and then I can reask. Okay.",
+    "dpo_B_final": "I just looked up, and this is the equity statement, and this is the the big balance sheet. So there's so many similar numbers on each of these pages that it's hard to distinguish, but I I I can I can help out. But is this the right page, bro? I don't know. This is still a bit of confusion. Is this the right... Okay. Alright. We can go to next slide then. Let's let's go to our breakout."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B110 Market Dynamics and Product Analytics",
+   "session": "B110 Session 23 - Marketing Finance Intersection: How do you turn marketing into value?",
+   "minute": null,
+   "question": "the number is... So that I've always... Here is, like, seven times, but five times is close enough. I mean, that's... It's also different for every company. Here, this link, you can see also a few other stats that are quite interesting. So think of existing customers, basically, make them happy and... But make only the customers happy that you really should make happy, and not every customer. There is there is a distinction, between good customers and customers that are actually... Well, they are better off at the competitors. Right? So you can tell them go to the competitor, but, if they're really not good for you, you can make it easier for them to leave. Right? so that's the topic of firing customers. Right? So when should we do this? How should we do this? Should we do this at all? What do you think? Firing customers. Brady?",
+   "replies": 0,
+   "mine": "Immediately, I can think of, like, two cases. Like, one is grandfathered customers. Like, if they bought your brand, like, really early and you promised some really crazy, like, bonus for being an early buyer or, like, a large early buyer. So, like, people who bought one of the first original Teslas get, like, free batteries, like, a free Tesla battery, and they get free, like, maintenance on the battery and stuff like that to charge your cars and stuff like that. So I'm guessing if if that becomes, like, very costly to you there's a large amount, you would have to try and find a way to work out of that. And then the the repercussion of that is, like, the legality side of that. Like, you entered a contract and you promised something, and now you can't. And then the second field of customers is when they're just costing your money too much and, like, retaining them. So every month, you have to offer discounts whilst they stop buying the things, etcetera, etcetera, and then you just... It's not worth it.",
+   "answers": {
+    "base": "As a student named Brady, here's how I'd frame a response, blending in the knowledge from the readings and pre-class work:\n\nProfessor, with understanding the nuances of customer relationships and the value they can bring to a company, the calculation seems significant when it comes to projecting the potential long-term value of a customer. Using 'Minervan's Coffee' as an example, by averaging out the frequency, price, and lifespan of a purchase, we've calculated an approximate Customer Lifetime Value of $153,300. This is a substantial amount and shows the value that can be attributed to a long-term customer relationship.\n\nFrom the article on Customer Lifetime Value, it seems that organizations should focus on maximizing the value of these high-value customers, not just every customer. The distinction between making customers happy and making 'good' customers happy is crucial. By aligning marketing strategies with customer needs and segmenting customers effectively, as Peter Fader discusses in 'Customer Centricity and Why It Matters,' businesses can ensure that they are creating value for the right customers. The measurement of marketing productivity presented by Rust et al. further implies that for every marketing dollar spent, there should be a measurable return, especially through cash flow projections from customer engagements.\n\nBringing this back to the real world",
+    "base_fewshot8": "Well, I think firing customers is a delicate decision. It should be done based on their impact on revenue and positive contribution to the company. But it's more than just revenue. Also, like, valuing your customers and don't terminate without an alternative solution. For example, if a customer has a valid complaint, don't terminate or fire them. This will have a negative impact on your company's reputation. Also, don't fire them randomly as this will upset other customers and create negative word of mouth and affect your company's reputation. And last, there are specific ways you can fire customers; these are very expensive decisions and they should be considered to prevent confusion or loss of touch between your company and the customer. Essentially, you need to provide them with alternatives. The suggestions here could be improving your product/service or offering discounts for the next purchase.",
+    "sft_B": "Yeah. I think you should do this as long as it's worth it because let's say you've spent... Like, let's say you have a customer who, they had a very high CLV, they were making you a lot of profit. They were paying... Investing in your product, and then there's this gap in the market that they come to you, and you provide them with something. And then they they are, like, really invested now in your product and you have to pay them a premium or you have to maintain a relationship with them that can be somewhat costly. And so at this point, you're losing so much money, and you're not really gaining much else. So we're now paying a huge premium for this person, and you just can't sustain that. And so in that instance, I'd fire the customer. And I think it's way less of a negative thing than having a product that's not actually well suited for people who you're using a a form of ML or AI or something to target. You're kinda gonna lose money anyways. And so if you can fire the customer and gain way more profit with a new customer that's gonna help the metric, you should fire the person.",
+    "dpo_A": "Also, just like you don't just have new customers, your existing customers are supposed to be your most, like, predicted market. You know what they want. Right? Like, every customer has a story and they've been with you for a while. And so it's kind of like, if you're buying this plant once a month and they tell you they want this new version, they've... Is your least they are at least has, like, their memory for the product. They know them and them together, so they're a very predictable marketing that way.",
+    "dpo_B_window": "Yeah. I think you should do this as long as it's worth it because let's say you have, like, a very data driven company, and you've, I don't know, saturated a market and there's not a huge gain in money anymore. This... If you have an, like, an easy machine that can identify, like, non profit consumers or people that you don't have... Is, like, a non profit and, a very data driven model and you have that, then you can let those customers go, and then you can use the the space those customers are using to serve more valuable customers.",
+    "dpo_B_final": "I think you may... You will need to do it at times because it's part of the business game. And so it depends on on the product and and the nature of the product. Like, are you a startup? Are you in a supermarket? Are you a niche brand, a niche brand, then it's different. But you have to be aware, like, that you have to make a decision that if they give feedback that, oh, product is garbage, and people are taking about it that you shouldn't tolerate that. Like, at least at the end of the day, you have to ask yourself, how do you derive value from this? Like, is your client going to go tell their friends that you're the best or they're going to tell their friends that you're not the best? And then you have to decide, like, how do you wanna play the game. Because I don't think firing people should be done very often, but it shouldn't be done, like, always, either. Like, I do think you should... Sorry. I don't think you should fire people just because they're having issues or they're, like, going through a hard time. But you shouldn't tolerate that too and, like, let it"
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": true
+   }
+  },
+  {
+   "course": "CS114 Probability, Statistics, and the Structure of Randomness",
+   "session": "CS114 Session 21 - [12.2] Transformations 1",
+   "minute": null,
+   "question": "How does it look like... It looks like a... Mathematically, it just happens to be a 10 into a linear function of y. And then when you take a derivative of it, it just becomes one, which is a uniform distribution. Intuitively... Is that what you're asking about? Intuitively, this might have something to do with the something we've seen in the... This this does have something to do with what we've seen before. Anybody remembers about the uniform distribution? There's something we talked about. Something special about Unipharm. Brady, do... Are you gonna tell us that?",
+   "replies": 0,
+   "mine": "Can you hear me? Yep. I think to me, it's it's kinda just intuitive in the sense that when you take the derivative of an exponential function, usually, there's, like, a constant rate of increase. And because the uniform distribution represents, like, a constant rate, and therefore, you... That's what you're measuring. Right? Because isn't that what the transformation is doing for us? Like, that's kinda what XD is asking. It's like, what is the transformation showing us? And isn't it just the difference between the derivative of something to the other? So you go Yeah. I think this exponential graph to to... I'm taking a derivative to get the new representation.",
+   "answers": {
+    "base": "Assistant: Brady",
+    "base_fewshot8": "Yes. We... During the preprocessing problem where we had the... like the problems where the, like, x co... Was part of the group that was independent of y but was, like, I don't know, a part of it... The normal distribution is part of the function that is a function of x like y. It turns out that because x is not dependent on y, it does not change the normal distribution and neither does this product because x and y, like, were separated for this one. But for this distribution, this factor in front here, it turns it to a uniform distribution. So it's, like, the uniform distribution is dependent on some of these... This other parameter. And therefore, it still retains the, like, general general characteristics of being normal and the uniform distribution as well. It just so happens to be the same distribution of the two.",
+    "sft_B": "I think it has something to do with flatness. Yeah. It's",
+    "dpo_A": "I think so. I think when we were talking about, like, linear transformations, I think something... I forget the exact, like, theorem or whatever that, like, if you transform a function that's... If it's uniform, like, a straight line, then it will still be a uniform. Like, one, two, three, four, five. It'll just, like... And it'll just stretch or shrink it accordingly. Like, I'm pretty sure that's what it was. I'm pretty sure",
+    "dpo_B_window": "I think it has something to do with flatness. Yeah. It's always... A uniform distribution... I always find it, like... Because it's the, I don't know, the most intuitively... Like, I understand it because it's like in, like, every option is the same. Like, one, two, three, four, five is exactly the same as two, three, four, five, six. Like, every single probability is the same. But I think that gets to something that's also interesting when we see derivatives, is that even though it doesn't look like that, it's the same as a constant one. So therefore it's it's a flat line, which I I guess is interesting. So it remains constant as one. I I think it's beautiful.",
+    "dpo_B_final": "The formula for the it's it's formula... It's kinda, like, the step above, but it's just, like, constant. The function of uniform distribution is just constant. Like, it's just, like, a straight line. Does it have to be strictly increasing? Like, is there an assumption? No. It just has to be, like, a line. It doesn't even have to be one to one. It could be two to one. And it could be, I guess, multiple to one, but it's still uniform."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B110 Market Dynamics and Product Analytics",
+   "session": "B110 Session 15 - What can we accomplish with Principle Component Analysis?",
+   "minute": null,
+   "question": "To teach it? How does that",
+   "replies": 2,
+   "mine": "[NAME], it's on duty. School is free today, guys. You can go home. Go to school. [NAME] agrees.",
+   "answers": {
+    "base": "Answer as: Brady\nClass discussion in B110 Market Dynamics and Product Analytics - B110 Session 16 - The role of PCA, matrix operations, robust statistics, and working with exploratory data set\nFocused LOs/HCs:\n- #correlation: Apply and interpret measures of correlation; distinguish correlation and causation. (H) FA\n- #b110-marketAnalytics: Utilize analytical techniques and apply statistical analyses to market research questions.\n- #b110-researchStrategy: Assess the role of market research and consumer psychology in decision-making and strategy formation.\n\nReadings and pre-class instructions: ### Study Guide ### What is a correlation matrix and how can it be used? Is it useful to have a correlation matrix of my variables? What can I infer from it?\nWhat is Eigenvalue and how does it relate to correlation? Can I run PCA manually?\nHow can I determine the number of principal components to use? What is total variance explained?\nHow can you determine the statistical significance of principal components? What do you consider a significant value? Where do you get the tests from?\nHow can you derive consumer preference model using principal components? Can I simulate consumer purchases using the preference model?\n\nReadings:\nWatch:",
+    "base_fewshot8": "Alright. So why don't you teach the class, and I'll be going. So that's\n\nWhat do you say?",
+    "sft_B": "okay. [NAME], be honest. [NAME]. Are you being sarcastic? Like, [NAME]? Please. Please. Please. Please. Please. Please. [NAME]?",
+    "dpo_A": "okay. [NAME], be honest. [NAME] by... Well, you can't actually do this, but you can you can do this. If you know anything, please tell us something you know, but don't use anything on this lecture from this class before the the survey.",
+    "dpo_B_window": "awesome. So, like, go ahead and, like, teach people now, and I'll come back after. Great. Okay.",
+    "dpo_B_final": "That's awesome. So, like, for instance, when we do PCA, it's, like, one of the things that we utilize, a technique is in clustering. So what what what... To simplify it, it's like we can identify patterns in data, and so if we are looking at marketing or sales, we can utilize that technique to create, like, a strategy of, like, what profiles look like so we know what what age, like, what makes them buy so we can buy them, then. I guess what could that look like in the world of, like, Pokémon go in b California or something like that? We're working in Silicon Valley, so I want it to be Silicon Valley. It's"
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "EA50 Empirical Analyses",
+   "session": "EA50 Session 1 - (1.1) Empirical Analyses Introduction",
+   "minute": null,
+   "question": "So in in in our unit of problem solving, we'll be addressing these... We'll be looking at these two questions, which will kind of be our motivating questions. I wish we could solve these questions in a semester. spoiler alert, we probably won't actually solve these questions. But, also, you know, pressure release, you know, you're not expected to solve these in a single semester. However, what we... What you can expect is we will start developing tools to help us address these questions. Right? So we will be developing... We will be using these questions, which are big, meaningful, important questions to practice and develop tools that hopefully... That when... After you graduate and get into the world and start, you know, changing the world, maybe you can help us solve these these really important valuable questions.",
+   "replies": 3,
+   "mine": "Yeah. You have up to seven twenty four hour deadline... Oh, assignment extensions. So if you... React folks. React",
+   "answers": {
+    "base": "Professor: Is Brady you here?",
+    "base_fewshot8": "These policies in our cornerstone courses are designed to encourage consistency and punctuality, emphasizing that in an academic setting, timing and reliability are as important as the content of the work itself. The policies promote a structured learning environment where students learn to manage time effectively and meet deadlines, critical skills for academic and professional success. These rules help all students maintain a level playing field, ensuring that no single student has an unfair advantage due to their schedule or personal challenges. Furthermore, these policies teach important life lessons about accountability and responsibility, equipping students with the ability to plan and prioritize their tasks efficiently. Essentially, these policies foster a sense of discipline and commitment, which are invaluable for navigating the structured demands of higher education and the professional world.",
+    "sft_B": "Oh, is it you? I'm just saying, like, I just remember mine being rather low. Like, when I finished a class, I think I couldn't believe it was, like, 25, 30. So I'm not sure if that was, like, a bungled application or something, but that's just what I remember. And I think, like, the... If you're late, you're, like, they try to make it up. So, like, if it's late, like, let's say 17 minutes late, they won't take it off. But, like, 30 minutes later, they'll take a 30% off of it.",
+    "dpo_A": "Oh, where am I? I'm just doing the one I did just now. Can you go back? Yes. Yes. Yep. Yep.",
+    "dpo_B_window": "Oh, is it you? I'm just saying, like, I just remember mine being rather low. Like, when I finished a class, I think I was only 52%, and I just remember it, like... And we would have to use it.",
+    "dpo_B_final": "So I'm not sure if this is true, but, like, when you don't submit it at all, you're just, like, here's your... You get a zero. Right? That's... That... What's the non..."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B155 Capital Allocation and Value Creation",
+   "session": "B155 Session 10 - Projecting Growth: Case",
+   "minute": null,
+   "question": "Yeah. Why do we need to project the... Why why is projecting that necessary?",
+   "replies": 0,
+   "mine": "For the sake of the business? Like, why why would he even try and project? Because because he's facing as... Like a... Like an option. No? So he wants to know which way to go. So And to project, you can see the final value and make a decision on that.",
+   "answers": {
+    "base": "I'm not willing to do your work for you. You need to take the problem and turn it into a plan. One thing you should think about is why the company might be doing this",
+    "base_fewshot8": "It's necessary to project the cash flows and values because a lot of the this is what's missing in this case, right? The, like, the, you know, the that the projections are necessary because a lot of people right now are going into startups to do is just funded and do these things and just invest all this money in it and get it to the point where it is booming right now, but it's not... It's not actually succeeding for a long time and it doesn't look like we can keep this thing growing. So when I you know, and it is just them raising more money, but then you also have to think about, you know, like, when they're running short and running short a lot, in this case that means that it's they're burning more money than they're, you know, bringing in, so they have to find ways to lower their costs or, you know, they have to make more money. And so that's why projections are important because if you don't have the projections for one that you can't actually see how... The numbers actually work in all of these are you still profitable and things like that. But it's also just because what I've seen with these kinds of startups are they always have",
+    "sft_B": "I'm not sure. I'm sorry. Did you say that again? I just I just... Something's really lagging. We we need to project the growth of profits based on the economic information. Alright. Why do we need to project? Yeah. I",
+    "dpo_A": "I'm not sure. I'm sorry. Did you say that again? I just I just... Something in my left ear was just constricted. Can you repeat the question? Oh, no. The... So this is just for the... The markup was just for 30% for the reasons we've spoken about already. So then why we would need to do the additional exercise... Projection exercise is, like, we wanna know, like, where will it actually stand? Because we looked at how much cash... We have to return, and then... And if we wanted to plan for this, what other things need to happen? Not only just, like, is it even feasible? Because... And I know that's not a class understanding, and and but if we we raise our rate again to 35%, then we see a big drop off. We see a p percent decrease in revenue, and we're still losing money. So I think there's an understanding here of, like, maybe it's not possible to just, like, maximize our sale. And then also, what if something happens to us? Like, what if there's an increase in in utilities, and it's no longer worth it? Because we we we need to be able to give",
+    "dpo_B_window": "I'm not sure. I'm sorry. Did you say that again? I just I just... Something's really lagging. We we need to project the growth or we just need to take the current results as they are and then say, like, we're going to divide in five years and then assume 15%, growth rate. I'm I'm",
+    "dpo_B_final": "For the balance sheet? Yes. Right? Like, because..."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": true,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "FA50 Formal Analyses",
+   "session": "FA50 Session 4 - (2.2) De Morgan’s Laws",
+   "minute": null,
+   "question": "I agree with that. Like, that would... It's not... It's... There's nothing wrong with it to write it this way. But remember, wanna just make the atomic sentences as simple as possible. So, like, it's a little confusing because you... If you missed and did not in your definition of p, then you would kinda be confused. Brady?",
+   "replies": 0,
+   "mine": "So I wanted to ask, I did originally do that, but then I recognized this is, like, an exercise for the class. And so I thought she wanted it in the sense of, like, p and c. But then if p equal... I mean, if p equals lead did win the championship, then it would be in the brackets not p and c, and then the negation would then affect that. And I thought you wanted the exact example of what we did in the textbook.",
+   "answers": {
+    "base": "It depends on how we define p in this scenario. P = [NAME] did not win the championship last year. In this scenario, you should have did not win in your definition.",
+    "base_fewshot8": "work with the instruction on how to define and separate atomic sentences. The confusion you experience will affect your understanding of logic and the effectiveness of your answers.",
+    "sft_B": "So I wanna ask. On, like, the format of, like, the linguistic function, why do we have the variable p, q, and r and not, like, separate different ones? And what do we mean by atomic statement there?",
+    "dpo_A": "So what you're saying, [NAME], is that we could even simplify it a bit more to make it, like, less clunky and unnecessary by just doing p and q? Yeah. It's like, p and q. Sorry. P and q. And it doesn't have to be, like, not win. If I was win is enough. Yeah.",
+    "dpo_B_window": "So I wanna ask. On, like, an application of, like, class debate because we're also talking about the application of, like, in the West of, like, arguments. So if we were, in a debate team, is this, like, a normal way of, like, talking to each other? So, like, someone is proposing and then someone comes with their negate and then you keep going with your negatives and positives. Or do you, like... Do you have to, like, pull the the negatives together and then present them as, like, one argument on one side and then the other side? Like, does the logical process matter? Because, like... I know I asked this question a few weeks ago, but I never really got a great answer. So, like, if you had to give me, like, a direction in the sense of when you're, like, in a debate, does that matter then how you flip it? Like... Because on our team, we kinda do the whole process of negatives and positives and then we present it to each other. And some of our team, they would rather, like, present them all as, like, one argument at once and then the other. Which is more correct?",
+    "dpo_B_final": "Instead of using the union, we can use the disjunction. So, like, instead of writing it as q, it can be written as o and r."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": true,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "MC50 Multimodal Communications",
+   "session": "MC50 Session 21 - (11.2) LBA Workshop",
+   "minute": null,
+   "question": "Yeah. So... But we... Which is... What what side did you choose?",
+   "replies": 0,
+   "mine": "It was like... It's a contradiction. Like, things that... Because everything we've been reading is like, oh, Utopia isn't actually a Utopia because there's always something dark underneath. So, like, using that same context, I was like, oh, pastel. It's a connotation of beauty. But when you dig in, it's like, what does it really mean? It means it lacks the personality. So therefore, it's a contradiction.",
+   "answers": {
+    "base": "On which side do you choose between Lighthaven and The Tenderloin? As a Productive Creativity student, you know how important it is to consider the way your location shapes your work and your creativity. Which of these two spaces provides the best conditions for your productivity and creativity, and why?\n\nBefore we can consider whether Lighthaven or the Tenderloin would be the best choice for a Productive Creativity studio, we need to understand the unique attributes of each location, their historical context, and what they might offer for a workspace that celebrates productivity and creativity.\n\nLighthaven could be seen as an oasis of productivity, a place that celebrates the nuances of luxury, indulgence, and high-end products. Lighthaven's environment might inspire a sense of indulgence that could lend itself to creative problem-solving and the stimulation of new ideas. The pastel hues and sumptuous seating arrangements could serve as a soothing backdrop, reducing stress and fostering a sense of focus. Furthermore, the presence of luminous materials and comfortable furnishings might contribute to an atmosphere that enhances productivity and the flow of creative thought.\n\nThe Tenderloin, however, offers a stark contrast. This area, often referred to as a 'hoodlum haven,' is visually and contextually challenging",
+    "base_fewshot8": "You have a substantial set of notes so far, so I won't go over that. But today we're gonna come up with our synthesis. And so, when you start brainstorming your synthesis, you really want to start with just the lo",
+    "sft_B": "On side. I want to say on the side side. On the opposing side.",
+    "dpo_A": "On side. I want to say on the side side. On, like, on",
+    "dpo_B_window": "On side. I want to say on the side side. On the opposing side.",
+    "dpo_B_final": "The pastel side. Interesting. Okay. Pastel or the lip color. Okay. Cool. I'm curious."
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B145 Venture Initiation and Valuation",
+   "session": "B145 Session 14 - Case Studies in Comparables Valuation",
+   "minute": null,
+   "question": "Okay. So we need to go beyond these revenue figures. Right? Because, actually, like, what's the interpretation of a negative 3.82? It breaks down. What kind of KPIs would you be interested in or figures? Yeah. Brady?",
+   "replies": 0,
+   "mine": "I would say, like, market capitalization. Like, if you're running at a negative, then are you, like, destroying the market and taking everything to, like, justify these, like, burn rates and high payments and, like, your high... I guess, it's usually sign... Symbolizes, like, fast growth, and they're rapidly expanding and, like, they're they're buying up, like, little land or, like, hiring a lot of engineers and stuff. And so if if I look at their, like, 10 k or if I look at their operations and they're not doing that, but they have the negative value, then it's, like, a red flag. And, like, okay. We have to be careful. But if if both of those match, then it's okay that there's a negative. So, like, you have to... Depending on the situation.",
+   "answers": {
+    "base": "What if we look at the total addressable market and how the company's growing its market share. This might provide insights into its revenue potential. Another aspect to consider is Linkedin's pricing and how it makes money. They charge subscription fees for LinkedIn Premium and Recruiter. So, it would be helpful to compare LinkedIn's revenue and growth with competitors to evaluate its value proposition. Additionally, we could look at LinkedIn's growth compared to other companies in the data analytics and software industry to establish its position in the market. Lastly, we should consider LinkedIn's expenses and costs to determine its profitability.",
+    "base_fewshot8": "Sorry, sir. Yeah, so for the Facebook one, it's like the CEO, like, disclosed 475 million in revenue in 2010. And then in 2011, it's 8 billion. And then in 2012, it's 22 billion. Yeah, so I think the trend is that the number like, how much the revenues are increasing from each year is is pretty consistent or at least increasing like a lot. Yeah, that's very interesting. I think... Yeah. What I think is something to be noticed is like the short time of periods where the stock prices are increasing. And I think for comparing like big tech, it's really like just by looking at one data point might not really make sense. We should probably look at like the the whole trends, like a five-year period. And... And then like using some other kind of indicators, like the investor sentiment to see if the stock prices are really going high. I think for a startup, it's probably like you would have like a lot less time to do that. You probably would want to keep it simple for a startup, and then just use the trend, and then like compare like to other companies.",
+    "sft_B": "What if we look at, like, their open and close, those percentages? And then, like, their net average per per week and stuff like that because that's their... For example, 27,000. That's what they made a week, and that's a fairly stable amount. And so is there... I'm assuming we scale that as well, like, per year? And that's where... That's where I was going to go. And that's where, like, we can compare it to another company if they're, like, enterprise, I guess, companies, how much they earn a week. That may be a pretty good value because... Or, like, comparing... I don't know if we're comparing LinkedIn, like, the company or LinkedIn, the software. Maybe LinkedIn, the software could be a bit better because, again, there's a monetization.",
+    "dpo_A": "What if we look at, like, their open jobs, because they're growing relatively fast. A lot of job creation happening for them.",
+    "dpo_B_window": "What if we look at, like, their open and close, those percentages? And then, like, their net average per per week and stuff like that because that's their... For example, 27,000,000 is what percent of the total, let's say, numbers of audience that they have? I don't know. Are",
+    "dpo_B_final": "Would you not look at the valuation, the percentages of sales? So, like, what percentage of company is this? What is their margins, generally? Like, maybe do a trend analysis of, like, what this companies, the comparables did in previous years to to be able to understand, like, what are the year to year changes? And I think there's generally, like, less variation in that across, like, even in the ups and downs, maybe less as well. Like like, I... You can do all these calculations with multiples that are, like, pretty high up, but then if you look at the percentage changes and the operations, it's so much easier to get the trend to understand what's actually happening with the company because, again, like, just because it's a company doing AI, sometimes, like, their revenue goes down 40% every year because of cap... Like, unique situations they don't tell you. And so, then you need to do something else to further inform. But I think multiples are, like, a starting point. Right?"
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "FA51 Formal Analyses",
+   "session": "FA51 Session 1 - (1.1) Qualitative Correlation",
+   "minute": null,
+   "question": "Yeah. That's great. So let's say height now and height in the future. So h... I'm just gonna go call it h one and h two. Right? So how will we create a scatter plot from bivariate data? Very easy question. I know you all probably know this, but let... This is... Let's let's play along. Yeah. Brady, tell me. What's the way to do this? What do we do with with our data points?",
+   "replies": 0,
+   "mine": "Yeah. So you'll, like, measure the heart now. So it should be like the h one, which is the x axis, and then you make the plot. And then heart and five years, whatever [NAME] said, and you'd make that plot. And then you trace it up and then to the left, and that's... It'd be your h two. Right. Exactly. So so you use the",
+   "answers": {
+    "base": "To create a scatter plot from bivariate data, you would place the independent variable on the x-axis and the dependent variable on the y-axis. Each pair of values (x, y) from the data set would then be plotted as a point on the scatter plot.",
+    "base_fewshot8": "To create a scatter plot from bivariate data, we would plot each data point as a single coordinate on a two-dimensional plane. The first value of each coordinate corresponds to the value of the first variable (h1), and the second value corresponds to the value of the second variable (h2). This allows us to visually analyze the relationship between the two variables by observing patterns, trends, and clustering of data points on the graph.",
+    "sft_B": "You graph, like, x axis will be on one and then the y axis would be the other, and then you would put the values into each, and then you will plot them. Like a scatter plot.",
+    "dpo_A": "We graph, like, x axis will be on one and then why, like, x or y axis will be on the other.",
+    "dpo_B_window": "You graph, like, x axis will be on one and then the y axis would be the other, and then you plot the points between them.",
+    "dpo_B_final": "We plot them. You place them... Plot them in the chart as a dot on the scatter plot."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B113 Enterprise, Design and Optimization",
+   "session": "B113 Session 15 - Integrating IT and RPA",
+   "minute": null,
+   "question": "so process systems, strategic alignment. So process, especially the process part, we'll talk about in activity two. So that was the breakout there, Bobby. And there is also an application for humans and orgs. And this context with the readings, what could that be? How could we apply humans and orgs? What do you think? And before I forget, assignment two, there was a small change. So I... Because some of you asked about it. I mean, I've increased the word count limit, and my my partner wasn't really into that. But at least we have... We added something that the explanation for the the template, the number sheet, you know, you can do this in form of footnotes or maybe in the appendix so that it saves you some space there. So that helps a little bit at least.. Alright. So humans in the works. How could this apply?",
+   "replies": 0,
+   "mine": "Brady? How many humans can we let go of in our org once we implement automation? No. I'm sorry. I'm sorry. Like like, realistically, I think it's it's how it changes your... The people that you have, what their role changes into. So they stop having to do, like, menial tasks and, like, how can you actually use their ability and their mental capacity now that you get rid of the, like, automated, not fun task.",
+   "answers": {
+    "base": "{{Confidently speaking to the professor}} Professor: Your insights on aligning human and organizational strategies are well-aligned with the frameworks of strategic alignment. The integration of knowledge management and strategic management through enhanced communication and support systems like SLTDs, particularly in web3, underscores the importance of leveraging organizational and technical knowledge for strategic objectives. Considering the application in human-oriented contexts, such as in patient care or educational settings, could significantly enhance the understanding and implementation of RPA in various sectors. Here, leveraging RPA for predictive analytics and precision health could improve patient outcomes, as suggested in the study on AI ethics in healthcare, indicating a broad application potential in improving human-oriented processes. Regarding strategic alignment, the concept of exploratory learning with RPA could transform organizational strategies by automating routine tasks, allowing humans to focus on complex decision-making and value creation. In educational settings, this approach could revolutionize teaching and learning by automating administrative tasks and personalizing learning experiences, making education more efficient and tailored to individual needs. The integration of RPA in educational settings could thus be facilitated by creating an atmosphere conducive to trust and innovation, where partners like the State Library and Information Technology Directorate (SLTD) play a crucial role in supporting RPA development. This partnership could lead to the",
+    "base_fewshot8": "So I think the most specific risks right now with RPA applied to education is that there is a lot of fear of job loss to the human parts that will be affecting them so immediately right away. So we're going to start losing all of our professors and faculty members and mental health professionals. So this could cause a massive amount of anxiety and depression and the students will definitely suffer from this. But also right now in education, humans are the ones that interact with students the most and they're also the people that will be trying to catch any fraud that's going on. So I think this could really counteract that security system that we're already having. So for example, if we get one fake claim and an RPA bot gets away with all the claims and the person that's responsible for checking all of those might get away with it. So we'll find out if it's really happening later on.",
+    "sft_B": "Yeah. I mean, just with what we've already been speaking about, like, it's more of, like, the whole dynamic between, like, an... Like, a group of people or an organization. And it can integrate with robotic process automation in, like, the processes where you have, like, people interacting with people, so information being shared between two people. And if you can integrate RPA, then you can automate that process of, like, transferring that information in a more efficient way. So maybe it's, like, getting information about, like, scheduling meetings, or it's maybe, like, deciding what to eat in this group, and then you're you're talking about the five minute meeting with each other. And if you can automate that process where, like, they're getting inputs from, like, the computer, and the computer is finding the most efficient solution. And so, like, it's it's optimizing the human experience of, like, working with each other and, like, being more efficient.",
+    "dpo_A": "Well, could maybe use process system? Like, it just applies the rules that humans have. So we we make a process system for whatever, you know, account... Things in an organization. And then, within the context of, like, what humans do, it allows for processes to happen so that we can follow the same rules, but it just follows this through. So we we don't have to think about it for every step. We can just define it in the beginning, and then it follows the same path every time.",
+    "dpo_B_window": "Yeah. I mean, just with what we've already been speaking about, like, it's more of, like, the whole dynamic between, like, an... Like, a group of people or an organization. And it can integrate with robotic process automation in, like, the processes where you have to interact with each other, especially, like, in human systems. I guess this would be more so, like, in larger scale organizations that are dealing with, like, lots of interactions, interactions with people. Because otherwise, you know, the RPA is gonna do most of the process anyway. But I think where it can be helpful is in this, like, human interactions. And if you have an objective you wanna achieve, maybe it can be, like, automated to take inputs and then match these algorithms or whatever, and then the computer tells you, like, if you're saying this to person a, but this is what this person wants, this is what you need to say to them. And then then it just saves that time of you having to go through it. And then a solution that could possibly come from that is that it can gather all, like, data of, like, I don't know, like, customer feedback from customer service or",
+    "dpo_B_final": "I think there's a good kind of overlapping between the main theme in the textbook between RPA and human works because RPA... There's a very similar... There's a good degree of overlap between how we apply, like, these constructs to RPA and, like, human works. But with RPA, we're looking at more of the procedural applications of, like, technology. And then with human works, it's, like, it's a more... And, yes, I can talk about the... What's the opposite of RPA? It's like HRMA, like, human works and also human resources management. But what I... What I took from it was the strategic application of it rather than the systematic, like, the procedural application. What a great point."
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": true,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B155 Capital Allocation and Value Creation",
+   "session": "B155 Session 21 - Optimal Capital Structure for a Growth Company I",
+   "minute": null,
+   "question": "Alright. Maybe let's focus on trade... Our theories first before we get into the poll. Brady, what is the trade off theory of capital structure, and how do you relate that to growth firms?",
+   "replies": 0,
+   "mine": "You have, like, a specific level of debt. I think [NAME] kinda touched on it, but, like, specific level of debt that minimizes your WACC, but doesn't introduce you to too much, like, financial distress cost. And so you're at a at a rate where, like, you've traded off having... You have the tax shield to a certain level, but then you're not getting to the point where it's too risky where something may go wrong. And then I guess this what this special sense into. Something may go wrong, and then you you may go bankrupt or, like, the high risk, I guess.",
+   "answers": {
+    "base": "Okay, professor. The trade-off theory of capital structure suggests that companies can use different types of financing, such as debt and equity, to achieve financial objectives. For growth firms, the trade-off theory suggests that they should use a combination of debt and equity in order to minimize the cost of capital. In particular, a higher proportion of debt financing can reduce the cost of capital, but also increase the risk of bankruptcy. Therefore, growth firms need to find a balance between these two factors to optimize their capital structure.",
+    "base_fewshot8": "The trade off theory of capital structure suggests that companies manage the proportions of debt and equity based on the balance between the benefits of using debt to lower taxes (as it increases the return of the firm, R-E) against the risk of default, bankruptcy, and other downside of having debt. If a company is growing, it will tend to increase debt for more internal finances, so it will reduce its equity financing because of the premium of security to equity holders and a lower return on equity. So, as a company grows, it tends to decrease its external equity and increase its debt and internal financing. So, that's the relationship.",
+    "sft_B": "So just with debt, it's, like, an interest paying, like, obligation and you have to pay it back. And that that matters to, like, how... For the... When you think of growth companies and how you wanna finance, like, when you think of, like, it's, like... I'll give you a 103 example. So in the nineteen hundreds, we wanna get you from the nineteen sixties. They gave us debt. But it's a very risky business, and it's, like, super bad to pay. And that doesn't work as a very good signal. You need a strong and reliable signal for your shareholders to, like, view you as if you're a good company to work for because they're having to pay for a lot of their shares back.",
+    "dpo_A": "I just did. Like, I thought... So The... With The trade off theory, you kind of have this, like, level of financial distress, and your operations can't grow or become debt heavy because maybe maybe things are choppier. You don't wanna be in that space, but if you don't have debt, you may not be able to do as much growth. And so it's kind of the, like, optimal level of debt and how much growth you can do before you actually do get that, like, financial distress. And then the theory relates to the growth firm in the sense of, like, how much growth can you afford until you actually maybe... I don't know. Put in too much debt. And so you can't really operate for a long time in this theory.",
+    "dpo_B_window": "I just did a quick on Cap. It's like, it's when the the the less debt you have, like, the the credit rating is, like, that... The the the amount of equity you have in terms of percentages is a value. And so the more debt you get, it's, like... I don't know if I can express it well, but it's, like, a declining rate, like, value. But if you have too much debt and then the company is, like, highly leveraged, then you're you're using financial leverage, which will rather amplify risk, which is normally, like, against a strategy. Mhmm.",
+    "dpo_B_final": "I think in the sense of the theory, you can you can look at it as, like, I need debt because I want cheap capital. The theory seems a lot better than, like, the other theorems, which is, like, if you have more debt, is it better for your business? And I think that's more applicable, especially for growth companies because, like, debt is usually cheaper than debt, and so you have to weigh that. And then I think it comes down to tax shield as well. But it's a fair question that, like, is more debt always better? Because if you're too leveraged, then you risk, like, jeopardizing your... Both of your credit rating as well as also, like, the risk that comes with growth companies is that they're more volatile, and so they could also jeopardize your, like, the hierarchy of things in in that that, like, your equity over debt,"
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "MC51 Multimodal Communications",
+   "session": "MC51 Session 4 - (2.2) Interpretive Communities",
+   "minute": null,
+   "question": "and eighties. Okay. That is true.",
+   "replies": 1,
+   "mine": "Yeah. I'm just looking at the images here. There's a lot of, like, consumerism. And I guess when when you have a time of, like, economical growth, so they had high economical growth and low stress, like, wasn't any war or anything. So this could be, like, a very high consumerist piece and maybe talking about consumerism across America. So the artistic manoeuvre. Do you see, like, bah bah bah? That's a gambling thing. You know when you gamble? And it's... And I think that's close to Vegas. Right? And so it's like seeing these, like, these, like, symbols of, like, consumerism and and politics. Consumerism and politics is what I'm seeing mostly here.",
+   "answers": {
+    "base": "Why is your house like this? I'm so sorry. And, unfortunately, I've been thinking about that while you are here. Okay? So that's why I said that you can watch me or your roommate also make $1,000 for cleaning his house every month. I would like to show you some emails between me and my roommate. Okay? And you can say whether or not, you know, you recognize any of this and if you believe me. So, in fact, let me show you first some sentences he wrote. Okay. So, here's an email that he sent to me, I have sold my flat. Then I will show you where he actually went and where he took the pictures from. And what are the things he did? Okay? So, all these pictures were taken at different locations in New York. So, all these are locations in New York. But then, here's some captions. He said, he wants to see me. What he did is, I'll show you some scenes in New York where it's all about second and more life scenes. You know what's special about New York? Well, for example, you can see lots of old buildings in New York that people still have them being taken down. But",
+    "base_fewshot8": "Yeah, I see where, and I'm trying to recall. Someone said that, like, this community will determine, like, how you will interpret things. It's like if you're in, like, a community of a really big tech firm, you're going to like, the information is going to be presented to you in a way that's going to shape how you consume it.",
+    "sft_B": "Why is your house like this? I'm so curious.",
+    "dpo_A": "Why is this relevant to this time period? Because as you can see here, it's kind of, like, incorporating technology and, like, the influence of technology and how... What was happening at the time. So it's in line with that. The 80s is very, like, popular amongst tech. So yeah. That's why I said, you'd say. Because they're they're not, like, direct. It's not like, oh, and in the 80s, you know, technology was, like, this and this. It's more so, like, what's happening. That's why I chose this quote. Yeah.",
+    "dpo_B_window": "Why is your house like this? I'm so curious.",
+    "dpo_B_final": "Okay. Alright. Cool. Alright. So we'll make a note of that, like, in terms of the social environment where where it was created."
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B110 Market Dynamics and Product Analytics",
+   "session": "B110 Session 23 - Marketing Finance Intersection: How do you turn marketing into value?",
+   "minute": null,
+   "question": "K. So I will send you no. [NAME]?",
+   "replies": 2,
+   "mine": "Yeah. Like, I agree I agree with [NAME] a lot. So, like, what this question is essentially asking is, like, there's two things. Number one, like, how much money? Like, $2,000, which especially in 2009 is a lot. And then also number two, like, without approval, which I think is one of the key parts of this this little segment. And I agree with it a 100% because number one, the people you're hiring, like [NAME] said, is very affluent community. So you're not hiring just like a minimum wage, you know, high school graduate. You're you're hiring people who are, like... Have probably spent some time in, like, service industry and a lot of their professionals, and you trust them to make good decisions. And then number two, this actually came from Netflix's, like, playbook thing where they were like, we will treat you as an adult because you're an adult. So, you know, if you need a laptop, you will get a laptop. But, but it's real. It's real. But, like, I think what that does also makes you think more critically, which is what you want from your workforce, is to actually have critical thinkers. Not, oh, the policy says I can only refund you $125, so I'm not gonna give you 127. Like, you know what I mean? Like, we want people who can actually work, and so that's what this is, and it's good.",
+   "answers": {
+    "base": "Good morning Professor K, yes, I would say in the article, it's quite evident that the definition of carton consumers is quite unique and possibly there's no such thing as a certain exact demography. One of the main points in the article was that low-income consumers tend to buy cartons of milk to really save money. And if that happens then any extra cost incurred would be more than bearable for such low-income consumers who are more than willing to spend for the sake of saving money. I think it's quite evident that the carton consumers belong to a particular demographic strata as the article also mentions that it's probably not the case that every consumer is highly price-sensitive, so there's a special type of market segment that doesn't have much choice in the type of products available for them. Therefore, they're more willing to spend on something if it's something that can help them to save money in the long run. So I think that it's an important point to be noted because to truly estimate the lifetime value of a customer, we need to consider both monetary as well as time value of money. And in this case, where a consumer is willing to spend more for the sake of saving more, it is definitely important to be aware of how a",
+    "base_fewshot8": "K I'm actually in Spain, so... K, so, basically, I think it's important because, basically, you... This is actually the way they invest in their investment in the customer. So, basically, so, like, they try to create customer loyalty. So, like, they try to like, use customer data to, like, see who's the most important customer for them. Like, so, the more money they spend, the more they, the more, like, appreciation and empathy you get. So it's like, like, a like, the a better customer service and, like, more like benefits for them. Like, even though $2,000, like, is not that much. When they are facing a very, like, large array of brands in that very small market, like, they, like, they have to like, like, be the best at something. Like, for them to like, have that, like, privilege or, like, the thing that makes them, like, a little bit different. Like, if, like, having that leads to, like, more, like, people coming to like, to that place, so it's like, like, the very thing that, like, makes",
+    "sft_B": "Good, [NAME]. [NAME]. What?",
+    "dpo_A": "Good, [NAME]. [NAME] from Brazil in in in Brazil or wherever. But why do we care? So that's a one sided thing of financial metrics. Okay. Or even just on marketing. One side marketing, it's like, we need to make sales to sustain our company. But I think it's important because people want that feeling of, like, you know, Ritz-Carlton, like, the the customer matters. And you feel like you're gonna get a better experience when we're paying that price for a customer experience. I don't know if you",
+    "dpo_B_window": "Good, [NAME]. [NAME]. What?",
+    "dpo_B_final": "Do you like it? Yes. It's actually the"
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "MC51 Multimodal Communications",
+   "session": "MC51 Session 3 - (2.1) Communication Design",
+   "minute": null,
+   "question": "So, see, Brady, what is discriminability? What is the... What's the principle of discriminability? What does it",
+   "replies": 0,
+   "mine": "mean? It's the ability to make that... Be able to do... Distinguish things from each other. So whether that's a visual from the background or visual from other visuals, it's being able to, like... It's an encoding process that makes you say, okay. This is this information. I can group it there, or I know it's different from this information. Okay. You can discriminate information within it from other information. Okay.",
+   "answers": {
+    "base": "Professor: It's a subtle principle. And perhaps too subtle for right now. Let's try something a little more concrete. What is the principle of ordering? What is it? > Note: (The Professor still continues to ask)",
+    "base_fewshot8": "Discriminability is basically your brain's way of saying, \"I can tell the difference between different things.\" It's all about making sure that every single piece of your slide deck is a bit unique and doesn't just look like a clone of the last one. It's like giving your presentation some personality. You don't want to be mixing things up too much, but you do want to make sure that each section is just slightly different from the next so that your audience knows that they're looking at new stuff. Basically, it's about giving your slides a little bit of variety, so you don't end up making your viewers nod off just because they're starting to recognize a pattern. It's about adding just enough change to keep things interesting and easy on the eyes. Remember, the goal is to make sure that your audience stays engaged and doesn't feel like they're reading the same slide over and over again.",
+    "sft_B": "mean? It's, like, the uniqueness of an object. So if we can give a clear percept, like, distinguishing feature that they can discern an object that is clear and it can be told apart. And the human eye can only tell apart so many elements on an image. So we shouldn't be overdoing it. We shouldn't be using 20 different colors. We should be using, like, three or four maybe.",
+    "dpo_A": "mean? It's the property of being able to distinguish one thing from the other, like one thing from the other. So it's... It's an identifiable...",
+    "dpo_B_window": "mean? It's, like, the uniqueness of an object. So if we can give a clear percept, like, distinguishing feature that they can discern an object that is clear and it can be told apart. And then, like, we can use like GIFs and colorful graphs and stuff that's easy to read because it helps identify that.",
+    "dpo_B_final": "mean? Yes. I think it's like this principle of differentiating between things and being able to distinguish them. And it's like, each slice of this pie, like, looks the same. It's difficult to tell which is what."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B155 Capital Allocation and Value Creation",
+   "session": "B155 Session 21 - Optimal Capital Structure for a Growth Company I",
+   "minute": null,
+   "question": "Yeah. Yeah. So so what exactly is the trade off?",
+   "replies": 0,
+   "mine": "It's debt and, like, your debt... Like, how much debt you have, your capital structure debt?",
+   "answers": {
+    "base": "To support the growth of a company like Tesla, it is important to use a capital structure that maximizes value creation and shareholder wealth. A key consideration is financing capacity, which means having access to the necessary funds to support growth. Depending on the nature of the business, a company like Tesla may need to have a higher proportion of equity compared to debt, as equity allows the company to grow and take on more risk without the burden of fixed interest payments.\n\nThe text suggests a growth strategy for Tesla that would balance debt and equity financing. The company would undertake growth-oriented investments in a range of sectors, including transportation, environmental solutions, and energy efficiency. The company would use a mix of debt and equity to finance these investments, with a particular focus on working capital and cash-based investments.\n\nTo optimally capitalize on growth opportunities, Tesla should leverage a combination of equity and debt financing, while also considering any relevant tax benefits and the impact on their financial situation. Overall, the goal is to find a balance that supports the company's growth ambitions and creates value for shareholders.",
+    "base_fewshot8": "What is the trade off between the two? Let's go with this one. But what is the trade off between the two? Increase bond coverage and some features, let's say yeah. Because they can't both be increased. So what do we have to assume here? I'm assuming that dividend payout ratios and investment ratios that are fixed and and that's one thing. Right. But the other thing is that you can have a low cost of debt. Right. And I can also have a low cost of capital. Is that right. So that's the trade off that is. And now that. So we. This person says there's a low cost of debt, there's a low cost of capital. That's possible with this kind of an environment, but not possible with this kind of an environment. And I would agree. So that's the trade off that. If you look at the Enron paper that I sent you, that's an extreme example of this. So this is possible, but this is not possible. So this is the trade off that that's what you need to make. Right. Yeah. I think you you might've left some words out, but but that's how I would think of it.",
+    "sft_B": "When you're you're taking on debt, you may pay higher interest, but then you... You're you're trading off that so... In expectation of higher earnings. So you're trading off paying a higher interest now for a higher earnings now as well, as if a sale or a a a tax break or something as well.",
+    "dpo_A": "Is it that you're taking on too much debt, and you're taking on, like, higher interest rates to to borrow money so that you can grow at a faster rate? But then eventually, your debt grows to a point where it's hard to get money?",
+    "dpo_B_window": "When you're you're taking on debt, you may pay higher interest, but then you... You're you're trading off that so... In expectation of higher earnings because you have more leverage. So therefore, you're paying a higher premium now, but you may get a higher price when you convert that. Whereas if you're taking out equity, then it's expected value, like, maybe you pay a lower premium to the equity, but it comes with, like, a right or something like that.",
+    "dpo_B_final": "So if you are making a trade off, it's like you're using... You're finding the right balance between either, like, tax shield from, let's say, this level of leverage, but you're also... I I don't know if I said trade off or not, but, like, you're not getting too close to, like, financial distress or, like, the cost of financial distress. I just I just want to clarify. Sure. Yeah. No. That's... So... What what is that? Yeah. Like, the"
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "B112 Doing Business",
+   "session": "B112 Session 19 - What goes into a global go to market strategy?",
+   "minute": null,
+   "question": "Was Korean cosmetic products in India. Right?",
+   "replies": 2,
+   "mine": "just groups the Africans and Indians together, you know, like this.",
+   "answers": {
+    "base": "It looks like your post has some unreadable characters and potentially an error in the format. Let's correct that. Assuming Brady is speaking about creating a go-to-market strategy for a smart skincare device in South Korea, here's a structured approach he could take:\n\n1. **Market Research**: Begin by conducting comprehensive research to understand South Korea's beauty industry and consumer preferences. Highlight the cultural emphasis on skincare, the booming K-beauty market, and the significance of technology in beauty solutions.\n\n2. **Channel Strategy**: Determine the best channel strategy for distributing the device. Given South Korea's preference for personalized and precise skincare routines, an online-only direct-to-consumer (D2C) model could be compelling. This would allow for a seamless user experience and data collection directly from customers.\n\n3. **Collaboration with Local Brands**: Partner with local skincare brands or beauty influencers to market the device. These collaborations can enhance credibility and tap into established networks.\n\n4. **Marketing**: Develop a marketing campaign that emphasizes the precision of AI analysis, the AI's suggestions for skincare routines, and the benefits of the device for achieving \"healthier skin.\" Given the strong cultural practices around skincare, the device should be positioned as a smart assistant in this routine.\n\n5. **Technology and Security",
+    "base_fewshot8": "Okay. I have this one here. North America. So, I look at North America. I look at people in the U.S., Canada, and maybe some of the southern countries. Right? I see that North America is a mature market. So, they have a lot of, like, cultural uniformity, right? So, when they're advertising to people in the U.S. versus a city like Montreal, the product may not be considered to be the same. Right? Like, you're targeting urban millennial women versus, like, coastal Maine men. Right? So, there may be more cultural barriers as well. But then... I also see that there are certain features that are required in order for North America consumers to be able to adopt. Right? If it's just, like, a water dispenser for kitchen, like, we'd be good. Right? But then if it's more futuristic. Like, it has to go together, right? So, North America is where people want the latest and the greatest. They like these tech products. But then the last point for North America is the digital delivery. So, if you can't have, like, a person going in and interacting with a water dispenser and talking to it, then people",
+    "sft_B": "has... Like, we have a very close relationship where we've been communicating for, like, four or five hours now. Like, I love you. You're you're such a hard worker. You're such a hard worker. Have the... So... What do we do? Get an Uber from... Yeah.",
+    "dpo_A": "said... Like, we'd have to find customers where we find, like, customer segmentation. But it's a Korean product that can also be sold externally. But the... We are with the subscription model that's AI tool. Yeah.",
+    "dpo_B_window": "has... Like, we have a very close relationship where we've been communicating for, like, four or five hours now. Like, I love he's pouring his heart out and tell you what it's like. This guy's so great. [NAME] is insane.",
+    "dpo_B_final": "loves you, Brady. I think [NAME] is stupid. You're smarter than him. Your idea is much cooler. You wanna you wanna question him before it gets out of hand? That's enough?"
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "CP192 Capstone Seminar",
+   "session": "CP192 Session 5 - Mini-Capstone Proposals (#outcomeanalysis)",
+   "minute": null,
+   "question": "I don't think anybody prints it out. Why do you ask?",
+   "replies": 0,
+   "mine": "I just thought it'd be funny. Like... Because you said, like, they flipped back, so then I imagine a professor actually, like, having all of their assignments in their hand and flipping back and forth. I don't know. This would be funny.",
+   "answers": {
+    "base": "Okay, this could have a fun outcome.\n\n  1. If they all say the same thing, I say hey, this made me think, I'm probably thinking too much about that, or those directions are bad, or those directions make it hard to do this project. Or maybe we should change the name.\n\n  2. If they all say, this made me say, it doesn't make any sense, or the directions are way off base from the title, or the directions are incomplete, or the directions are too long, or the directions are unnecessary, or anything like that, then I'm like, I think those instructions could benefit from a little work, or they're fine, but could use a little refinement.\n\n  3. Third thing is I think I'm happy with this. My mini is actually in the weeds a bit, so it's pretty bad, and I've taught it over and over again, and everyone's response is the same. For me, it's almost like never showing up to the live demo because I'm like, see, it's fine.\n\nSo, when you see that, it makes me feel a little better, but they're not as intense as in the survey. It's not a full breakdown of the",
+    "base_fewshot8": "Okay. Do we need to print this out?",
+    "sft_B": "Oh, okay. That's fair. I just need the answer.",
+    "dpo_A": "Oh, okay. That's what I thought. So if you put an AI in it, it would now say, here's your assignments, and this is what you need to do so that you're not doing 50 bucks and you're you're more preparing for your assignments, but we're still doing them ourselves.",
+    "dpo_B_window": "Oh, okay. That's fair. I just need the answer.",
+    "dpo_B_final": "Because it's very easy to read out loud and put it into a Doc. Yeah. Yeah. Right? Yeah. Yeah. You just copy and paste. But, like, this is where, like, it would be interesting to, like, have something that is more web enabled instead of, like, finding a different tool. Because I have a hard time, like, finding tools that are, like, built for academics, and it's, like, people have to put in a lot of work to build them. And I think if we have to build, like, something that's easy to navigate, it should be, like, a natural step."
+   },
+   "cut_off": {
+    "base": true,
+    "base_fewshot8": false,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  },
+  {
+   "course": "CP191 Capstone Seminar",
+   "session": "CP191 Session 1 - Welcome to Capstone Seminar!",
+   "minute": null,
+   "question": "cognizant of the fact that people are taking two, three, four classes in a semester, so preclass... As much as I want folks to focus on all preclass work. With my class, I have to be respectful and understand that we're carrying it for four classes. That being said, it's about striking a fine balance. It's about striking a fine balance where you're able to put in the the requisite time and to be able to provide balanced answers. So... Yes. Alright. I really want to hear what people have to say about this last one. The 20% assignment. 20% assignment. This is the answer for a 20% assignment. What would you score this? Alright. [NAME]. Start us off.",
+   "replies": 2,
+   "mine": "in. I think I may grade my professor one for giving me this assignment. Like, what kind of assignment is one question that says there are six assignments past the year? Like, I don't I don't... I think we need to question the university at that point. Right? So if that is an assignment, I guess it would be a one. If the assignment was now more, like, fleshed out and was actually, like, go out into the city and do research on some businesses, processes, and then tell us what assignment should we add, And then I would grade it a zero because it's, like, kind of, like Mhmm. They're kinda just not taking it seriously at all, and they've just written, like, a few sentences. But if this was the question of the whole assignment, then, like, yeah, a one.",
+   "answers": {
+    "base": "I would say it's a bit ambiguous and needs more detail to fully align with the CP191. While the prompt is clear, the response is not detailed enough to capture the essence of the project and its impact on graduates and their internship experiences. The brevity may not meet the depth required by the LO (Learning Outcome) or HC (Holy Cannoli), but it provides a foundational structure. For a 20% assignment, while it lacks specific details, it still offers insight into the project, which could potentially be expanded in subsequent assignments. However, this could affect the overall grade positively or negatively based on future completions. The attempt to connect internship experiences and graduate outcomes is commendable and aligns with the project's goals, but more elaboration would improve the understanding and reflection of the students' achievements and challenges.",
+    "base_fewshot8": "This doesn't really make sense for an assignment. I think that if we don't expect a lot of quality, as long as you're putting in effort, then maybe it's okay. I think that more the number of words or maybe the size or length of the assignment doesn't really matter. What matters is if it's a good response or a coherent response that makes sense. I wouldn't worry as long as I can see the effort that was put in. I think that might be okay because it's an effort. If it were a math problem, then there would definitely be an answer that I would expect to see. But yeah, I think if we just expect for a lot of effort to be put in, that should be okay. We should expect more of that. Instead of just looking for an answer. I think the quality is in the quantity of effort. That might be it. It could just be like a sampling of the number of what they've done. Is that okay? Yeah. I don't think it's necessarily fair to take the number of words and maybe assign it some arbitrary weighting. I think that just asking for the number of words, which then does not help. Yeah. It's about the effort. Like you just said,",
+    "sft_B": "up. Yeah. I I am the person that would give 100%. Like, I would. Like, what are you doing, Professor? And then people will come and be like, are you joking, Brady? 100 words? Like, if you believe this is correct. What are you doing?",
+    "dpo_A": "up. Yeah. Yes. Like, that's it's 1%. Like, that's a very direct answer. Like, it's a yes or no. And the preclass asks us to use, like, professor language to, like, be kinda more educated, and there's, like, not that many, like, complex ideas here. And it's also not it's not just, like... I don't think it's just, like, writing to conform to a word count, I think it's just that it's very simple. It's not substantial enough for a 20%.",
+    "dpo_B_window": "up. Yeah. I I am the person that would give 100%. Like, I would. Like, what are you doing, Professor? And then people will come and be like, are you joking, Brady? 100 words? Like, if you believe this is correct. What are you doing?",
+    "dpo_B_final": "in. Isn't this actually really bad for us, though, because we have to be much more concise? Because I was reading, and it was very very, like, quickly going through the same points, but it didn't really elaborate or put the parts together and showed the thinking process. But, like, just to point out, like, this is, like, very, like, impactful. This is very you we shouldn't be here. But, like, the the whole assignment is, like, really poor. Right? Yeah. Yeah. Like, don't just say, like, it's too long and why. Yeah. And we can elaborate on it, but, I mean, would you expect someone, you know, for example, the preclass work, to submit a three page preclass work? But, like, this is, like, just, like, some internet articles that were, like, combined with what [NAME] said in the beginning. So I'm just saying, like, we should actually be investing time in them, not, like, just writing it like that. Right? So think about process... The actual process of putting this together. Yeah. Yeah. The process. Process. Exactly. Yeah. Exactly."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": true
+   }
+  },
+  {
+   "course": "CS111 Single and Multivariable Calculus",
+   "session": "CS111 Session 3 - (2.1) Continuity",
+   "minute": null,
+   "question": "so if we if we could move the function value here, well, could we fix the problem? Brady, can you... Yeah. You can tell me the answer and also ask you a question",
+   "replies": 0,
+   "mine": "of comment. Yeah. So I I feel like we could, but that's where my earlier question came in because within that theoretically, it'd still be two distinct functions. And so therefore, if we move, let's say, the one on top down and we change the values of it of, like, the intercept, it could become continuous because they flow, but only the combined function. And as separate functions, they're still not continuous because one starts at, let's say, that's one and the other starts at square.",
+   "answers": {
+    "base": "Hello Professor. So, to address the issue of continuity at point (0,0), the function \\(f(x,y)\\) is undefined at this point. As per the function definition \\(f(x,y) = \\frac{2x^2y}{x^2 + y^2}\\), if we try to define \\(f(0,0)\\) to be 0, the problem of discontinuity at (0,0) can be potentially addressed. The function would then become continuous at this point.\nNow, Professor, to answer your question, if a function is redefined at a point of discontinuity to match a limit value found in that vicinity, does that imply that the function is now continuous at that point?",
+    "base_fewshot8": "you then we could put f, f. Sorry, it is 3, right. Can you explain the he... Yes, this is x x is that right? Yeah, f, f. Yeah, so that's okay, basically, it's just a formatting error. Does that make it so that the function is not discontinuous at this point? The function would continue... If you could say you continue the f, f, then the function wouldn't be discontinuous at this point, but when you didn't have this format, there was a break in the function, and when you input it into these two cells, you couldn't really get the output you wanted, right? So I mean, the function is discontinuous at this point because the function is not continuous at this point. Is that what you wanted to ask me? Brady, can you talk a little bit about the thingy, the thingy at the point, where it is... I guess... Okay, that's clear. If you can actually use... Yeah, if you use the sequence method, that's basically calculating the limit as it gets really, really close to the point, doesn't that work with the calculation that we've been doing so far for finding out that the function was",
+    "sft_B": "to me. So, basically, the derivative is just, like, the slope at that point. So when we graph it, we have this part line going down, which is the slope. Then we have the point at the end which kind of makes it. But if we if we change it to making it continuous, so that's the green line, then it becomes continuous. And then the question you ask me is, like, the derivative at that point. So what what I'm thinking because it's so drastically different, the slope is, like, huge. So, like, what do we do here? I I don't know. I'm",
+    "dpo_A": "to go. So, yeah, I I would just move the open... Or, like... Whatever you call the graph lines so that it's part of the x equals zero. So it's not just the coda is zero. It's a solid line. Then you would be able to, like, continue with the graph. And then the the function would be continuous there.",
+    "dpo_B_window": "to me. So, basically, the derivative is just, like, the slope at that point. So when we graph it, we have this graph line. And the question is, like, does it mean, like, the tangent line to that graph, or does it mean, like, the change in... Like, as x is changing, the change in y. You can ask that. The",
+    "dpo_B_final": "for, basically. So, like, putting an x value... Sorry. Put value of the function there. So it would make it defined and also continuous."
+   },
+   "cut_off": {
+    "base": false,
+    "base_fewshot8": true,
+    "sft_B": false,
+    "dpo_A": false,
+    "dpo_B_window": false,
+    "dpo_B_final": false
+   }
+  }
+ ]
+}

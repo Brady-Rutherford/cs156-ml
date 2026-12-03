@@ -1,0 +1,5 @@
+model,spoken_loss,spoken_answers_for_loss,answers_for_length,median_words,my_median_words,length_vs_mine,cut_off_share,source
+7B SFT-A,2.624,618,618,67.0,55.0,1.22,0.087,"data/generations/7b/A-val-plain.jsonl (1 sampled answer per ask, no retrieval); recomputed"
+7B SFT-B,2.5954,618,618,74.0,55.0,1.35,0.066,"data/generations/7b/B-val-plain.jsonl (1 sampled answer per ask, no retrieval); recomputed"
+7B SFT+DPO-A,2.6381,618,600,65.0,55.0,1.18,0.103,"data/generations/7b/A-val-dpobest-plain.jsonl (1 sampled answer per ask, no retrieval); recomputed"
+7B SFT+DPO-B,2.609,618,600,68.5,55.0,1.25,0.097,"data/generations/7b/B-val-dpobest-plain.jsonl (1 sampled answer per ask, no retrieval); recomputed"

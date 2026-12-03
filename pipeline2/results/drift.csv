@@ -1,0 +1,10 @@
+step,verdict,length_vs_mine,cut_off_share,model_median_words,my_median_words,distinct_openings,repeated_4grams,gate,source,size,variant,dpo_setting
+[1b] A: drift and memorization of the fixed model,FAIL,2.66,0.32,146,55,0.92,0.013999999999999999,median length 0.5-1.5x mine and at most 25% cut off,runs/pod-20261101-2013.log,1B,A,fix
+[1b] B: drift and memorization of the fixed model,FAIL,2.61,0.32,144,55,0.91,0.01,median length 0.5-1.5x mine and at most 25% cut off,runs/pod-20261101-2013.log,1B,B,fix
+[1b] A: drift and memorization [leash],FAIL,2.24,0.26,123,55,0.91,0.021,median length 0.5-1.5x mine and at most 25% cut off,runs/pod-20261101-2013.log,1B,A,leash
+[1b] A: drift and memorization [lennorm],PASS,1.11,0.07,61,55,0.88,0.028999999999999998,median length 0.5-1.5x mine and at most 25% cut off,runs/pod-20261101-2013.log,1B,A,lennorm
+[1b] A: drift and memorization [lenmatch],FAIL,1.91,0.19,105,55,0.92,0.023,median length 0.5-1.5x mine and at most 25% cut off,runs/pod-20261101-2013.log,1B,A,lenmatch
+[7b] A: memorization after SFT,PASS,0.95,0.06,72,76,0.91,0.027000000000000003,median length 0.5-1.5x mine and at most 25% cut off,runs/pod-20261101-2013.log,7B,A,after SFT
+[7b] B: memorization after SFT,PASS,1.01,0.06,77,76,0.9,0.023,median length 0.5-1.5x mine and at most 25% cut off,runs/pod-20261101-2013.log,7B,B,after SFT
+[7b] A: drift and memorization [dpobest],PASS,1.18,0.1,65,55,0.87,0.023,median length 0.5-1.5x mine and at most 25% cut off,runs/pod-20261101-2013.log,7B,A,dpobest
+[7b] B: drift and memorization [dpobest],PASS,1.25,0.1,68,55,0.87,0.018000000000000002,median length 0.5-1.5x mine and at most 25% cut off,runs/pod-20261101-2013.log,7B,B,dpobest

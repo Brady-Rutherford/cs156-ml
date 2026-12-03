@@ -1,0 +1,2 @@
+answers_whose_prompt_changed,classes,loss_vs_full,ci95_low,ci95_high,better_than_full_share,note,source
+299,40,-0.0012,-0.0028,0.0001,0.505,all of my pre-class work against its first 300 words; no version removed it,data/generations/7b/context-test-fullpcw.json

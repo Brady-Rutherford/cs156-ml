@@ -1,0 +1,5 @@
+step,mine,classmates,auc,verdict,gate,source,tenth_percentile_of_my_scores,model
+"voice score: does it tell my real answers from classmates'? (AUC, suggested gate)",300,300,0.825,PASS,AUC at least 0.80,runs/pod-20261031-2345.log,-0.0368,"1B variant B, no class context (tag contrast)"
+"voice score: does it tell my real answers from classmates'? (AUC, suggested gate)",300,300,0.611,FAIL,AUC at least 0.80,runs/pod-20261031-2345.log,0.1905,"1B variant A, no class context (adapter vs base)"
+[1b] B: does the voice score tell my real answers from classmates'?,300,300,0.801,PASS,AUC at least 0.80,runs/pod-20261101-2013.log,-0.0291,1B variant B (tag contrast)
+[7b] B: does the voice score tell my real answers from classmates'?,300,300,0.839,PASS,AUC at least 0.80,runs/pod-20261101-2013.log,-0.0698,7B variant B (tag contrast)
