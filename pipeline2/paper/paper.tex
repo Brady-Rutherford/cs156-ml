@@ -122,6 +122,9 @@ December 3, 2026\par
 
 \begin{center}\textbf{Brady-GPT: can a language model learn to answer like me?}\end{center}
 
+\noindent Link to notebook: \url{https://github.com/Brady-Rutherford/cs156-ml/blob/main/pipeline2/brady_gpt_pipeline.ipynb}\par
+\noindent Link to the \code{cs156-ml} repo: \url{https://github.com/Brady-Rutherford/cs156-ml}\par
+
 %%WC-BEGIN
 \head{Overview}
 I still have the overarching idea of completely replacing myself in a Minerva Forum class with an AI version of me. My first pipeline (Rutherford, 2026b) went after \emph{when} I speak: it predicted my hand raises, ranked the right moments about three times better than chance, and mostly learned to hear the floor open. This pipeline goes after the other half, \emph{what} I say once I have the floor. I take a pretrained language model with 7 billion weights (OLMo 3 7B) and fine-tune it on \NMyTrain{} of my own answers from three years of classes, which is the pretrain-then-fine-tune recipe of Session 20 (Howard \& Ruder, 2018; Ruder, 2019) at the scale of a real language model. The fine-tuning trains about 0.5\% of the weights with LoRA, and a second stage teaches the model to prefer what I really said over what it would have said itself. I call the result Brady-GPT. On answers from classes it never saw, a 7B model predicts my words better than a 1B model trained the same way, my classmates' answers under their own speaker tag make it better at predicting \emph{me}, and putting the whole class in its prompt helps more than either. It gets my voice far more often than my actual point.
