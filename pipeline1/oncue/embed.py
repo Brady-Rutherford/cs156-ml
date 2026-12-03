@@ -124,6 +124,8 @@ class VectorCache:
 
 
 def default_device() -> str:
+    if os.environ.get("ONCUE_EMB_DEVICE"):               # e.g. "cuda" on a rented GPU
+        return os.environ["ONCUE_EMB_DEVICE"]
     try:
         import torch
 
@@ -166,7 +168,10 @@ def default_loader(model_name: str, device: str):
         return HashModel()
     from sentence_transformers import SentenceTransformer
 
-    return SentenceTransformer(model_name, device=device)
+    model = SentenceTransformer(model_name, device=device)
+    if os.environ.get("ONCUE_EMB_HALF") and str(device).startswith("cuda"):
+        model = model.half()                 # half precision on a GPU; vectors are stored as float16
+    return model
 
 
 def _clean_text(t) -> str:

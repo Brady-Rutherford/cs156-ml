@@ -36,6 +36,13 @@ class_id,course_code,course_title,term,date,title,reason
 105583,B145,Venture Initiation and Valuation,Fall 2026,2026-10-26,B145 Session 14 - Case Studies in Comparables Valuation,TA section (not a student)
 105584,B145,Venture Initiation and Valuation,Fall 2026,2026-10-28,B145 Session 15 - Option Theory and Investing in Startups,TA section (not a student)
 105585,B145,Venture Initiation and Valuation,Fall 2026,2026-11-02,B145 Session 16 - The Venture Capital Method: Valuing Pre-Revenue Startups I,TA section (not a student)
+105586,B145,Venture Initiation and Valuation,Fall 2026,2026-11-04,B145 Session 17 - The Venture Capital Method: Valuing Pre-Revenue Startups II,TA section (not a student)
+105587,B145,Venture Initiation and Valuation,Fall 2026,2026-11-09,B145 Session 18 - Angels and Seed-Stage Investors,TA section (not a student)
+105588,B145,Venture Initiation and Valuation,Fall 2026,2026-11-11,B145 Session 19 - Early Stage Investors,TA section (not a student)
+105589,B145,Venture Initiation and Valuation,Fall 2026,2026-11-16,B145 Session 20 - Later-Stage Investors,TA section (not a student)
+105617,B145,Venture Initiation and Valuation,Fall 2026,2026-11-18,B145 Session 21 - Business Strategy and Investor Expectations,TA section (not a student)
+105618,B145,Venture Initiation and Valuation,Fall 2026,2026-11-30,B145 Session 22 - Exit Strategies: The Initial Public Offering,TA section (not a student)
+105619,B145,Venture Initiation and Valuation,Fall 2026,2026-12-02,B145 Session 23 - Exit Strategies: Sale or Bankruptcy,TA section (not a student)
 100375,B155,Capital Allocation and Value Creation,Spring 2026,2026-02-02,"B155 Session 7 - ROIC, Growth and Value",absent
 101617,B155,Capital Allocation and Value Creation,Spring 2026,2026-03-11,B155 Session 17 - Growth Through Mergers and Acquisitions I,absent
 101620,B155,Capital Allocation and Value Creation,Spring 2026,2026-03-30,B155 Session 20 - Mergers and Acquisitions: Case,absent
@@ -126,6 +133,7 @@ class_id,course_code,course_title,term,date,title,reason
 104722,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-09-15,CS156 Session 3 - Linear Algebra 2: Collinearity,absent
 105072,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-10-01,CS156 Session 8 - Gradients: Multivariate Derivatives,absent
 105082,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-10-22,CS156 Session 13 - Projections 1: Support Vector Machines & Kernels,absent
+105145,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-12-01,CS156 Session 22 - Time Series 1: Hidden Markov models,absent
 95507,CS312,Knowledge: Information Based Decisions,Fall 2025,2025-09-12,CS312 Session 1 - Introducing CS312,not enrolled
 95508,CS312,Knowledge: Information Based Decisions,Fall 2025,2025-09-13,CS312 Session 2 - Statistical Learning,not enrolled
 95509,CS312,Knowledge: Information Based Decisions,Fall 2025,2025-09-13,CS312 Session 3 - First Small Group Sessions: Group A,not enrolled

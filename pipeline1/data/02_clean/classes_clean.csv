@@ -280,6 +280,11 @@ class_id,course_code,course_title,term,date,title
 105084,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-10-27,CS156 Session 14 - Trees 2: XGBoost
 105086,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-10-29,CS156 Session 15 - Basis Functions 2: Ridge and Lasso
 105088,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-11-03,CS156 Session 16 - Dimensionality reduction 1: PCA
+105090,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-11-05,"CS156 Session 17 - Projections 2: Filters, Convolutions, & Transforms"
+105092,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-11-10,CS156 Session 18 - Dimensionality Reduction 2: Autoencoders
+105094,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-11-12,CS156 Session 19 - Time Series 2: Recurrent neural networks
+105096,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-11-17,CS156 Session 20 - Networks 2: Transfer Learning
+105147,CS156,Finding Patterns in Data with Machine Learning,Fall 2026,2026-11-19,CS156 Session 21 - Review 2: Unit 2 Synthesis and Assignment 2 Prep
 76302,CX50,Complex Systems,Fall 2023,2023-09-04,CX50 Session 1 - (1.1) Complex Systems Introduction
 76313,CX50,Complex Systems,Fall 2023,2023-09-06,CX50 Session 2 - (1.2) System Mappings
 76324,CX50,Complex Systems,Fall 2023,2023-09-11,CX50 Session 3 - (2.1) Levels of Analysis
@@ -423,6 +428,10 @@ class_id,course_code,course_title,term,date,title
 104604,IL18102,AI Lab,Fall 2026,2026-10-07,IL18102 Session 5 - Sprint 2 (A&B Demo)
 104605,IL18102,AI Lab,Fall 2026,2026-10-14,IL18102 Session 6 - Sprint 2 (C&D Demo)
 104607,IL18102,AI Lab,Fall 2026,2026-10-28,IL18102 Session 8 - Sprint 1 (A&B demo)
+104608,IL18102,AI Lab,Fall 2026,2026-11-04,IL18102 Session 9 - Sprint 2 (C&D Demo)
+104609,IL18102,AI Lab,Fall 2026,2026-11-11,IL18102 Session 10 - Portfolio Day 3
+104610,IL18102,AI Lab,Fall 2026,2026-11-18,IL18102 Session 11 - Sprint 4 (A&B Demo)
+104611,IL18102,AI Lab,Fall 2026,2026-12-02,IL18102 Session 12 - Sprint 4 (C&D Demo)
 76161,MC50,Multimodal Communications,Fall 2023,2023-09-05,MC50 Session 1 - (1.1) Multimodal Communications Introduction
 76172,MC50,Multimodal Communications,Fall 2023,2023-09-07,MC50 Session 2 - (1.2) Keeping an Open Mind
 76483,MC50,Multimodal Communications,Fall 2023,2023-09-12,MC50 Session 3 - (2.1) Putting Things in Context
