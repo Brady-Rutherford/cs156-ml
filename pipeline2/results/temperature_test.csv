@@ -1,0 +1,5 @@
+who,asks,"like per 1,000 words","I think per 1,000 words","So at sentence start per 1,000 words","yeah / yep per 1,000 words",distinct_word_share,words_compared,median_words,answers_in_a_loop,cut_off_at_256_tokens,source
+Me (real answers),40,35.4,4.9,12.3,5.8,0.246,2603,50.5,0,,"runs/temp-test-dpobest-B.json (8-bit DPO-B, the same 40 held-out spoken asks); recomputed"
+temperature 0.8,40,52.8,9.4,10.8,4.7,0.22,2603,70.5,5,1,"runs/temp-test-dpobest-B.json (8-bit DPO-B, the same 40 held-out spoken asks); recomputed"
+temperature 0.9,40,46.1,8.1,10.4,5.0,0.234,2603,44.0,8,3,"runs/temp-test-dpobest-B.json (8-bit DPO-B, the same 40 held-out spoken asks); recomputed"
+temperature 1.0,40,56.5,5.3,10.0,7.8,0.25,2603,70.5,1,3,"runs/temp-test-dpobest-B.json (8-bit DPO-B, the same 40 held-out spoken asks); recomputed"

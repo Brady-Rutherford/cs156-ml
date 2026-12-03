@@ -1,0 +1,4 @@
+split,classes_with_transcripts,classes_with_my_examples,classes_with_my_spoken_answers,my_examples,my spoken (class turns),"my spoken (class turns), words",my pre-class work,"my pre-class work, words",my polls,"my polls, words",my spoken prompts that carry my pre-class work,classmates' turns (variant B),source
+train,289,286,264,2950,1886,165654,548,55251,516,45317,1100,15588,data/stats.json; class counts from data/sft/*.jsonl
+validation,94,93,84,986,618,49963,192,20383,176,15287,333,4480,data/stats.json; class counts from data/sft/*.jsonl
+test,94,93,85,1025,675,55498,173,20264,177,15514,323,5099,data/stats.json; class counts from data/sft/*.jsonl

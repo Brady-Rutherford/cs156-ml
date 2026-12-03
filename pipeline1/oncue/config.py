@@ -516,11 +516,14 @@ PCW_NEW_BLOCK_PCTL = 90.0
 
 # --------------------------------------------------------------------------- embeddings (§5.4)
 
-EMB = "BAAI/bge-small-en-v1.5"
+# Defaults are Pipeline 1's. Another encoder (Pipeline 2: BAAI/bge-large-en-v1.5, 1,024 numbers)
+# is selected by environment variables, set before `oncue` is imported: ONCUE_EMB (model name),
+# ONCUE_EMB_DIM (its size), ONCUE_EMB_BATCH, and ONCUE_EMB_DEVICE (read in embed.default_device).
+EMB = os.environ.get("ONCUE_EMB") or "BAAI/bge-small-en-v1.5"
 EMB_FALLBACK = "sentence-transformers/all-MiniLM-L6-v2"
-EMB_DIM = 384
+EMB_DIM = int(os.environ.get("ONCUE_EMB_DIM") or 384)
 EMB_DEVICE = "mps"
-EMB_BATCH = 128
+EMB_BATCH = int(os.environ.get("ONCUE_EMB_BATCH") or 128)
 EMB_TAUS_S = (15.0, 60.0)
 
 # A3: EduBehaviors SetFit classifiers, scored at runtime on masked normalised professor frames.

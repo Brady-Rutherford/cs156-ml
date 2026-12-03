@@ -1,0 +1,12 @@
+who,scope,texts,words,"like per 1,000 words","I think per 1,000 words","So at sentence start per 1,000 words","yeah / yep per 1,000 words",source
+Me (real answers),all answers,986,84783,27.0,3.5,7.1,4.0,data/sft/val.jsonl; recomputed
+Me (real answers),spoken,618,49778,44.7,5.9,11.8,6.8,data/sft/val.jsonl; recomputed
+Classmates (real answers),spoken,4480,241525,33.0,6.8,13.6,9.2,data/sft_classmates/val.jsonl; recomputed
+7B SFT-A,all answers,1972,170571,40.5,6.8,7.5,3.2,"data/generations/7b/A-val.jsonl (2 sampled answers per ask, retrieval on); recomputed"
+7B SFT-A,spoken,1236,104251,63.6,10.6,11.7,5.2,"data/generations/7b/A-val.jsonl (2 sampled answers per ask, retrieval on); recomputed"
+7B SFT-B,all answers,1972,165748,42.9,6.2,7.1,3.6,"data/generations/7b/B-val.jsonl (2 sampled answers per ask, retrieval on); recomputed"
+7B SFT-B,spoken,1236,100428,67.1,9.6,11.1,5.9,"data/generations/7b/B-val.jsonl (2 sampled answers per ask, retrieval on); recomputed"
+7B SFT+DPO-A,all answers,1972,166401,40.5,6.8,7.5,3.3,"data/generations/7b/A-val-dpobest.jsonl (2 sampled answers per ask, retrieval on); recomputed"
+7B SFT+DPO-A,spoken,1236,100446,63.8,10.6,11.9,5.4,"data/generations/7b/A-val-dpobest.jsonl (2 sampled answers per ask, retrieval on); recomputed"
+7B SFT+DPO-B,all answers,1972,162765,40.9,6.1,7.1,3.3,"data/generations/7b/B-val-dpobest.jsonl (2 sampled answers per ask, retrieval on); recomputed"
+7B SFT+DPO-B,spoken,1236,98842,64.3,9.4,11.1,5.4,"data/generations/7b/B-val-dpobest.jsonl (2 sampled answers per ask, retrieval on); recomputed"

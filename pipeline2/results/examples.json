@@ -1,0 +1,125 @@
+{
+ "rule": "validation classes only; my spoken answers of 30-80 words that both models answered; shuffled with seed 156 and taken in order; an ask is dropped if any shown text fails the name scan or a model answer fails the copying check",
+ "eligible_asks": 184,
+ "examined": 5,
+ "dropped": {
+  "name scan": 0,
+  "copying check": 0
+ },
+ "ambiguous_name_words_in_kept_examples": 0,
+ "name_scan": "brady-gpt/names.py needles, as privacy_check.py applies them",
+ "copying_check": "any 12-word run of a classmate's or a professor's words, from any class (brady-gpt/eval_regurgitation.py's windows)",
+ "sampling": "one sampled answer per ask, temperature 0.8, top-p 0.95, up to 256 new tokens, the prompt as trained",
+ "the_two_models_answers": {
+  "shared_asks": 600,
+  "identical_share": 0.15166666666666667,
+  "median_shared_leading_words": 13
+ },
+ "examples": [
+  {
+   "course_and_session": "EA50 Empirical Analyses - EA50 Session 18 - (10.1) Developing Hypotheses 2: Testability & Plausibility",
+   "question": "Right? That there is a causal connection is the hypothesis. Right? But we... But, for example, for this one, we we we wanna... To to be able to to... For for this to to work, we also wanna assume that, you know, that perception... I don't know why it's it's doing that. Anyway that that we can have... That we can that we can change we can change perceptions regarding the content... Consensus. Right? Because if we can't change the perceptions, then we can't really do much with that. Yep. Brady?",
+   "question_is_the_end_of_a_longer_turn": false,
+   "turns_between": {
+    "classmates": 0,
+    "professor": 0,
+    "mine": 0
+   },
+   "my_answer": "Does that mean an assumption of this hypothesis would be that if someone perceived comma change to be happening, then they also perceive it to be human caused? Like, is that what they're saying with the correlation point? Or... Sorry. Causation point? No.",
+   "answers": {
+    "Brady-GPT (variant B, SFT + DPO)": {
+     "text": "No. Sorry. I'm just curious. Like, is there... We're gonna talk about this next lesson on, like, scientific method, and we're gonna say, like, if you do an experiment and you don't get the right results, then you go back to the drawing board and you do it again. And so it's like... Does it matter if the hypothesis itself is, like, completely wrong? Or is it more about, like, the experiment itself? Because I feel like if you have a hypothesis that is completely wrong, you can still, like, use that information to create another hypothesis and then continue the experiment. But does it matter whether or not it's true? Or does it matter that we can test it?",
+     "ended_on_its_own": true
+    },
+    "SFT only (variant B)": {
+     "text": "No. Sorry. I'm just curious. Like, is there... We're gonna talk about this next lesson on, like, scientific method, and we're gonna say, like, if you do an experiment and you don't get the right results, then you go back to the drawing board and you do it again. And so it's like... Does it matter if the hypothesis itself is, like, completely wrong? Or is it more about, like, the experiment itself is wrong, and so we go back and we try and fix the experiment itself? Like, what's the difference between those two?",
+     "ended_on_its_own": true
+    }
+   }
+  },
+  {
+   "course_and_session": "MC50 Multimodal Communications - MC50 Session 6 - (3.2) Reading Carefully: Connotations",
+   "question": "Mhmm. Yeah. Curious is mostly positive unless you're, like, very nosy. You know? I",
+   "question_is_the_end_of_a_longer_turn": false,
+   "turns_between": {
+    "classmates": 1,
+    "professor": 1,
+    "mine": 0
+   },
+   "my_answer": "Okay, Brady. Wanna highlight [NAME] one. I really like him. She shows cackle. And and, like, the the... Just the imagery of, like, a witch. Because that's exactly what I think when I hear cackle is a witch with a huge nose and a huge wart laughing over emulsion. Like, that's exactly... I love that imagery. It's perfect. I like that.... Exactly. Yeah. [NAME], you knocked it out of the park. Yeah.",
+   "answers": {
+    "Brady-GPT (variant B, SFT + DPO)": {
+     "text": "Yeah. That's very good. Very good. Okay. That makes a lot of sense. Thank you, [NAME].",
+     "ended_on_its_own": true
+    },
+    "SFT only (variant B)": {
+     "text": "Yeah. That's very good. Very good. Okay. That makes a lot of sense. Thank you, [NAME].",
+     "ended_on_its_own": true
+    }
+   }
+  },
+  {
+   "course_and_session": "CX51 Complex Systems - CX51 Session 2 - (1.2) Utilitarianism and the Overall Good",
+   "question": "Okay. Thank you. We can come back to that. Thank you, [NAME], for that. How about group four for maximize? How does aiming to be... How does aiming for the one very best possible outcome restrict what we are more already permitted to do? Group four?",
+   "question_is_the_end_of_a_longer_turn": false,
+   "turns_between": {
+    "classmates": 0,
+    "professor": 0,
+    "mine": 0
+   },
+   "my_answer": "If I may nominate, I mean, you can tell me to say, but [NAME] had a really great, like, answer to this. He's he's the one who answered that. So if you wanna talk about that. If you don't, I don't mind, but you you had the idea.",
+   "answers": {
+    "Brady-GPT (variant B, SFT + DPO)": {
+     "text": "I I didn't hear. The whole the whole group? Yeah. It was my group. Yeah.",
+     "ended_on_its_own": true
+    },
+    "SFT only (variant B)": {
+     "text": "I I didn't hear. The whole the whole group? Yeah. It was my group. Yeah.",
+     "ended_on_its_own": true
+    }
+   }
+  },
+  {
+   "course_and_session": "B155 Capital Allocation and Value Creation - B155 Session 13 - Investing for Growth: Case",
+   "question": "One group used GoalSeek, and another group used ChatGPT. So I'm curious to see how aligned that is. I'm guessing if you fed it correctly, it should be the same. Right? There should be no reason why otherwise. Okay. So the first question is about scenario that a consultant proposes a as a real possibility. What were you guys' results and the implications? You know, just load all this together. Sorry, Brady. Give me a second. Sorry. Okay. Group one, group two. What did you guys come up with? What does NPV increase to? Would you guys write this elsewhere? Okay. Yeah. Brady.",
+   "question_is_the_end_of_a_longer_turn": false,
+   "turns_between": {
+    "classmates": 0,
+    "professor": 0,
+    "mine": 0
+   },
+   "my_answer": "So, I mean, we just did it in a sheet, but, we... Material costs were the variable costs, right, that were dependent on the sales, on the production units. Because, like, to produce... If we produce less, then therefore, the the the... These material costs also reduce, you if we're selling it.",
+   "answers": {
+    "Brady-GPT (variant B, SFT + DPO)": {
+     "text": "Yeah. So we just... We changed the scenario of the revenue, which increased from 30% to 40%, and we also changed our discount rate. So our sensitivity analysis showed that, like, the most impactful things on this NPV are the price of Coke and, like, our discount rate, like, how much we discount it. So we just changed those two values, and it was, like, a positive NPV and, like, a good rate. So we're, like, a good return on investment.",
+     "ended_on_its_own": true
+    },
+    "SFT only (variant B)": {
+     "text": "Yeah. So we just... We changed the scenario of the revenue, which increased from 30% to 40%, and we also changed our discount rate. So our sensitivity analysis showed that, like, the most impactful things on this NPV are the price of Coke and, like, our discount rate, like, how much we discount it. So we just changed those two values, and it was, like, a positive NPV and, like, a good rate of return. So, yeah, that's that's what we did.",
+     "ended_on_its_own": true
+    }
+   }
+  },
+  {
+   "course_and_session": "B155 Capital Allocation and Value Creation - B155 Session 24 - Alternative Financing Instruments for Growth",
+   "question": "So what was that? The decline volume. Okay. So in the past month, Bitcoin went from 74 to, like, 66. Right? It's a tremendous drop. So you're telling me that those accounts liquidated some percentage of their holdings automatically in order to cover the balance and then the value recovered from 66 to 73, then it's like, you... Would you have lost out on those gains",
+   "question_is_the_end_of_a_longer_turn": false,
+   "turns_between": {
+    "classmates": 0,
+    "professor": 1,
+    "mine": 1
+   },
+   "my_answer": "you? No. Like, it it doesn't repurchase for you, but it pays off the loan. So, like... Because they don't wanna risk it... You being underpaid to the loan, then they will liquidate and take the money for the loan so that it does... So even if it bounces back, like, then you've just lost that value because they had to liquidate to protect the same. It bounced",
+   "answers": {
+    "Brady-GPT (variant B, SFT + DPO)": {
+     "text": "you? Yeah. No. That's that's a very good question. I'm not sure, but it would... I assume, like, it would, like, adjust for you. I'm not 100% sure. It's like you wouldn't have to do it yourself.",
+     "ended_on_its_own": true
+    },
+    "SFT only (variant B)": {
+     "text": "you? Yeah. No. That's that's a very good question. I'm not sure, but it would... I assume, like, it would, like, adjust for you. I'm not sure how it would work, but, like, the value would adjust. So it's like the dollar amount you take out is... It's like the dollar amount you hold. It's like a dollar is worth 100, a 100 is worth 100, but you'd be able to purchase. Yeah. So you get the dollar dollar value, but then you're still getting, like, the value of the dollar, which is interesting.",
+     "ended_on_its_own": true
+    }
+   }
+  }
+ ]
+}

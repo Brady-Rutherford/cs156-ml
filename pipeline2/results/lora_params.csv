@@ -1,0 +1,4 @@
+part,matrices_per_block,lora_numbers_per_block,share,hidden_size,mlp_width,blocks,rank,sliding_window,vocab_size,source,total_lora_numbers,logged_trainable_params,logged_all_params,trainable_share
+"attention: q, k, v, o projections",4,524288,0.42,4096,11008,32,16,4096,100278,allenai/Olmo-3-1025-7B config.json; r = 16 from brady-gpt/common.py; logged counts from runs/pod-20261101-2013.log,,,,
+"MLP: gate, up, down projections",3,724992,0.58,4096,11008,32,16,4096,100278,allenai/Olmo-3-1025-7B config.json; r = 16 from brady-gpt/common.py; logged counts from runs/pod-20261101-2013.log,,,,
+all 32 blocks (224 adapters),7,1249280,,4096,11008,32,16,4096,100278,allenai/Olmo-3-1025-7B config.json; r = 16 from brady-gpt/common.py; logged counts from runs/pod-20261101-2013.log,39976960,39976960,7337988096,0.00545

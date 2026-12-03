@@ -1,0 +1,48 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,-11.0) rectangle (\figwidth,3.3);
+  % ================= 1. SPIN builds the pair =================
+  \node[lab,anchor=west] at (0.1,2.85) {\textbf{1. SPIN builds the pair} (no labelling)};
+  \node[box=cPrompt,minimum width=2.2cm,minimum height=1.0cm,font=\small] (x) at (1.3,0.9) {the same ask $x$};
+  \node[box=cMine,minimum width=5.7cm,minimum height=1.0cm,anchor=west,font=\small] (yw) at (3.3,1.75) {chosen $y^{w}$: what I really said\\[-1pt]{\footnotesize 40 tokens in this example}};
+  \node[box=cModel,minimum width=5.7cm,minimum height=1.0cm,anchor=west,font=\small] (yl) at (3.3,0.05) {rejected $y^{l}$: the SFT model's own answer\\[-1pt]{\footnotesize 200 tokens in this example}};
+  \draw[flow] (x.east) -- ++(0.4,0) |- (yw.west);
+  \draw[flow] (x.east) -- ++(0.4,0) |- (yl.west);
+  % ================= 2. two models score both answers =================
+  \node[lab,anchor=west] at (10.0,2.85) {\textbf{2. Two models score each answer}};
+  \node[box=cPolicy,minimum width=5.9cm,minimum height=1.0cm,anchor=west,font=\small] (pol) at (10.0,1.75) {$\pi_\theta$: the model being trained\\[-1pt]{\footnotesize a new LoRA adapter on top of the SFT model}};
+  \node[box=cRef,minimum width=5.9cm,minimum height=1.0cm,anchor=west,font=\small] (ref) at (10.0,0.05) {$\pi_\text{ref}$: the SFT model, frozen\\[-1pt]{\footnotesize where training started; never moves}};
+  \node[note,anchor=west,align=left] at (10.0,-1.05) {gain of an answer $y$: how much more likely\\[-1pt]training has made it than it was at the start};
+  % gain equation
+  \node[anchor=north,align=center] at (0.5*\figwidth,-1.75) {%
+    $\displaystyle s(y) \;=\; \log \cm{cPolicy}{\pi_\theta}\!\left(y \mid \cm{cPrompt}{x}\right) \;-\; \log \cm{cRef}{\pi_\text{ref}}\!\left(y \mid \cm{cPrompt}{x}\right)$
+    \qquad {\footnotesize a sum over the answer's tokens, so it grows with the answer's length}};
+  % ================= 3. why length must be divided out =================
+  \node[lab,anchor=west] at (0.1,-3.0) {\textbf{3. Why the gain is divided by length} (the toy case of section 5.5)};
+  \begin{scope}[shift={(0.3,-5.35)}]
+    % my answer: 40 tokens x 0.05
+    \fill[cMine!35] (0,1.2) rectangle ++(1.6,0.45);
+    \node[font=\footnotesize,text=cMine,anchor=west] at (1.75,1.42) {$s(y^{w}) = 40 \times 0.05 = 2.0$};
+    % model's answer: 200 tokens x 0.02
+    \fill[cModel!35] (0,0.45) rectangle ++(8.0,0.45);
+    \node[font=\footnotesize,text=cModel,anchor=west] at (8.15,0.67) {$s(y^{l}) = 200 \times 0.02 = 4.0$};
+    \node[font=\scriptsize,text=cInkTwo,anchor=north west] at (0,0.35) {bar length = number of tokens; my tokens each gained more (0.05 against 0.02)};
+    \node[font=\footnotesize,anchor=west,align=left] at (0,-0.75) {plain difference:\; $\cm{cMine}{2.0} - \cm{cModel}{4.0} = -2.0$ \;\; the longer answer wins by being long};
+    \node[font=\footnotesize,anchor=west,align=left] at (0,-1.3) {per-token difference:\; $\cm{cMine}{\tfrac{2.0}{40}} - \cm{cModel}{\tfrac{4.0}{200}} = +0.03$ \;\; my answer is ahead, as it should be};
+  \end{scope}
+  % ================= the loss =================
+  \node[anchor=north,align=center] at (0.5*\figwidth,-7.15) {%
+    $\displaystyle \cm{cProb}{\mathcal{L}}(\cm{cPolicy}{\theta}) \;=\;
+      -\log \sigma\!\left( \cm{cProb}{\beta} \left[ \frac{s(\cm{cMine}{y^{w}})}{|\cm{cMine}{y^{w}}|} - \frac{s(\cm{cModel}{y^{l}})}{|\cm{cModel}{y^{l}}|} \right] \right)
+      \;+\; \lambda \left( -\frac{1}{|\cm{cMine}{y^{w}}|} \sum_{t} \log \cm{cPolicy}{\pi_\theta}\!\left( \cm{cMine}{y^{w}_t} \mid \cm{cPrompt}{x},\, \cm{cMine}{y^{w}_{<t}} \right) \right)$};
+  \node[anchor=north,align=center,font=\footnotesize,text=cInk,text width=15.6cm] at (0.5*\figwidth,-8.6) {%
+    First term: my answer should gain more per token than the model's own. $\sigma(z) = 1/(1 + e^{-z})$; \cm{cProb}{$\beta = 0.1$} is the leash: the term goes flat once
+    $\beta \times$ (difference) is a few units, and a flat loss stops pushing. Second term ($\lambda = 1$): the fine-tuning loss on my real answer,
+    which keeps my words and my endings likely while the first term pushes the model's own answers down.};
+  \node[anchor=north] at (0.5*\figwidth,-10.3) {%
+    \keyitem{cMine}{my real answer (chosen)}\quad \keyitem{cModel}{the model's own answer (rejected)}\quad
+    \keyitem{cPolicy}{model being trained}\quad \keyitem{cRef}{frozen reference}\quad \keyitem{cPrompt}{the ask}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,20 @@
+model,size,variant,stage,scope,answers,classes,mean_loss,source
+7B SFT-A,7B,A,SFT,all answers,986,93,2.5862,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT-A,7B,A,SFT,spoken,618,84,2.624,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT-A,7B,A,SFT,pre-class work,192,53,2.0379,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT-A,7B,A,SFT,polls,176,90,3.0514,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT-B,7B,B,SFT,all answers,986,93,2.5719,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT-B,7B,B,SFT,spoken,618,84,2.5954,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT-B,7B,B,SFT,pre-class work,192,53,2.0434,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT-B,7B,B,SFT,polls,176,90,3.0659,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT+DPO-A,7B,A,SFT+DPO,all answers,986,93,2.598,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT+DPO-A,7B,A,SFT+DPO,spoken,618,84,2.6381,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT+DPO-A,7B,A,SFT+DPO,pre-class work,192,53,2.0449,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT+DPO-A,7B,A,SFT+DPO,polls,176,90,3.0608,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT+DPO-B,7B,B,SFT+DPO,all answers,986,93,2.5856,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT+DPO-B,7B,B,SFT+DPO,spoken,618,84,2.609,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT+DPO-B,7B,B,SFT+DPO,pre-class work,192,53,2.0538,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+7B SFT+DPO-B,7B,B,SFT+DPO,polls,176,90,3.0836,"runs/perrow-7b.jsonl (per-answer losses, recomputed)"
+1B SFT-A,1B,A,SFT,all answers,986,,2.7585,runs/pod-compare-20261101.log (logged mean)
+1B SFT-B,1B,B,SFT,all answers,986,,2.73,runs/pod-compare-20261101.log (logged mean)
+1B SFT+DPO-A,1B,A,SFT+DPO,all answers,986,,2.7664,runs/pod-compare-20261101.log (logged mean)

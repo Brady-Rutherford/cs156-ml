@@ -1,0 +1,14 @@
+step,recall_train,n_train,recall_never_seen,n_never_seen,gap,gate,source,copied_prompt_train,copied_prompt_never_seen,verdict,size,variant,dpo_setting
+[1b] A: memorization after SFT,0.001,2950,0.001,986,-0.0,gap at most 10%,runs/pod-20261101-2013.log,0.017,0.011000000000000001,PASS,1B,A,after SFT
+[1b] A: memorization after DPO (it trained on those answers again),0.0,600,0.0,600,0.0,gap at most 10%,runs/pod-20261101-2013.log,0.0,0.0,PASS,1B,A,after plain DPO
+[1b] B: memorization after SFT,0.001,2950,0.002,986,-0.001,gap at most 10%,runs/pod-20261101-2013.log,0.016,0.01,PASS,1B,B,after SFT
+[1b] B: memorization after DPO (it trained on those answers again),0.0,600,0.0,600,0.0,gap at most 10%,runs/pod-20261101-2013.log,0.0,0.0,PASS,1B,B,after plain DPO
+[1b] A: drift and memorization of the fixed model,0.0,600,0.0,600,0.0,gap at most 10%,runs/pod-20261101-2013.log,0.0,0.0,PASS,1B,A,fix
+[1b] B: drift and memorization of the fixed model,0.0,600,0.0,600,0.0,gap at most 10%,runs/pod-20261101-2013.log,0.002,0.0,PASS,1B,B,fix
+[1b] A: drift and memorization [leash],0.0,600,0.0,600,0.0,gap at most 10%,runs/pod-20261101-2013.log,0.0,0.0,PASS,1B,A,leash
+[1b] A: drift and memorization [lennorm],0.0,600,0.0,600,0.0,gap at most 10%,runs/pod-20261101-2013.log,0.002,0.0,PASS,1B,A,lennorm
+[1b] A: drift and memorization [lenmatch],0.0,600,0.0,600,0.0,gap at most 10%,runs/pod-20261101-2013.log,0.0,0.0,PASS,1B,A,lenmatch
+[7b] A: memorization after SFT,0.0,2950,0.004,986,-0.004,gap at most 10%,runs/pod-20261101-2013.log,0.012,0.016,PASS,7B,A,after SFT
+[7b] B: memorization after SFT,0.002,2950,0.003,986,-0.001,gap at most 10%,runs/pod-20261101-2013.log,0.013999999999999999,0.016,PASS,7B,B,after SFT
+[7b] A: drift and memorization [dpobest],0.0,600,0.0,600,0.0,gap at most 10%,runs/pod-20261101-2013.log,0.0,0.002,PASS,7B,A,dpobest
+[7b] B: drift and memorization [dpobest],0.0,600,0.0,600,0.0,gap at most 10%,runs/pod-20261101-2013.log,0.0,0.0,PASS,7B,B,dpobest

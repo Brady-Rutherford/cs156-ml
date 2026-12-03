@@ -1,0 +1,489 @@
+{
+ "protocol": "per fold",
+ "protocol_note": "One encoder per outer fold, adapted only on that fold's training classes.",
+ "base_model": "BAAI/bge-large-en-v1.5",
+ "pairs": 276044,
+ "pairs_available": 276044,
+ "classes": 356,
+ "pairs_per_fold": {
+  "fold_0": 276044,
+  "fold_1": 276006,
+  "fold_2": 274921,
+  "fold_3": 277454,
+  "fold_4": 276939
+ },
+ "classes_per_fold": {
+  "fold_0": 356,
+  "fold_1": 357,
+  "fold_2": 357,
+  "fold_3": 357,
+  "fold_4": 357
+ },
+ "pairs_all_classes": 345341,
+ "epochs": 1,
+ "learning_rate": 2e-05,
+ "batch_size": 128,
+ "settings": {
+  "loss": "multiple negatives ranking (in-batch), cosine x 20",
+  "lr": 2e-05,
+  "batch": 128,
+  "max_length_tokens": 64,
+  "min_words_per_frame": 3,
+  "epochs": 1,
+  "warmup_share": 0.1,
+  "weight_decay": 0.01,
+  "precision": "bf16 autocast",
+  "optimizer": "AdamW",
+  "seed": 156,
+  "max_pairs": 0
+ },
+ "pair_construction": "consecutive frames (i, i+1) of the same class from the masked, normalised frames table; both at least 3 words, different text",
+ "loss_curve": {
+  "steps": [
+   0,
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900,
+   1000,
+   1100,
+   1200,
+   1300,
+   1400,
+   1500,
+   1600,
+   1700,
+   1800,
+   1900,
+   2000,
+   2100,
+   2156
+  ],
+  "train": [
+   null,
+   3.7382659220695498,
+   3.531239013671875,
+   3.418752443790436,
+   3.356364071369171,
+   3.3124164152145386,
+   3.218258674144745,
+   3.2084882259368896,
+   3.172339291572571,
+   3.190925586223602,
+   3.122426209449768,
+   3.1334530830383303,
+   3.091554322242737,
+   3.0996944379806517,
+   3.0925802063941954,
+   3.0384616446495056,
+   3.046009311676025,
+   3.0178874588012694,
+   3.0098814582824707,
+   3.009366364479065,
+   3.024520013332367,
+   3.013274965286255,
+   2.993230781384877
+  ],
+  "held_out": [
+   3.9018216729164124,
+   3.61515149474144,
+   3.459888204932213,
+   3.367009311914444,
+   3.3190260231494904,
+   3.280562549829483,
+   3.2391704469919205,
+   3.2065996676683426,
+   3.191286638379097,
+   3.1742587983608246,
+   3.1641613095998764,
+   3.1441179662942886,
+   3.1250219345092773,
+   3.1077419370412827,
+   3.1038848757743835,
+   3.1025400161743164,
+   3.0842099636793137,
+   3.0791261792182922,
+   3.0707458555698395,
+   3.070733204483986,
+   3.060592070221901,
+   3.0588276386260986,
+   3.058450147509575
+  ]
+ },
+ "loss_curve_source": "encoder `fold_0`: trained without the classes of outer fold 0 (90 classes), which give the held-out loss",
+ "retrieval": {
+  "before": {
+   "top1": 0.12100000381469726,
+   "top10": 0.26220000982284547
+  },
+  "after": {
+   "top1": 0.18960001170635224,
+   "top10": 0.40840001702308654
+  },
+  "candidates": 1000,
+  "sets": 5,
+  "task": "the true next frame among the candidates, on held-out classes the encoder never saw"
+ },
+ "encoders": {
+  "all_classes": {
+   "protocol": "transductive: every class",
+   "pairs": 345341,
+   "classes": 446,
+   "steps": 2697,
+   "train_seconds": 730.9478361606598,
+   "heldout_was_trained_on": true,
+   "retrieval_before": {
+    "top1": 0.12100000381469726,
+    "top10": 0.26220000982284547
+   },
+   "retrieval_after": {
+    "top1": 0.21280000805854798,
+    "top10": 0.4594000160694122
+   },
+   "final_train_loss": 3.0697990274920905,
+   "final_heldout_loss": 2.7678817808628082
+  },
+  "fold_0": {
+   "protocol": "strict: trained without the classes of outer fold 0",
+   "pairs": 276044,
+   "classes": 356,
+   "steps": 2156,
+   "train_seconds": 642.623658657074,
+   "heldout_was_trained_on": false,
+   "retrieval_before": {
+    "top1": 0.12100000381469726,
+    "top10": 0.26220000982284547
+   },
+   "retrieval_after": {
+    "top1": 0.18960001170635224,
+    "top10": 0.40840001702308654
+   },
+   "final_train_loss": 2.993230781384877,
+   "final_heldout_loss": 3.058450147509575
+  },
+  "fold_1": {
+   "protocol": "strict: trained without the classes of outer fold 1",
+   "pairs": 276006,
+   "classes": 357,
+   "steps": 2156,
+   "train_seconds": 1150.7125244140625,
+   "heldout_was_trained_on": false,
+   "retrieval_before": {
+    "top1": 0.11640000492334365,
+    "top10": 0.26600001454353334
+   },
+   "retrieval_after": {
+    "top1": 0.18820000886917115,
+    "top10": 0.4048000156879425
+   },
+   "final_train_loss": 3.023331595318658,
+   "final_heldout_loss": 3.0500811636447906
+  },
+  "fold_2": {
+   "protocol": "strict: trained without the classes of outer fold 2",
+   "pairs": 274921,
+   "classes": 357,
+   "steps": 2147,
+   "train_seconds": 1146.9475436210632,
+   "heldout_was_trained_on": false,
+   "retrieval_before": {
+    "top1": 0.11860000491142272,
+    "top10": 0.26780001521110536
+   },
+   "retrieval_after": {
+    "top1": 0.19300000965595246,
+    "top10": 0.40780001878738403
+   },
+   "final_train_loss": 2.928710952718207,
+   "final_heldout_loss": 2.989123448729515
+  },
+  "fold_3": {
+   "protocol": "strict: trained without the classes of outer fold 3",
+   "pairs": 277454,
+   "classes": 357,
+   "steps": 2167,
+   "train_seconds": 1142.4114677906036,
+   "heldout_was_trained_on": false,
+   "retrieval_before": {
+    "top1": 0.12620000392198563,
+    "top10": 0.265200012922287
+   },
+   "retrieval_after": {
+    "top1": 0.18720000386238098,
+    "top10": 0.3982000172138214
+   },
+   "final_train_loss": 3.026066762297901,
+   "final_heldout_loss": 3.0670602917671204
+  },
+  "fold_4": {
+   "protocol": "strict: trained without the classes of outer fold 4",
+   "pairs": 276939,
+   "classes": 357,
+   "steps": 2163,
+   "train_seconds": 1151.9460291862488,
+   "heldout_was_trained_on": false,
+   "retrieval_before": {
+    "top1": 0.11360000371932984,
+    "top10": 0.25980000495910643
+   },
+   "retrieval_after": {
+    "top1": 0.18740001022815705,
+    "top10": 0.4052000105381012
+   },
+   "final_train_loss": 2.959716043775044,
+   "final_heldout_loss": 3.068065360188484
+  }
+ },
+ "used_for_the_reported_result": [
+  "fold_0",
+  "fold_1",
+  "fold_2",
+  "fold_3",
+  "fold_4"
+ ],
+ "weights": "on the pod under ~/oncue-cv/encoders/ (sentence-transformers format); trained on masked class transcripts, so they stay private",
+ "strict_vs_transductive_fold0": {
+  "sessions": 90,
+  "positives": 1891,
+  "resamples": 2000,
+  "what": "outer fold 0's classes, scored by the fold-0 hand-raise models (trained on the other four folds)",
+  "strict": {
+   "AP_w": 0.06074605619176419,
+   "AP_w_ci": [
+    0.04795591519755541,
+    0.07737296504171642
+   ]
+  },
+  "transductive": {
+   "AP_w": 0.05908402775952034,
+   "AP_w_ci": [
+    0.04713006704788814,
+    0.07536711514941268
+   ]
+  },
+  "bge-large": {
+   "AP_w": 0.06498965163376441,
+   "AP_w_ci": [
+    0.05271745296597559,
+    0.07915145621375456
+   ]
+  },
+  "bge-small": {
+   "AP_w": 0.055057215008803014,
+   "AP_w_ci": [
+    0.045168975184368396,
+    0.06634429246804914
+   ]
+  },
+  "transductive_minus_strict": {
+   "AP_w": [
+    -0.0016620284322438619,
+    -0.007608362901242325,
+    0.0036763962670748386
+   ],
+   "share_of_resamples_above_0": 0.288
+  },
+  "strict_minus_bge_large": {
+   "AP_w": [
+    -0.004243595442000225,
+    -0.013699163352144585,
+    0.005743176356710022
+   ],
+   "share_of_resamples_above_0": 0.1945
+  },
+  "transductive_minus_bge_large": {
+   "AP_w": [
+    -0.0059056238742440864,
+    -0.014963036932853818,
+    0.0022310888385826916
+   ],
+   "share_of_resamples_above_0": 0.089
+  },
+  "other models": {
+   "tcn": {
+    "strict": {
+     "AP_w": 0.057090569861578316,
+     "AP_w_ci": [
+      0.04519236294938631,
+      0.0700119700903672
+     ]
+    },
+    "transductive": {
+     "AP_w": 0.05704222854525902,
+     "AP_w_ci": [
+      0.04516571845636244,
+      0.07002816871542288
+     ]
+    },
+    "bge-large": {
+     "AP_w": 0.05428424893761312,
+     "AP_w_ci": [
+      0.04360000006728591,
+      0.0655005470298932
+     ]
+    },
+    "bge-small": {
+     "AP_w": 0.05417876344676179,
+     "AP_w_ci": [
+      0.04306854711361429,
+      0.06555389938095994
+     ]
+    },
+    "transductive_minus_strict": {
+     "AP_w": [
+      -4.8341316319295495e-05,
+      -0.0038597489280014353,
+      0.004218415357608445
+     ],
+     "share_of_resamples_above_0": 0.4935
+    },
+    "strict_minus_bge_large": {
+     "AP_w": [
+      0.0028063209239652027,
+      -0.0006981498151984257,
+      0.006610533353366379
+     ],
+     "share_of_resamples_above_0": 0.942
+    },
+    "transductive_minus_bge_large": {
+     "AP_w": [
+      0.0027579796076459074,
+      -0.0023772820397342112,
+      0.008553547675971074
+     ],
+     "share_of_resamples_above_0": 0.8415
+    }
+   },
+   "mlp": {
+    "strict": {
+     "AP_w": 0.053398770664008735,
+     "AP_w_ci": [
+      0.04288948154989004,
+      0.06725620977417283
+     ]
+    },
+    "transductive": {
+     "AP_w": 0.053832211140529065,
+     "AP_w_ci": [
+      0.04400821196010709,
+      0.06492864045171066
+     ]
+    },
+    "bge-large": {
+     "AP_w": 0.06122314719939558,
+     "AP_w_ci": [
+      0.04960394184432959,
+      0.07445880622370103
+     ]
+    },
+    "bge-small": {
+     "AP_w": 0.047256920654009014,
+     "AP_w_ci": [
+      0.03903416099557376,
+      0.05630064433684106
+     ]
+    },
+    "transductive_minus_strict": {
+     "AP_w": [
+      0.00043344047652033545,
+      -0.005019966192534124,
+      0.005694046375190857
+     ],
+     "share_of_resamples_above_0": 0.562
+    },
+    "strict_minus_bge_large": {
+     "AP_w": [
+      -0.007824376535386843,
+      -0.020841658495537492,
+      0.004264304565081956
+     ],
+     "share_of_resamples_above_0": 0.0945
+    },
+    "transductive_minus_bge_large": {
+     "AP_w": [
+      -0.0073909360588665105,
+      -0.01871444989003942,
+      0.0021385191327058756
+     ],
+     "share_of_resamples_above_0": 0.053
+    }
+   },
+   "gbt": {
+    "strict": {
+     "AP_w": 0.06326093261744652,
+     "AP_w_ci": [
+      0.05017502807726027,
+      0.07825046554795877
+     ]
+    },
+    "transductive": {
+     "AP_w": 0.053027975297683494,
+     "AP_w_ci": [
+      0.042172658870453676,
+      0.06422371814386388
+     ]
+    },
+    "bge-large": {
+     "AP_w": 0.0554444689244227,
+     "AP_w_ci": [
+      0.04591250387668105,
+      0.06663904079558192
+     ]
+    },
+    "bge-small": {
+     "AP_w": 0.05667360636329417,
+     "AP_w_ci": [
+      0.046027448048731046,
+      0.0680555954470444
+     ]
+    },
+    "transductive_minus_strict": {
+     "AP_w": [
+      -0.01023295731976302,
+      -0.021659486929791222,
+      -0.0003441658024900318
+     ],
+     "share_of_resamples_above_0": 0.0225
+    },
+    "strict_minus_bge_large": {
+     "AP_w": [
+      0.007816463693023818,
+      -0.0037837988927766747,
+      0.02054433445548586
+     ],
+     "share_of_resamples_above_0": 0.908
+    },
+    "transductive_minus_bge_large": {
+     "AP_w": [
+      -0.0024164936267392027,
+      -0.010797551459495958,
+      0.005623440843680457
+     ],
+     "share_of_resamples_above_0": 0.268
+    }
+   }
+  }
+ },
+ "hand_raise_result": {
+  "AP_w": 0.07762803843238883,
+  "AP_w_ci": [
+   0.06952996260723872,
+   0.08619265815831978
+  ],
+  "bge-large-adapted minus bge-large": [
+   0.0011769751741130124,
+   -0.00345605240509096,
+   0.006136422338165466
+  ],
+  "bge-large-adapted minus bge-small": [
+   0.008300671844514867,
+   0.0041158403092638905,
+   0.01254213872931744
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+prompt_plus_answer_tokens,answers,classes,variant,loss_vs_window,ci95_low,ci95_high,source
+"up to 4,096",141,65,tail,-0.068,-0.0968,-0.0384,data/generations/7b/context-test.json
+"up to 4,096",141,65,full,-0.0698,-0.0979,-0.0407,data/generations/7b/context-test.json
+"up to 4,096",141,65,full-top,-0.0653,-0.0877,-0.0437,data/generations/7b/context-test.json
+"up to 4,096",141,65,full-tag,-0.0588,-0.0873,-0.0302,data/generations/7b/context-test-fulltag.json
+"4,097-8,192",195,66,tail,-0.1016,-0.1233,-0.0832,data/generations/7b/context-test.json
+"4,097-8,192",195,66,full,-0.1166,-0.1397,-0.0929,data/generations/7b/context-test.json
+"4,097-8,192",195,66,full-top,-0.101,-0.1183,-0.0826,data/generations/7b/context-test.json
+"4,097-8,192",195,66,full-tag,-0.09,-0.1116,-0.0686,data/generations/7b/context-test-fulltag.json
+"over 8,192",282,71,tail,-0.0736,-0.0859,-0.0611,data/generations/7b/context-test.json
+"over 8,192",282,71,full,-0.0916,-0.1039,-0.0793,data/generations/7b/context-test.json
+"over 8,192",282,71,full-top,-0.0809,-0.0914,-0.0701,data/generations/7b/context-test.json
+"over 8,192",282,71,full-tag,-0.0653,-0.0811,-0.0497,data/generations/7b/context-test-fulltag.json

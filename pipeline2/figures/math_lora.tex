@@ -1,0 +1,52 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,-6.45) rectangle (\figwidth,4.2);
+  % ---------------- picture ----------------
+  % input x
+  \node[box=cPrompt,minimum width=0.55cm,minimum height=3.0cm] (x) at (0.75,1.6) {};
+  \node[lab,text=cPrompt,align=left,anchor=west] at (0.3,3.65) {$x$\\[-1pt]{\footnotesize\color{cInkTwo}input: 4{,}096 numbers}};
+  % frozen W
+  \node[draw=cFrozen,fill=cFrozen!14,line width=0.9pt,minimum width=3.0cm,minimum height=3.0cm,
+        pattern=north east lines,pattern color=cFrozen!30] (W) at (4.3,1.6) {};
+  \node[fill=white,inner sep=2.5pt,rounded corners=1pt,text=cFrozen,align=center] at (4.3,1.6)
+        {\large $W$\\[1pt]\footnotesize $4{,}096 \times 4{,}096$\\[-1pt]\footnotesize frozen};
+  \node[note,align=center,text=cFrozen] at (7.2,3.45) {pretrained matrix: 16{,}777{,}216 numbers, none trained};
+  % A (wide and thin) and B (tall and thin)
+  \node[draw=cLoraA,fill=cLoraA!22,line width=0.9pt,minimum width=3.0cm,minimum height=0.30cm] (A) at (4.3,-1.55) {};
+  \node[lab,text=cLoraA] at (4.3,-1.05) {$A$:\; $16 \times 4{,}096$\; (starts random)};
+  \node[draw=cLoraB,fill=cLoraB!20,line width=0.9pt,minimum width=0.30cm,minimum height=3.0cm] (B) at (8.1,-2.0) {};
+  \node[lab,text=cLoraB,anchor=west] at (8.4,-1.1) {$B$:\; $4{,}096 \times 16$};
+  \node[lab,text=cLoraB,anchor=west] at (8.4,-1.55) {(starts at zero)};
+  \node[note,anchor=west] at (8.4,-2.65) {only $r = 16$ numbers pass between $A$ and $B$};
+  \node[note,anchor=west,text=cMuted] at (8.4,-3.15) {(thin sides drawn about 25$\times$ thicker than to scale)};
+  % scale and sum
+  \node[circle,draw=cInkTwo,line width=0.7pt,inner sep=1.5pt,font=\footnotesize] (scale) at (11.2,-2.0) {$\times\frac{\alpha}{r}$};
+  \node[circle,draw=cInkTwo,line width=0.7pt,inner sep=2pt] (plus) at (12.6,1.6) {$+$};
+  \node[box=cInkTwo,fill=white,minimum width=0.55cm,minimum height=3.0cm] (h) at (14.4,1.6) {};
+  \node[lab,align=center] at (14.4,3.65) {$h$\\[-1pt]{\footnotesize\color{cInkTwo}output: 4{,}096 numbers}};
+  \node[note,anchor=south] at (11.2,-1.45) {$\alpha / r = 2$};
+  % arrows
+  \draw[flow] (x) -- (W);
+  \draw[flow] (W) -- (plus);
+  \draw[flow] (x.south) |- (A.west);
+  \draw[flow] (A.east) -- ++(1.2,0) |- (B.west);
+  \draw[flow] (B) -- (scale);
+  \draw[flow] (scale) -| (plus);
+  \draw[flow] (plus) -- (h);
+  \node[note,text=cFrozen,anchor=south] at (9.2,1.65) {$W x$: what the pretrained model already computes};
+  \node[note,anchor=north] at (9.2,1.5) {the correction $\tfrac{\alpha}{r} B A x$ is added to it};
+  % ---------------- equation ----------------
+  \node[anchor=north,align=center] at (0.5*\figwidth,-3.95) {%
+    $\displaystyle h \;=\; \cm{cFrozen}{W}\,\cm{cPrompt}{x} \;+\; \frac{\alpha}{r}\;\cm{cLoraB}{B}\,\cm{cLoraA}{A}\,\cm{cPrompt}{x}
+      \qquad\quad r = 16,\;\; \alpha = 32,\;\; \cm{cLoraB}{B} = 0 \text{ at the start, so } h = \cm{cFrozen}{W}\cm{cPrompt}{x} \text{ exactly}$};
+  \node[anchor=north,align=center,font=\footnotesize,text=cInk] at (0.5*\figwidth,-4.8) {%
+    trained in this layer: $r\,(d_\text{in} + d_\text{out}) = 16 \times 8{,}192 = \cm{cLoraA}{65{,}536} + \cm{cLoraB}{65{,}536}$
+    \; against \; $d_\text{in}\, d_\text{out} = \cm{cFrozen}{16{,}777{,}216}$ frozen\\[2pt]
+    all 224 adapters (7 linear layers $\times$ 32 blocks): 39{,}976{,}960 trained numbers $=$ 0.55\% of the model's 7.3 billion};
+  \node[anchor=north] at (0.5*\figwidth,-5.85) {%
+    \keyitem{cFrozen}{frozen pretrained weights}\quad \keyitem{cLoraA}{LoRA matrix $A$ (trained)}\quad
+    \keyitem{cLoraB}{LoRA matrix $B$ (trained)}\quad \keyitem{cPrompt}{the layer's input}};
+\end{tikzpicture}
+\end{document}

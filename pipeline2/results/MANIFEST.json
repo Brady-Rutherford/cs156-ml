@@ -1,0 +1,108 @@
+{
+ "built_from": "~/ai_lab/experiments/brady-gpt",
+ "files": {
+  "learning_curves.csv": {
+   "rows": 956,
+   "note": "training loss every 5 optimizer steps and validation loss every 50, per run. DPO rows also carry pairs_won (share of pairs where my answer beats the model's) and the reward margin. Variant B's SFT validation set includes classmates' answers, so its validation loss is not comparable with variant A's; validation_loss.csv compares models fairly."
+  },
+  "runs.csv": {
+   "rows": 16,
+   "note": "one row per training run, with why superseded runs were replaced"
+  },
+  "validation_loss.csv": {
+   "rows": 19,
+   "note": "mean loss (-ln p per token of my real answer) on the same validation answers for every model"
+  },
+  "validation_paired.csv": {
+   "rows": 8,
+   "note": "paired differences in loss, answer by answer; negative = the first model predicts my words better"
+  },
+  "drift.csv": {
+   "rows": 9,
+   "note": "the length gate on each model's answers to never-seen asks; the 1B rows are the DPO sweep"
+  },
+  "memorization.csv": {
+   "rows": 13,
+   "note": "12-word verbatim recall of my real answer: asks it trained on vs asks it never saw"
+  },
+  "regurgitation.csv": {
+   "rows": 5,
+   "note": "answers containing any 12-word run of a classmate's or professor's words"
+  },
+  "voice_auc.csv": {
+   "rows": 4,
+   "note": "does the voice score rank my real held-out answers above classmates'?"
+  },
+  "habits.csv": {
+   "rows": 11,
+   "note": "verbal habits per 1,000 words: me, classmates and each 7B model's sampled answers"
+  },
+  "four_models_spoken.csv": {
+   "rows": 4,
+   "note": "the four 7B models on my held-out spoken answers: loss, answer length against mine, share cut off at 256 tokens"
+  },
+  "temperature_test.csv": {
+   "rows": 4,
+   "note": "one sampled answer per ask at each temperature, top-p 0.95, up to 256 tokens"
+  },
+  "context_test.csv": {
+   "rows": 7,
+   "note": "the trained model under six prompt layouts; loss differences are paired against the window"
+  },
+  "context_by_length.csv": {
+   "rows": 12,
+   "note": "the same comparison by length of the whole-class prompt plus answer"
+  },
+  "context_pcw.csv": {
+   "rows": 1,
+   "note": "does more of my pre-class work in the prompt help?"
+  },
+  "context_crosscheck.csv": {
+   "rows": 3,
+   "note": "vLLM against plain Transformers on the same prompts (difference in loss)"
+  },
+  "data_counts.csv": {
+   "rows": 3,
+   "note": "what the model was trained and evaluated on, by split (whole classes)"
+  },
+  "data_filters.csv": {
+   "rows": 8,
+   "note": "counts logged while the examples were built"
+  },
+  "lora_params.csv": {
+   "rows": 3,
+   "note": "where LoRA's trainable numbers sit"
+  },
+  "training_settings.csv": {
+   "rows": 31,
+   "note": "settings read from the training code"
+  },
+  "from_prose.csv": {
+   "rows": 16,
+   "note": "numbers that exist only in prose; not recomputed here"
+  }
+ },
+ "logged_vs_recomputed_mean_loss": [
+  {
+   "model": "7b/sft-A",
+   "logged": 2.5862,
+   "recomputed": 2.5862
+  },
+  {
+   "model": "7b/sft-B",
+   "logged": 2.5719,
+   "recomputed": 2.5719
+  },
+  {
+   "model": "7b/final-dpobest-A",
+   "logged": 2.598,
+   "recomputed": 2.598
+  },
+  {
+   "model": "7b/final-dpobest-B",
+   "logged": 2.5856,
+   "recomputed": 2.5856
+  }
+ ],
+ "privacy": "aggregates only: no text, names, class ids or answer ids"
+}

@@ -1,0 +1,496 @@
+% CS156 Second Pipeline: write-up in the format of the Pipeline 1 paper.
+%
+% Build (from pipeline2/paper):
+%   ../../.venv/bin/python paper_numbers.py   % numbers.tex from ../results/
+%   ../../.venv/bin/python make_figs.py       % figs/*.pdf from ../results/
+%   ../../.venv/bin/python wordcount.py       % wordcount.tex
+%   tectonic paper.tex
+%
+% No result is typed by hand in this file: every count, loss and interval is a macro from
+% numbers.tex. Parts that wait for a result file sit inside \ifTestIn / \ifMetricsIn / \ifLikeIn /
+% \ifCvIn / \ifCvLargeIn / \ifCvAdaptedIn and print a marked note until that file is in ../results/.
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.multipart,fit,arrows.meta,calc}
+\usepackage[colorlinks=true,urlcolor=blue!70!black,linkcolor=black,citecolor=black]{hyperref}
+\usepackage{xurl}
+\urlstyle{tt}
+
+
+\doublespacing
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.78}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{14pt plus 4pt minus 2pt}
+\setlength{\intextsep}{12pt plus 4pt minus 2pt}
+\allowdisplaybreaks
+
+% ---- numbers and colours -------------------------------------------------------------------
+\input{numbers.tex}
+\IfFileExists{wordcount.tex}{\input{wordcount.tex}}{\newcommand{\WordCount}{not counted yet}}
+% One meaning per colour, shared with the diagrams in ../figures (its palette wins when present).
+\IfFileExists{../figures/palette.tex}{\input{../figures/palette.tex}}{}
+\providecolor{cFrozen}{HTML}{6B6F76} % frozen pretrained weights
+\providecolor{cLoraA}{HTML}{2A78D6}  % LoRA matrix A
+\providecolor{cLoraB}{HTML}{D95926}  % LoRA matrix B
+\providecolor{cPrompt}{HTML}{6250D6} % the prompt x
+\providecolor{cMine}{HTML}{008300}   % my real answer
+\providecolor{cModel}{HTML}{D03B3B}  % the model's own answer
+\providecolor{cRef}{HTML}{7A6A53}    % the frozen reference model
+\providecolor{cPolicy}{HTML}{1C5CAB} % the model being trained
+\providecolor{cAttn}{HTML}{0F8F63}   % attention matrices
+\providecolor{cMLP}{HTML}{C2477A}    % MLP matrices
+\providecolor{cProb}{HTML}{B07A00}   % probabilities over the vocabulary
+\newcommand{\cx}{\textcolor{cPrompt}{x}}
+\newcommand{\cy}{\textcolor{cMine}{y}}
+\newcommand{\cyw}{\textcolor{cMine}{y^{w}}}
+\newcommand{\cyl}{\textcolor{cModel}{y^{l}}}
+\newcommand{\cW}{\textcolor{cFrozen}{W}}
+\newcommand{\cA}{\textcolor{cLoraA}{A}}
+\newcommand{\cB}{\textcolor{cLoraB}{B}}
+\newcommand{\cp}{\textcolor{cProb}{p_\theta}}
+\newcommand{\cpi}{\textcolor{cPolicy}{\pi_\theta}}
+\newcommand{\cref}{\textcolor{cRef}{\pi_{\mathrm{ref}}}}
+\newcommand{\cWq}{\textcolor{cAttn}{W_Q}}
+\newcommand{\cWk}{\textcolor{cAttn}{W_K}}
+\newcommand{\cWv}{\textcolor{cAttn}{W_V}}
+\newcommand{\cWo}{\textcolor{cAttn}{W_O}}
+\newcommand{\cWg}{\textcolor{cMLP}{W_{\mathrm{gate}}}}
+\newcommand{\cWu}{\textcolor{cMLP}{W_{\mathrm{up}}}}
+\newcommand{\cWd}{\textcolor{cMLP}{W_{\mathrm{down}}}}
+
+% ---- layout helpers ------------------------------------------------------------------------
+% A heading moves to the next page only when fewer than three lines are left on this one.
+% (\needspace is not used: on ragged-bottom pages its stretch makes every heading a preferred page break.)
+\newcommand{\head}[1]{\par\penalty0\begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\pagetotal>0pt\ifdim\dimen0<3\baselineskip\vfil\break\fi\fi\endgroup
+  \noindent\textbf{#1}\par\nopagebreak}
+\clubpenalty=10000 \widowpenalty=10000
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pending}[1]{\textcolor{black!55}{[\textit{#1}]}}
+\newcounter{fig}
+% \paperfig[width]{file}{label}{title}{caption}: an image, a bold centred title, an italic centred caption.
+\newcommand{\figplace}{htbp}
+\newcommand{\paperfig}[5][\linewidth]{%
+  \edef\next{\noexpand\begin{figure}[\figplace]}\next\centering
+  \includegraphics[width=#1]{#2}\par\vspace{2pt}
+  \refstepcounter{fig}\label{#3}%
+  \begin{spacing}{1.25}{\bfseries Figure \thefig. #4}\par
+  {\itshape\small #5\par}\end{spacing}
+  \end{figure}}
+% The same, only if the file exists (results and diagrams that arrive after the first draft).
+\newcommand{\maybefig}[5][\linewidth]{\IfFileExists{#2}{\paperfig[#1]{#2}{#3}{#4}{#5}}{}}
+% A figure declared in the middle of a paragraph (after its equation): top or bottom of a page, never between two lines of a sentence.
+\newcommand{\topfig}[5][\linewidth]{{\def\figplace{tbp}\maybefig[#1]{#2}{#3}{#4}{#5}}\ignorespaces}
+% " (Figure N)" in a sentence, only if that figure's file exists.
+\newcommand{\seefig}[2]{\IfFileExists{#1}{ (Figure~\ref{#2})}{}}
+\newcommand{\figdir}{../figures}
+\colorlet{cReuse}{black!45}
+
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+\vspace*{2.3in}
+\textbf{Brady-GPT: can a language model learn to answer like me?}\par
+\vspace{1.0in}
+Minerva University\par
+CS156 - Finding Patterns in Data with Machine Learning\par
+Prof. Watson\par
+December 3, 2026\par
+\end{center}
+\newpage
+
+\begin{center}\textbf{Brady-GPT: can a language model learn to answer like me?}\end{center}
+
+\noindent Link to notebook: \url{https://github.com/Brady-Rutherford/cs156-ml/blob/main/pipeline2/brady_gpt_pipeline.ipynb}\par
+\noindent Link to the \code{cs156-ml} repo: \url{https://github.com/Brady-Rutherford/cs156-ml}\par
+
+%%WC-BEGIN
+\head{Overview}
+I still have the overarching idea of completely replacing myself in a Minerva Forum class with an AI version of me. My first pipeline (Rutherford, 2026b) went after \emph{when} I speak: it predicted my hand raises, ranked the right moments about three times better than chance, and mostly learned to hear the floor open. This pipeline goes after the other half, \emph{what} I say once I have the floor. I take a pretrained language model with 7 billion weights (OLMo 3 7B) and fine-tune it on \NMyTrain{} of my own answers from three years of classes, which is the pretrain-then-fine-tune recipe of Session 20 (Howard \& Ruder, 2018; Ruder, 2019) at the scale of a real language model. The fine-tuning trains about 0.5\% of the weights with LoRA, and a second stage teaches the model to prefer what I really said over what it would have said itself. I call the result Brady-GPT. On answers from classes it never saw, a 7B model predicts my words better than a 1B model trained the same way, my classmates' answers under their own speaker tag make it better at predicting \emph{me}, and putting the whole class in its prompt helps more than either. It gets my voice far more often than my actual point.
+
+\head{What is reused from Pipeline 1 and what is new}
+Reused, unchanged: the Forum sync, the Deepgram transcripts on one clock with Forum's events, the name masking, the split by whole class, and the hand-raise labels read from the icon on my video tile. Pipeline 1's hand-raise models are reused in one comparison only.
+
+New, and what should be evaluated closely: the examples that pair an ask with my answer; Brady-GPT itself (OLMo 3 7B, LoRA fine-tuning, then SPIN pairs and DPO); the metrics I had to build for it; and the rerun of the hand-raise models under 5-fold cross-validation and on a larger embedding. I built Brady-GPT between 28 October and 4 November 2026 in my \code{ai\_lab} repository, after Pipeline 1 was handed in, and it has not been submitted or graded before.
+
+\head{What I changed after Pipeline 1's feedback}
+The note on Pipeline 1 was to re-run my classifiers on a pre-trained embedding for ``a much better representation of the content of the conversations'', combined with knowledge evidence from other sources such as assignments or PCW. Pipeline 1 did use a pretrained embedding (bge-small, 384 numbers per text), but it fed a model of only 25,473 parameters and added little: on validation the trees alone scored AP \PoneTreesAp{} and the MLP on the sentence vectors \PoneMlpAp{}. So the last comparison scores the same hand-raise models again under cross-validation and on bge-large (1,024 numbers per text; BAAI, 2023; Xiao et al., 2023)\ifCvAdaptedIn, plain and adapted to the class text\else\fi. The larger answer is this whole pipeline, a pretrained 7B language model fine-tuned on the conversations themselves. In Ruder's (2019) terms the rerun is feature extraction, where the pretrained weights stay fixed and only a small model on top of them is trained, and Brady-GPT is fine-tuning, where the pretrained weights are the starting point and get adapted. My pre-class work is already an input of both models (it is in \NValPcwLine{} of my \NValSpoken{} spoken validation prompts). I left assignments out on purpose, because an assignment is written alone after class and says nothing about what happens in one.
+
+\head{Pipeline}
+The pipeline turns a moment in a recorded class into the answer I would give (Figure~\ref{fig:pipeline}). Each moment where I spoke or wrote becomes an example, every model has to pass three gates before it is compared on validation classes, and the test split is scored once at the end.
+
+%%CAP-BEGIN
+\begin{figure}[htbp]
+\begin{singlespace}
+\begin{center}
+\tikzset{
+  stage/.style 2 args={rectangle split, rectangle split parts=2, draw=#1!85!black, line width=0.6pt,
+    rectangle split part fill={#1!32,white}, text width=#2, align=left, font=\scriptsize, inner sep=3pt},
+  grp/.style={draw=black!45, dashed, rounded corners=3pt, inner sep=7pt},
+  glabel/.style={font=\scriptsize\bfseries, text=black!55, fill=white, inner sep=1.5pt, anchor=west},
+  flow/.style={-{Stealth[length=4pt]}, line width=0.6pt, draw=black!75}}
+\begin{tikzpicture}[node distance=0.42cm and 0.36cm]
+  \node[stage={cReuse}{3.05cm}] (s1) {\textbf{1. Forum sync, one clock}\\ \emph{reused} \nodepart{two}
+    Recording, event log, class page, pre-class workbook\\ Deepgram transcript on the recording's clock\\ \NAllClasses{} transcribed sessions};
+  \node[stage={cReuse}{3.05cm}, right=of s1.north east, anchor=north west] (s2) {\textbf{2. Masking and split}\\ \emph{reused} \nodepart{two}
+    Every roster name masked\\ Split per course, whole classes:\\ \NTrainClasses{} / \NValClasses{} / \NTestClasses{}};
+  \node[stage={cMine}{3.25cm}, right=0.75cm of s2.north east, anchor=north west] (s3) {\textbf{3. Ask $\rightarrow$ my answer} \nodepart{two}
+    Class turns, pre-class work, polls\\ Context: outcomes, readings, my pre-class work\\ \NMyTrain{} / \NMyVal{} / \NMyTest{} examples of mine\\ \NTrainClassmates{} classmates' turns (variant B)};
+  \node[stage={cPrompt}{3.05cm}, right=of s3.north east, anchor=north west] (s4) {\textbf{4. Pretrained model} \nodepart{two}
+    OLMo 3 7B, base (not instruct)\\ 32 blocks, \ModelBillions{} billion weights, all frozen\\ debugged first on a 1B model};
+  \coordinate (rowtwo) at ([yshift=-1.3cm]s1.west |- s3.south);
+  \node[stage={cLoraA}{3.05cm}, anchor=north west] (s5) at (rowtwo) {\textbf{5. LoRA fine-tuning (SFT)} \nodepart{two}
+    224 adapters, rank 16\\ \LoraTotal{} numbers trained (\LoraShare)\\ Loss on my answer tokens only\\ Variants A and B};
+  \node[stage={cModel}{3.05cm}, right=of s5.north east, anchor=north west] (s6) {\textbf{6. SPIN pairs + DPO} \nodepart{two}
+    Chosen: my real answer\\ Rejected: the model's own\\ Length-normalized loss + SFT term\\ \SpinPairsB{} pairs (variant B)};
+  \node[stage={cProb}{3.25cm}, right=0.75cm of s6.north east, anchor=north west] (s7) {\textbf{7. Gates and comparisons} \nodepart{two}
+    Memorisation, length, copying\\ Loss on \NMyVal{} validation answers, class bootstrap\\ Voice score, habits, prompt test};
+  \node[stage={cPolicy}{3.05cm}, right=of s7.north east, anchor=north west] (s8) {\textbf{8. Test, scored once} \nodepart{two}
+    \NMyTest{} answers, \NTestAnswerClasses{} classes\\ Pretrained, few-shot, SFT, variant A, Brady-GPT\\ Configuration declared first};
+  \coordinate (rowthree) at ([yshift=-0.75cm]s5.west |- s7.south);
+  \node[stage={cReuse}{6.6cm}, anchor=north west] (s9) at (rowthree) {\textbf{Hand-raise models} \emph{(reused), cross-validated and on bge-large} \nodepart{two}
+    Trees, content MLP, TCN, logistic combiner, scored out-of-fold in 5 folds of whole classes; the answer to Pipeline 1's feedback};
+  \node[grp, fit=(s1)(s2)] (g1) {};
+  \node[grp, fit=(s3)(s4)] (g2) {};
+  \node[grp, fit=(s5)(s6)] (g3) {};
+  \node[grp, fit=(s7)(s8)] (g4) {};
+  \node[glabel] at ([xshift=6pt]g1.north west) {PIPELINE 1 (reused)};
+  \node[glabel] at ([xshift=6pt]g2.north west) {NEW: examples and base model};
+  \node[glabel, anchor=east] at ([xshift=-6pt]g3.north east) {NEW: post-training};
+  \node[glabel] at ([xshift=6pt]g4.north west) {NEW: evaluation};
+  \draw[flow] ([yshift=-9pt]s1.north east) -- ([yshift=-9pt]s2.north west);
+  \draw[flow] ([yshift=-9pt]s2.north east) -- ([yshift=-9pt]s3.north west);
+  \draw[flow] ([yshift=-9pt]s3.north east) -- ([yshift=-9pt]s4.north west);
+  \draw[flow] (s4.south) -- ([yshift=-0.62cm]s4.south |- s3.south) -| (s5.north);
+  \draw[flow] ([yshift=-9pt]s5.north east) -- ([yshift=-9pt]s6.north west);
+  \draw[flow] ([yshift=-9pt]s6.north east) -- ([yshift=-9pt]s7.north west);
+  \draw[flow] ([yshift=-9pt]s7.north east) -- ([yshift=-9pt]s8.north west);
+  \draw[flow, dashed] (g1.west) -- ++(-0.28,0) |- (s9.west);
+\end{tikzpicture}\par\vspace{4pt}
+\refstepcounter{fig}\label{fig:pipeline}%
+\begin{spacing}{1.25}{\normalsize\bfseries Figure \thefig. The pipeline}\par
+{\itshape\small Grey boxes are reused from Pipeline 1 unchanged; coloured boxes are new. Top row: the archive becomes masked transcripts split by whole class, then examples that pair an ask with my answer, and a pretrained model is chosen. Bottom row: the model is fine-tuned on my answers (stage 5), pushed toward my real answers and away from its own (stage 6), checked and compared on validation classes (stage 7) and scored once on test (stage 8). The dashed arrow is the reused hand-raise pipeline, rerun as the last comparison.\par}\end{spacing}
+\end{center}
+\end{singlespace}
+\end{figure}
+%%CAP-END
+
+\head{Data: what it is and how it was ingested}
+The reused part is Pipeline 1's archive, built with my Forum sync and transcriber (Rutherford, 2026c): every recorded Forum class I attended from Fall 2023 to Fall 2026, \NAllClasses{} transcribed sessions when Brady-GPT was trained. Each recording is transcribed with Deepgram (Deepgram, 2026) and put on one clock with Forum's speaker events, so every sentence has a time and a speaker (me, the professor, or a student), and every roster name is masked. Sessions are split per course by whole class into \NTrainClasses{} train, \NValClasses{} validation and \NTestClasses{} test, so a held-out class cannot leak into training through any source.
+
+The new part turns a class into examples, each pairing an \emph{ask} with what I actually said or wrote. For a class turn, I take each turn of mine of at least 8 words, look back up to 6 turns for the professor's latest question, and keep the last 150 words of it plus up to 200 words of what was said in between. For pre-class work and polls the ask is the question itself. Every prompt also carries what I knew going in: the course and session, the lesson-plan activity, the focused learning outcomes, the first 200 words of the readings, the first 300 words of my own pre-class work, and the poll on screen. That gives \NMyTrain{} training examples of mine (\NTrainSpoken{} spoken, \NTrainPcw{} pre-class work, \NTrainPolls{} polls), \NMyVal{} for validation and \NMyTest{} for test.
+
+For the second variant of the model I also built \NTrainClassmates{} class turns by my classmates in the same way, except that the first line of their prompt says \code{Answer as: a classmate} where mine says \code{Answer as: Brady}. All classmates share that one anonymous tag, their pre-class work and polls are never used, and \NDisclosure{} turns that disclosed something personal were dropped. My own examples count more: each appears 3 times in training, and an answer a professor graded well above that grader's average gets one more copy. Before any file leaves my Mac for a rented GPU, a check on the built examples has to find zero definite name hits.
+
+\head{Code and notebook}
+Here is the notebook with outputs already: \url{https://github.com/Brady-Rutherford/cs156-ml/blob/main/pipeline2/brady_gpt_pipeline.ipynb}. All code for this assignment is in the public repository \url{https://github.com/Brady-Rutherford/cs156-ml}, in the folder \code{pipeline2}, and Brady-GPT's training and evaluation code is in \url{https://github.com/Brady-Rutherford/ai_lab} under \code{experiments/brady-gpt} at commit \code{906a3ea} (Rutherford, 2026a). The training used the trainers in Hugging Face's TRL library (Hugging Face, 2026), and the sampling and scoring ran on vLLM (Kwon et al., 2023). The notebook reads only aggregate result files, so it runs in about a minute with no GPU. It is the runs and their outputs, checked against the training logs, and the equations are in this paper. Every chart of the project is also in one file, \code{pipeline2/figures/all\_figures.pdf}. Because the transcripts contain my classmates' speech and a fine-tuned model can repeat its training text (Carlini et al., 2021), the data and the fine-tuned weights stay private; the base model, \code{allenai/Olmo-3-1025-7B} (Allen Institute for AI, 2025), is public.
+
+\head{Models}
+Class covered fine-tuning a pretrained model (Session 20), maximum likelihood (Sessions 5 and 6) and networks trained by gradient descent (Sessions 7 and 8). It has not yet covered the language model itself (attention and transformers are Sessions 23 and 24), LoRA, DPO or SPIN, so each gets its equation here, written from the code that ran. A colour means the same thing in every equation and diagram: \textcolor{cPrompt}{the prompt}, \textcolor{cMine}{my real answer}, \textcolor{cModel}{the model's own answer}, \textcolor{cFrozen}{frozen pretrained weights}, the LoRA matrices \textcolor{cLoraA}{$A$} and \textcolor{cLoraB}{$B$}, \textcolor{cAttn}{attention} and \textcolor{cMLP}{MLP} matrices, and \textcolor{cProb}{probabilities}.
+
+\head{(P1) The pretrained language model}
+OLMo 3 7B is a next-token predictor\seefig{\figdir/math_lm.pdf}{fig:mathlm}: given a sequence of tokens (word pieces) it outputs a probability for each of the \Vocab{} tokens in its vocabulary being the next one, so a whole answer $\cy$ after a prompt $\cx$ has the probability
+\[
+\cp(\cy \mid \cx) \;=\; \prod_{t=1}^{T} \cp\!\left(\cy_t \mid \cx,\ \cy_{<t}\right).
+\]
+%%CAP-BEGIN
+\topfig[0.92\linewidth]{\figdir/math_lm.pdf}{fig:mathlm}{How the pretrained model predicts the next token}{The first equation of (P1) as a picture, in the same colours: the tokens so far go in, and a probability for every token in the vocabulary comes out; pretraining and fine-tuning both raise the probability of the token that actually came next.}
+%%CAP-END
+Inside, each token becomes a vector of 4,096 numbers, $h_t$, which passes through 32 transformer blocks (Vaswani et al., 2017). A block\seefig{\figdir/math_block.pdf}{fig:mathblock} first lets each position read from earlier positions (attention) and then transforms what it gathered (an MLP), each added back onto $h_t$:
+\begin{align*}
+\mathrm{Attn}(h)_t &= \cWo \sum_{s \le t} \alpha_{ts}\, \cWv h_s,
+\qquad \alpha_{ts} = \frac{\exp\!\big((\cWq h_t)^{\top} (\cWk h_s) / \sqrt{d}\big)}{\sum_{u \le t} \exp\!\big((\cWq h_t)^{\top} (\cWk h_u) / \sqrt{d}\big)},\\
+\mathrm{MLP}(h)_t &= \cWd\Big(\phi\big(\cWg h_t\big) \odot \cWu h_t\Big),
+\qquad \cp(w \mid \text{tokens up to } t) = \frac{\exp\!\big(u_w^{\top} h_t^{(32)}\big)}{\sum_{v} \exp\!\big(u_v^{\top} h_t^{(32)}\big)}.
+\end{align*}
+$\alpha_{ts}$ is how much position $t$ reads from an earlier position $s$ (the sum only runs over $s \le t$, so the model never sees the future), $\cWq, \cWk, \cWv, \cWo$ are the four attention matrices (each 4,096 $\times$ 4,096, used in 32 heads at once), $\cWg, \cWu, \cWd$ are the three MLP matrices (between 4,096 and 11,008 numbers), $\phi$ is the SiLU nonlinearity, $\odot$ is the element-wise product, and $u_w$ is the output vector of token $w$; I leave the normalisation layers out. Pretraining fits all \ModelBillions{} billion weights $\theta$ by maximum likelihood on a very large body of general text, one token at a time:
+\[
+\mathcal{L}_{\mathrm{pre}}(\theta) = -\frac{1}{N} \sum_{t=1}^{N} \log \cp\!\left(x_{t+1} \mid x_{\le t}\right).
+\]
+This objective needs no labels, and to do well at it a model has to pick up syntax, meaning and some facts about the world, which is Ruder's (2019) explanation for why it works so well as a pretraining task. Howard and Ruder (2018) used it as the starting point for fine-tuning, and Radford et al. (2018) did the same with a transformer in place of the LSTM, which is the design OLMo still has. Olah (2015) calls each layer's version of the input a representation, and the vectors $h_t$ are that here: they were learned for predicting general text, and I reuse them for predicting my answers.
+
+I picked a base model and not an ``instruct'' one, because an instruct model has already been trained into a helpful-assistant voice that I would have to train away, while a base model simply continues whatever it is shown, which is how Radford et al. (2019) got GPT-2 to do tasks it was never trained for. Every step was debugged on OLMo 2 1B first. One detail mattered later: only 8 of the 32 blocks attend to the whole input, and the other 24 read just the last 4,096 tokens.
+%%CAP-BEGIN
+\maybefig[0.92\linewidth]{\figdir/math_block.pdf}{fig:mathblock}{Inside one of the 32 blocks}{The attention and MLP equations of (P1) as a picture, in the same colours: attention matrices decide what each position reads from earlier positions, and the MLP matrices transform it.}
+%%CAP-END
+
+\head{(P2) LoRA: fine-tuning 0.5\% of the weights}
+Updating all \ModelBillions{} billion weights on \NMyTrain{} examples would be slow and could easily overwrite what pretraining learned, the forgetting that Ruder (2017, 2019) warns about when a pretrained model is tuned on a small dataset. LoRA (Hu et al., 2022) leaves every pretrained matrix frozen and learns a small correction beside it\seefig{\figdir/math_lora.pdf}{fig:mathlora}. It is in the same family as the adapter layers of Houlsby et al. (2019) that Ruder (2019) describes, a few new parameters in every block while the pretrained weights stay as they are. For a layer that maps an input $x$ to an output $h$:
+\[
+h \;=\; \cW x \;+\; \frac{\alpha}{r}\, \cB \cA\, x,
+\qquad \cW \in \mathbb{R}^{d_{\mathrm{out}} \times d_{\mathrm{in}}}\ \text{(frozen)},
+\quad \cA \in \mathbb{R}^{r \times d_{\mathrm{in}}},\ \ \cB \in \mathbb{R}^{d_{\mathrm{out}} \times r}\ \text{(trained)}.
+\]
+%%CAP-BEGIN
+\topfig[0.92\linewidth]{\figdir/math_lora.pdf}{fig:mathlora}{LoRA as a picture}{The LoRA equation in the same colours: the frozen matrix carries the input straight through, and the two thin trained matrices add a correction beside it.}
+%%CAP-END
+$\cA$ squeezes the input down to $r$ numbers and $\cB$ expands them back, so the correction $\cB\cA$ can only change the layer's output in $r$ directions; here $r = 16$ and the scale $\alpha = 32$. $\cB$ starts at zero, so training starts exactly at the pretrained model. A layer gains $r\,(d_{\mathrm{in}} + d_{\mathrm{out}})$ trainable numbers instead of $d_{\mathrm{in}} \cdot d_{\mathrm{out}}$. I put an adapter on all seven matrices of all 32 blocks, 224 adapters, because adapting every linear layer has been found to match full fine-tuning on data this small where attention alone does worse (Schulman \& Thinking Machines Lab, 2025):
+\[
+32 \times \Big[\underbrace{4 \cdot 16\,(4096 + 4096)}_{\textcolor{cAttn}{\text{attention: } \LoraAttnBlock}} + \underbrace{3 \cdot 16\,(4096 + 11008)}_{\textcolor{cMLP}{\text{MLP: } \LoraMlpBlock}}\Big] = \LoraTotal .
+\]
+That matches the count the trainer logged and is \LoraShare{} of the model. Rank 16 is enough to learn a voice and too little to rewrite the model, which is the protection against forgetting that ULMFiT gets from unfreezing layers gradually (Howard \& Ruder, 2018).
+
+\head{(P3) The post-training loss: only my answer counts}
+The model reads the whole example, but the loss is the cross-entropy on my answer's tokens only\seefig{\figdir/math_sft.pdf}{fig:mathsft}, averaged over the answer tokens of a batch $\mathcal{B}$:
+\[
+\mathcal{L}_{\mathrm{SFT}}(\theta) = -\frac{1}{\sum_{i \in \mathcal{B}} T_i} \sum_{i \in \mathcal{B}} \sum_{t=1}^{T_i} \log \cp\!\left(\cy_{i,t} \mid \cx_i,\ \cy_{i,<t}\right).
+\]
+%%CAP-BEGIN
+\topfig[0.92\linewidth]{\figdir/math_sft.pdf}{fig:mathsft}{Which tokens the loss counts}{The loss of (P3) in the same colours: the prompt is read but not scored, and only the tokens of my answer contribute.}
+%%CAP-END
+$\cx_i$ is the prompt of example $i$, $\cy_i$ my answer of $T_i$ tokens, and the last token of every answer is an end-of-text token, so the model also learns where I stop. Because the sum runs over the answer only, the model is never trained to produce the professor's question or a classmate's reply; it learns to predict my words \emph{given} the class. This is the maximum-likelihood loss from class applied one token at a time. A loss of 2.6 means the model was about as unsure, at each word piece of something I really said, as if it were choosing among $e^{2.6} \approx 13$ equally likely tokens. I trained for one epoch at a learning rate of $10^{-4}$ and kept the checkpoint with the lowest validation loss.
+
+\head{(P4) SPIN pairs and DPO: preferring my answer to the model's own}
+After fine-tuning, the model answers in roughly my voice, but its default answer to a question is still its own. A preference stage needs pairs of a better and a worse answer to the same ask, and I had ranked too few by hand to train on. SPIN (Chen et al., 2024) builds the pairs with no labels: for each training ask, the chosen answer $\cyw$ is what I really said and the rejected answer $\cyl$ is the fine-tuned model's own sampled answer. Answers of mine under 15 words and model answers cut off at the length limit are skipped, which left \SpinPairsA{} pairs for variant A and \SpinPairsB{} for B. DPO (Rafailov et al., 2023) turns the pairs into a loss\seefig{\figdir/math_dpo.pdf}{fig:mathdpo}. It trains a new adapter, $\cpi$, on top of the fine-tuned model, which stays frozen as the reference $\cref$, and measures how much training has changed the log-probability of an answer:
+\[
+s(y) = \log \cpi(y \mid \cx) - \log \cref(y \mid \cx),
+\qquad
+\mathcal{L}_{\mathrm{plain}} = -\log \sigma\!\Big(\beta \big[\, s(\cyw) - s(\cyl) \,\big]\Big),
+\quad \sigma(z) = \frac{1}{1 + e^{-z}} .
+\]
+%%CAP-BEGIN
+\topfig[0.92\linewidth]{\figdir/math_dpo.pdf}{fig:mathdpo}{The preference stage as a picture}{The DPO loss in the same colours: for one ask, my real answer and the model's own answer are each scored by the model being trained and by the frozen reference, and the loss compares how much each has gained per token.}
+%%CAP-END
+$\beta$ is the leash: the sigmoid flattens once $\beta$ times the difference is a few units, so a larger $\beta$ stops pushing sooner. The problem with this form is that $s(y)$ is a sum over tokens, so it grows with the answer's length, and on the 1B model the answers ran on to the 256-token limit. The loss I used divides each gain by its answer's length and adds the loss of (P3) on my answer:
+\[
+\mathcal{L}(\theta) = -\log \sigma\!\left(\beta \left[\frac{s(\cyw)}{|\cyw|} - \frac{s(\cyl)}{|\cyl|}\right]\right) \;+\; \lambda \left(-\frac{1}{|\cyw|} \sum_{t} \log \cpi\!\left(\cyw_t \mid \cx,\ \cyw_{<t}\right)\right),
+\qquad \beta = 0.1,\ \lambda = 1 .
+\]
+The first term now compares the average gain per token, so a long answer cannot win by being long, and the second keeps my actual words and my endings likely while the first pushes the model's own answers down. Comparing per-token averages is the idea behind SimPO (Meng et al., 2024), and adding a likelihood term on the chosen answer follows Pang et al. (2024).
+
+\head{(P5) Variants A and B: the speaker tag}
+I trained two versions on the same base model to test one question, whether my classmates' data helps the model predict me. Variant A sees my \NMyTrain{} examples only. Variant B also sees the \NTrainClassmates{} classmates' turns, about \ClassmateRatio{} times as many, each under the tag \code{Answer as: a classmate}. At use time both are asked \code{Answer as: Brady}. My classmates show how people talk about these exact readings in these exact classes, and the tag tells the model whose voice each example is. Conditioning a language model on who is speaking goes back to persona-based conversation models (Li et al., 2016), and a tag at the start of the prompt is the control-code idea of CTRL (Keskar et al., 2019). The same tag makes the voice score in (M3) possible.
+
+\head{Metrics}
+There is no label for ``sounds like Brady'', and a model like this can fail in ways one score hides: it can recite its training answers, ramble, or repeat a classmate. So I built a set of measurements that each answer one question.
+
+\head{(M1) Held-out loss, compared answer by answer}
+For one of my real answers $\cy$ of $T$ tokens to a prompt $\cx$ from a class the model never trained on,
+\[
+\ell(\cx, \cy) = -\frac{1}{T} \sum_{t=1}^{T} \log \cp\!\left(\cy_t \mid \cx,\ \cy_{<t}\right),
+\qquad \bar d = \frac{1}{n} \sum_{i=1}^{n} \Big(\ell_i^{(1)} - \ell_i^{(2)}\Big),
+\qquad \text{perplexity} = e^{\ell}.
+\]
+It asks whether the model expected what I actually said, and it needs no sampling and no judge. Two models score the same $n$ answers, so they are compared pair by pair ($\bar d$), which removes the fact that some answers are simply harder. Answers from one class share a topic, a professor and a day, so the 95\% interval resamples whole classes 2,000 times, not single answers (a bootstrap; Efron \& Tibshirani, 1993). I also report the win rate, the share of answers on which the first model has the lower loss.
+
+\head{(M2) Three gates}
+A model's numbers only count once it passes all three. Memorisation, because a language model can give back its training text word for word (Carlini et al., 2021): the share of sampled answers containing any 12-word run of my real answer must not be more than 0.10 higher on asks the model trained on than on asks it never saw. Length: the median sampled answer must be 0.5 to 1.5 times the median length of my real ones, with at most 25\% cut off at 256 tokens. Copying: no sampled answer may contain a 12-word run of anything a classmate or professor said.
+
+\head{(M3) The voice score}
+Variant B can score the same answer under either tag\seefig{\figdir/math_voice.pdf}{fig:mathvoice}, so
+\begin{align*}
+V(\cx, y) &= \frac{1}{T} \sum_{t=1}^{T} \Big[\log \cp\!\left(y_t \mid \cx^{\,\mathrm{Brady}},\ y_{<t}\right) - \log \cp\!\left(y_t \mid \cx^{\,\mathrm{classmate}},\ y_{<t}\right)\Big],\\
+\mathrm{AUC} &= P\big(V(\text{one of my answers}) > V(\text{one of a classmate's})\big).
+\end{align*}
+%%CAP-BEGIN
+\topfig[0.92\linewidth]{\figdir/math_voice.pdf}{fig:mathvoice}{The voice score as a picture}{The same answer is scored twice, once under each speaker tag, and the score is the difference per token.}
+%%CAP-END
+$\cx^{\,\mathrm{Brady}}$ and $\cx^{\,\mathrm{classmate}}$ are the same prompt with the first line changed. I use a difference because the obvious score, how probable an answer is as mine, rewards short, generic, fluent text; in the difference everything the two tags agree on cancels. The score is trusted only if it separates real held-out answers of mine from my classmates' with an AUC of at least 0.80.
+
+\head{(M4) Two classifiers that judge the writing}
+The loss needs my real words and the habit rates look at four patterns I chose, so two more measures let a classifier look at the whole text. Both turn each answer into counts of its character n-grams (2 to 4 characters) and fit a logistic regression (scikit-learn; Pedregosa et al., 2011). The detector is trained to tell one system's sampled answers from my real answers to the same asks, cross-validated by class: its AUC is 0.5 if it cannot and near 1 if the system is easy to spot. The ``sounds like me'' classifier is trained on real people only, my training answers against my classmates', and then applied to each system's answers; its score is the share it calls mine, read against the same share for my own real held-out answers and for my classmates'.
+
+\head{(M5) Habit rates and the ``like'' check}
+For a verbal habit $k$ and a set of texts $S$, the rate per 1,000 words is
+\[
+h_k(S) = 1000 \cdot \frac{\#\{\text{matches of } k \text{ in } S\}}{\#\{\text{words in } S\}},
+\]
+for four habits that are easy to hear in my transcripts: ``like'', ``I think'', ``So'' at the start of a sentence, and ``yeah'' or ``yep''. When a model overuses one, the cause could be training or free generation, and the fixes differ, so the ``like'' check scores my real answers and never lets the model write:
+\[
+\text{ratio} = \frac{\sum_{i} \sum_{t=1}^{T_i} \sum_{w \in L} \cp\!\left(w \mid \cx_i,\ \cy_{i,<t}\right)}{\sum_i \#\{t : \cy_{i,t} \in L\}},
+\]
+where $L$ is the six tokens whose text is ``like''. The numerator is how many the model expects while reading my own words and the denominator is how many I said. A ratio near 1 means the overuse builds up when the model writes freely, and a ratio well above 1 means training itself taught it too many.
+
+\head{(M6) AP within a class and cross-validation, for the hand-raise models}
+These are reused from Pipeline 1. $\mathrm{AP}_w = \sum_c K_c\, \mathrm{AP}_c / \sum_c K_c$ ranks each class's moments only against that class and weights classes by their raises $K_c$, so a model cannot score well just by knowing which class it is in. Here the classes are divided into 5 folds of whole classes and each is scored by models that never saw it, with every setting fixed to what Pipeline 1 chose.
+
+\head{How the model learned}
+One epoch is \SftASteps{} steps for variant A and \SftBSteps{} for variant B. The model learns fast and then flattens (Figure~\ref{fig:learning}): for variant A the validation loss is \CurveValFirst{} after the first 50 steps, reaches its lowest value, \CurveValBest{}, \CurveValBestAt{} of the way through, and ends at \CurveValLast{}. The training loss keeps falling, from \CurveTrainFirstThird{} over the first third of the epoch to \CurveTrainLastThird{} over the last, because by then the model is mostly meeting answers it has already seen. The \TrainValGap{} gap between the two curves is the model's advantage on classes it trained on, as large as the whole gain from the 1B to the 7B model, which is why every number in this paper is computed only on classes Brady-GPT never saw.
+%%CAP-BEGIN
+\paperfig{figs/fig_learning.pdf}{fig:learning}{Learning curves of the fine-tuning}{Left: variant A on the 7B model. Training loss (blue, mean of the last 5 logs) falls for the whole epoch, while validation loss (orange, every 50 steps) flattens after the first third; the star is the checkpoint kept. Right: variant B, whose validation rows include classmates' answers, so its level cannot be compared with the left panel; the validation section compares all models on the same answers of mine.}
+%%CAP-END
+
+The preference stage needed more care. Plain DPO on the 1B model looked like a success in its own log, ending with my answer ahead in \PlainPairsWon{} of pairs, but it got there by making the model's own answers unlikely, and what it produced instead ran to the length limit. Skipping cut-off pairs and adding the SFT term still left answers \SweepFixLen{} times as long as mine, so I ran three standard fixes on the 1B model and put each through the length gate (Figure~\ref{fig:sweep}). A tighter leash (\SweepLeashLen{} times) and length-matched pairs (\SweepMatchLen{} times) each helped and neither was enough; only dividing each gain by its answer's length brought the answers back to my length (\SweepNormLen{} times, \SweepNormCut{} cut off), and that loss was used for the 7B model.
+%%CAP-BEGIN
+\paperfig[0.86\linewidth]{figs/fig_sweep.pdf}{fig:sweep}{Four DPO settings through the length gate (1B model)}{Each bar is the median length of the model's sampled answers divided by the median length of my real answers to the same asks, labelled with the share cut off at 256 tokens. The shaded band is the gate, 0.5 to 1.5 times my length. Only the length-normalized loss with the SFT term passes (blue); the other three fail (grey).}
+%%CAP-END
+
+\head{Final performance}
+\ifTestIn
+The test split is \NMyTest{} of my answers from \NTestAnswerClasses{} classes, \NTestSpoken{} of them spoken. It was not scored until 3 December, after I had written down the final configuration (variant B with DPO, the whole class in the prompt, temperature 1.0) and every comparison. On it\seefig{figs/fig_test.pdf}{fig:test}, Brady-GPT's loss on what I really said is \TestBradyLoss{} per token (a perplexity of \TestBradyPpl), \TestVsVal{} (\ValAllDpoB). \TestSpokenVsVal{} By kind of answer it is \TestBySource. On the spoken answers, \TestFullClause.
+\else
+\pending{The test split (\NMyTest{} of my answers from \NTestAnswerClasses{} classes) was being scored on the rented GPU when this draft was compiled. This paragraph is written from \code{results/test\_scores.json} by \code{paper\_numbers.py}: Brady-GPT's test loss and perplexity, whether it is in line with validation, the loss by kind of answer, and the whole-class prompt.}
+\fi
+
+\ifMetricsIn
+Beyond the loss, on the same test asks: the voice score ranks my real answers above my classmates' with an AUC of \TestVoiceAuc, \TestVoiceVerdict{} the 0.80 pass mark. The detector tells Brady-GPT's answers from my real ones with an AUC of \DetFinal{}, against \DetBase{} for the pretrained model's, where 0.5 would mean it cannot. The ``sounds like me'' classifier (its own AUC on real answers is \SlmAuc) calls \SlmMine{} of my real answers mine and \SlmMates{} of my classmates'; it calls \SlmFinal{} of Brady-GPT's answers mine and \SlmBase{} of the pretrained model's\seefig{figs/fig_metrics.pdf}{fig:metrics}.
+\else
+\pending{The voice AUC, the detector AUC and the ``sounds like me'' share on the test asks are filled in from \code{results/test\_scores.json} once the test run is analysed.}
+\fi
+%%CAP-BEGIN
+\maybefig{figs/fig_test.pdf}{fig:test}{Test, scored once}{Left: each system's loss on my real test answers, with the end-of-text token left out so the pretrained model is not penalised for never having been taught to stop. Right: each system's loss minus Brady-GPT's on the same answers, with 95\% class-bootstrap intervals; right of zero means Brady-GPT predicts my words better.}
+\maybefig{figs/fig_metrics.pdf}{fig:metrics}{How the test answers read}{Left: the detector's AUC for each system with its 95\% interval; the dashed line at 0.5 is a system whose answers cannot be told from mine. Right: the share of each system's answers that the ``sounds like me'' classifier calls mine; the dotted lines are the shares for my own real answers and for my classmates'. Blue is Brady-GPT.}
+%%CAP-END
+
+On validation, every 7B model also passed the three gates: recall of my real answer was at most \RecallTrainMax{} on asks the model trained on and \RecallUnseenMax{} on asks it never saw, the final models' answers are \LenDpoA{} and \LenDpoB{} times my length with \CutDpoB{} cut off, and \CopyHits{} of \CopyChecked{} sampled answers repeated a 12-word run of anyone else's speech.
+
+\head{Comparisons}
+Pretrained against fine-tuned, and a prompt against fine-tuning. These are Session 20's two answers to the same question. Howard and Ruder (2018) adapt a pretrained language model by fine-tuning it; Brown et al. (2020) show that a large enough pretrained model can often do a new task from a few examples in its prompt, with no training at all. The second is far cheaper, so it has to be ruled out first. Three systems answered the same test asks: the base OLMo 3 7B with exactly Brady-GPT's prompt, the same base model with my 8 most relevant past answers from training classes shown first, and Brady-GPT.
+\ifTestIn
+Without the end-of-text token, which the base model was never taught to produce, \TestBaseClause. \TestFewClause; and \TestFewVsBaseClause. In one sampled answer per spoken ask, the pretrained model's answers were ended by a stop rule (they started writing another speaker's line) \GenBaseStop{} of the time, against \GenWindowStop{} for Brady-GPT.
+\else
+\pending{Filled in from \code{results/test\_scores.json}: the paired loss difference between the pretrained model and Brady-GPT, the same for the pretrained model with 8 examples, what the 8 examples add, and how the three systems' sampled answers read.}
+\fi
+
+1B against 7B. Same data, same recipe, same LoRA shape, and a base model with about five times as many weights. On my \NMyVal{} validation answers the 7B is lower by \SizeGapA{} for variant A (\ValAllSftA{} against \ValOneBSftA) and by \SizeGapB{} for variant B (\ValAllSftB{} against \ValOneBSftB), a choice among about \PplSevenB{} tokens at each step instead of about \PplOneB{} (Figure~\ref{fig:validation}). Both models saw the same answers of mine, so what the larger one adds is a better starting point. That is the argument of the Session 20 readings: pretrained representations get better as the model and its pretraining data grow (Ruder, 2019), and in Brown et al. (2020) the larger models are the ones that learn the most from what is in their prompt.
+
+My answers only against my answers plus my classmates'. On my \NValSpoken{} spoken validation answers variant B is better than A by \BvsAAbs{} (95\% interval \BvsACiAbs) and wins on \BvsAWins{} of them. Five times more classmates' data than my own did not turn the model into an average student. The two habits where I differ most from my classmates are the ones it gets right, ``So'' at the start of a sentence (me \HabSoMe, Brady-GPT \HabSoGpt, classmates \HabSoMates{} per 1,000 words) and ``yeah'' or ``yep'' (\HabYeahMe, \HabYeahGpt{} and \HabYeahMates), and the voice score separates \VoiceAucValN{} real answers of mine from \VoiceAucValN{} of my classmates' with an AUC of \VoiceAucVal{} (Figure~\ref{fig:habits}). What it overdoes is ``like'', \HabLikeGpt{} times per 1,000 words against my \HabLikeMe{} (\LikeRatio{} times my rate), and ``I think'' (\ThinkRatio{} times). All four 7B models do this, variant A as much as B and before DPO as much as after, so neither my classmates' data nor DPO causes it.
+%%CAP-BEGIN
+\paperfig{figs/fig_validation.pdf}{fig:validation}{Every model on my validation answers}{Left: each model's average loss on the same \NMyVal{} answers of mine (grey: 1B, blue: 7B); the two groups are separated by the largest effect in the project. Right: paired differences on my \NValSpoken{} spoken answers with 95\% class-bootstrap intervals; left of zero means the first-named model predicts my words better. Variant B beats A, and adding DPO makes the loss slightly but consistently worse.}
+\paperfig{figs/fig_habits.pdf}{fig:habits}{Four verbal habits: me, Brady-GPT and my classmates}{Rates per 1,000 words in spoken answers to the same validation asks: my real answers (blue), Brady-GPT's sampled answers (orange) and my classmates' real answers (aqua). Brady-GPT overdoes ``like'' and ``I think'' and matches me, not my classmates, on ``So'' at the start of a sentence and on ``yeah'' or ``yep''.}
+%%CAP-END
+
+Fine-tuning alone against fine-tuning plus DPO. On the loss, DPO is slightly worse, by \DpoVsSft{} (95\% interval \DpoVsSftCi), and it wins on only \DpoVsSftWins{} of answers: a small difference, but in the same direction on almost every answer. In what the model writes it is slightly closer to me: its answers are nearer my length (\LenDpoB{} times mine against \LenSftB), and it won \BlindPicks{} blind comparisons in which I chose, without labels, the answer that sounded more like me. So I chose variant B with DPO as Brady-GPT knowing the loss alone would have picked the other. Sixteen picks is few, and I would not defend this choice as strongly as the others.
+
+How much of the class is in the prompt. Brady-GPT was fine-tuned on short prompts (a median of \CtxWindowTokens{} tokens), but in a real class I have heard everything said so far. Putting the whole class before the ask (a median of \CtxFullTokens{} tokens) lowers the loss by \CtxFullAbs{} (95\% interval \CtxFullCiAbs) and is better on \CtxFullWins{} of answers, three times the classmates' effect with nothing trained (Figure~\ref{fig:context}). It holds on prompts over 8,192 tokens (\CtxFullLong), although 24 of the 32 blocks cannot see most of that text. With the whole class, the sampled answer is closer in meaning to my real one \CtxFullMeaning{} of the time (\CtxWindowMeaning{} with the trained prompt), but it is longer (\CtxFullLen{} times my length against \CtxWindowLen). Adding all of my pre-class work instead of its first 300 words changes nothing measurable (\CtxPcw, 95\% interval \CtxPcwCi).
+%%CAP-BEGIN
+\paperfig[0.9\linewidth]{figs/fig_context.pdf}{fig:context}{Adding the class to the prompt}{Each dot is a prompt layout's average loss minus the loss of the prompt as trained, on the same \NValSpoken{} spoken validation answers, with a 95\% class-bootstrap interval; left of zero is better. The dotted line at +0.015 is the limit a layout had to stay under, fixed before the results. The whole class before the ask (blue) is the layout Brady-GPT uses.}
+%%CAP-END
+
+The hand-raise models, cross-validated and on larger embeddings. This is the direct answer to Pipeline 1's feedback.
+\ifCvIn
+Scored out-of-fold on all \CvSessions{} sessions, Pipeline 1's final model (the logistic combiner of the MLP and the TCN; Bai et al., 2018) reaches a within-session AP of \CvApw, \CvTimesRandom{} times a random ranking (\CvRandom), and warns \CvWarned{} of \CvRaises{} raises with \CvRight{} of its warnings right. On the sessions that were Pipeline 1's test split it scores \CvOldTest, \CvAgrees{} the \PoneApw{} Pipeline 1 reported there (95\% interval \PoneApwCi)\seefig{figs/fig_cv.pdf}{fig:cv}.
+\else
+\pending{Filled in from \code{results/cv\_handraise.json}: Pipeline 1's models scored out-of-fold on every session, and whether that agrees with its single test split (AP$_w$ \PoneApw, 95\% interval \PoneApwCi).}
+\fi
+\ifCvLargeIn
+\CvLargeClause, \CvLargeReading.
+\else
+\pending{The same run on bge-large, with its paired difference from bge-small, is filled in from \code{results/cv\_handraise.json} when it finishes.}
+\fi
+\ifCvAdaptedIn
+I also adapted bge-large to the class text first, fine-tuning it with no labels on consecutive fragments of the transcripts.\AdaptProtocol\AdaptEvidence{} \CvAdaptedClause, \CvAdaptedReading.
+\else
+\pending{So is the run on bge-large adapted to the class text.}
+\fi
+%%CAP-BEGIN
+\maybefig[0.9\linewidth]{figs/fig_cv.pdf}{fig:cv}{The hand-raise models, scored out-of-fold on every session}{One dot per model and embedding: its AP within a session with a 95\% interval from resampling sessions. The dashed line is what a random ranking scores. The top row is Pipeline 1's final model.}
+%%CAP-END
+
+Where the extra ``like''s come from.
+\ifLikeIn
+On my \LikeN{} spoken validation answers, with my own words as the context, Brady-GPT expects \LikeRatioCheck{} times as many ``like''s as I actually said (95\% interval \LikeRatioCi)\seefig{figs/fig_like.pdf}{fig:like}. \LikeVerdict. For ``think'' right after ``I'' the same ratio is \ThinkRatioCheck. \ifTestIn On the test asks, sampled at temperature 1.0, Brady-GPT says ``like'' \GenFinalLike{} times per 1,000 words against my \GenMyLike{} on the same asks, where on validation at temperature 0.8 it was \HabLikeGpt{} against \HabLikeMe. The two runs differ in both the asks and the temperature, so I cannot yet say which of the two closed the gap.\fi
+\else
+\pending{Filled in from \code{results/like\_check.json}: the number of ``like''s Brady-GPT expects when reading my real answers, divided by the number I said, and what that says about where the fix belongs.}
+\fi
+%%CAP-BEGIN
+\maybefig[0.84\linewidth]{figs/fig_like.pdf}{fig:like}{The ``like'' check}{One dot per model: the ``like''s it expects when it reads my real validation answers, divided by the ``like''s I actually said, with a 95\% class-bootstrap interval. The dashed line at 1 is a model that expects exactly as many as I say.}
+%%CAP-END
+
+\head{Discussion}
+Training half a percent of a pretrained model's weights on \NMyTrain{} examples was enough to get a model that predicts what I say in classes it never saw, and whose own answers carry my habits. I think it worked because almost all of the work was done before I started: model size is the largest effect I measured (\SizeGapB{} in loss between the 1B and the 7B on identical data), the learning curves flatten within the first third of one epoch, and the gain from putting the whole class in the prompt (\CtxFullAbs) came with no training at all. This is what the Session 20 readings would predict. Ruder (2017) wrote that a general pretraining task for language, like ImageNet for vision, seemed out of reach and that language-model features were only of limited use, and two years later he was describing pretrained language models as ubiquitous in NLP (Ruder, 2019). My result is a small case of that change, the same recipe on \NMyTrain{} examples from one student. The least obvious thing that worked is that my classmates' answers made the model better at predicting me, where I had expected a trade-off between more data and a purer voice.
+
+What did not work as well is that the model learned how I talk much better than what I think. With the whole class in its prompt its answers are on topic (closer in meaning to my real answer than to an unrelated one \CtxFullMeaning{} of the time), but they share only about \CtxOverlap{} of their content words with what I actually said, against \CtxOverlapOther{} for an unrelated answer. I think the loss is part of the reason: it counts every token the same, and the most frequent tokens in my speech carry style, not content. My actual point also depends on reasoning about that day's material, which three thousand past answers cannot teach. If I had to defend one design decision it would be the gates: catching the rambling on a 1B model in half an hour is what made the rest affordable.
+
+There are limits. Everything is about one student. The transcripts are automatic, so some of what the model learned as my words is the transcriber's. Validation classes chose the checkpoint, the DPO settings, variant B and the prompt layout, so the validation numbers are optimistic by an unknown amount and the test split is the one to quote. And the fine-tuned weights are private, so a reader can rerun the method but not my model.
+
+The Final Pipeline joins the two halves. Pipeline 1 knows roughly when the floor opens and cannot tell my turn from anyone's, and Brady-GPT knows roughly how I talk and was never asked when. The next step is to retrain it on whole classes with a token for the hand raise itself, one copy per fold, so that every class is scored by a copy that never saw it. The same retraining is where the other steps belong: a larger base model and the classes recorded since. \ifLikeIn The ``like'' check found the model calibrated on my words, so that is not something retraining has to fix.\fi
+%%WC-END
+
+\vspace{6pt}
+\noindent\textbf{Word count:} \WordCount{} (Overview through Discussion; excludes equations, figure titles and captions, the AI statement and references).
+
+\head{AI Statement}
+I did the research for this pipeline myself and I explained and wrote out all of the math in this paper myself on Overleaf. I wrote some of the scripts myself, but I heavily utilized AI code writing and used it to help compose everything, from the Forum sync and transcriber to the models, the notebook and the figures. However I reviewed all of the code and every model myself, and I explicitly architected everything: the one clock, the hand-raise labels, which models to compare, the two specialists, the combiner and how everything is scored. I also used AI to explore concepts I didn't know yet and to help me find more papers I could read to help inform my decisions, which is where a lot of the references below came from.
+
+\newpage
+\begin{center}\textbf{References}\end{center}
+\par % LaTeX clears \everypar at the first \par after an environment, so that \par comes before the hanging indent is set
+\begingroup
+\setlength{\parindent}{0pt}
+\everypar{\hangindent=0.5in\hangafter=1}
+\raggedright
+
+Allen Institute for AI. (2025). \textit{OLMo 3 7B} [Machine learning model]. Hugging Face. \url{https://huggingface.co/allenai/Olmo-3-1025-7B}
+
+BAAI. (2023). \textit{bge-large-en-v1.5} [Machine learning model]. Hugging Face. \url{https://huggingface.co/BAAI/bge-large-en-v1.5}
+
+Bai, S., Kolter, J. Z., \& Koltun, V. (2018). \textit{An empirical evaluation of generic convolutional and recurrent networks for sequence modeling}. arXiv. \url{https://doi.org/10.48550/arXiv.1803.01271}
+
+Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., \ldots{} Amodei, D. (2020). Language models are few-shot learners. In \textit{Advances in Neural Information Processing Systems 33} (pp. 1877--1901). \url{https://doi.org/10.48550/arXiv.2005.14165}
+
+Carlini, N., Tram\`er, F., Wallace, E., Jagielski, M., Herbert-Voss, A., Lee, K., Roberts, A., Brown, T., Song, D., Erlingsson, \'U., Oprea, A., \& Raffel, C. (2021). Extracting training data from large language models. In \textit{30th USENIX Security Symposium} (pp. 2633--2650). \url{https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting}
+
+Chen, Z., Deng, Y., Yuan, H., Ji, K., \& Gu, Q. (2024). \textit{Self-play fine-tuning converts weak language models to strong language models}. arXiv. \url{https://doi.org/10.48550/arXiv.2401.01335}
+
+Deepgram. (2026). \textit{Deepgram speech-to-text API} [Computer software]. \url{https://deepgram.com}
+
+Efron, B., \& Tibshirani, R. J. (1993). \textit{An introduction to the bootstrap}. Chapman \& Hall.
+
+Howard, J., \& Ruder, S. (2018). Universal language model fine-tuning for text classification. In \textit{Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics} (pp. 328--339). \url{https://doi.org/10.18653/v1/P18-1031}
+
+Houlsby, N., Giurgiu, A., Jastrzebski, S., Morrone, B., de Laroussilhe, Q., Gesmundo, A., Attariyan, M., \& Gelly, S. (2019). Parameter-efficient transfer learning for NLP. In \textit{Proceedings of the 36th International Conference on Machine Learning} (pp. 2790--2799). \url{https://proceedings.mlr.press/v97/houlsby19a.html}
+
+Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., \& Chen, W. (2022). LoRA: Low-rank adaptation of large language models. In \textit{International Conference on Learning Representations}. \url{https://doi.org/10.48550/arXiv.2106.09685}
+
+Hugging Face. (2026). \textit{TRL: Transformer reinforcement learning} [Computer software]. GitHub. \url{https://github.com/huggingface/trl}
+
+Keskar, N. S., McCann, B., Varshney, L. R., Xiong, C., \& Socher, R. (2019). \textit{CTRL: A conditional transformer language model for controllable generation}. arXiv. \url{https://doi.org/10.48550/arXiv.1909.05858}
+
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J. E., Zhang, H., \& Stoica, I. (2023). Efficient memory management for large language model serving with PagedAttention. In \textit{Proceedings of the 29th Symposium on Operating Systems Principles} (pp. 611--626). \url{https://doi.org/10.1145/3600006.3613165}
+
+Li, J., Galley, M., Brockett, C., Spithourakis, G. P., Gao, J., \& Dolan, B. (2016). A persona-based neural conversation model. In \textit{Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics} (pp. 994--1003). \url{https://doi.org/10.18653/v1/P16-1094}
+
+Meng, Y., Xia, M., \& Chen, D. (2024). SimPO: Simple preference optimization with a reference-free reward. In \textit{Advances in Neural Information Processing Systems 37}. \url{https://doi.org/10.48550/arXiv.2405.14734}
+
+Olah, C. (2015). \textit{Visualizing representations: Deep learning and human beings}. \url{https://colah.github.io/posts/2015-01-Visualizing-Representations/}
+
+Pang, R. Y., Yuan, W., Cho, K., He, H., Sukhbaatar, S., \& Weston, J. (2024). \textit{Iterative reasoning preference optimization}. arXiv. \url{https://doi.org/10.48550/arXiv.2404.19733}
+
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., \& Duchesnay, \'E. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research, 12}, 2825--2830.
+
+Radford, A., Narasimhan, K., Salimans, T., \& Sutskever, I. (2018). \textit{Improving language understanding by generative pre-training}. OpenAI. \url{https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf}
+
+Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., \& Sutskever, I. (2019). \textit{Language models are unsupervised multitask learners}. OpenAI. \url{https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf}
+
+Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D., \& Finn, C. (2023). Direct preference optimization: Your language model is secretly a reward model. In \textit{Advances in Neural Information Processing Systems 36}. \url{https://doi.org/10.48550/arXiv.2305.18290}
+
+Ruder, S. (2017). \textit{Transfer learning: Machine learning's next frontier}. \url{https://www.ruder.io/transfer-learning/}
+
+Ruder, S. (2019). \textit{The state of transfer learning in NLP}. \url{https://www.ruder.io/state-of-transfer-learning-in-nlp/}
+
+Rutherford, B. (2026a). \textit{Brady-GPT} [Computer software]. GitHub. \url{https://github.com/Brady-Rutherford/ai_lab}
+
+Rutherford, B. (2026b). \textit{If AI can take our jobs, can it take our students too?} [Unpublished course paper, CS156 first pipeline]. Minerva University.
+
+Rutherford, B. (2026c). \textit{Minervas\_scribe} [Computer software]. GitHub. \url{https://github.com/Brady-Rutherford/Minervas_scribe}
+
+Schulman, J., \& Thinking Machines Lab. (2025). \textit{LoRA without regret}. \url{https://thinkingmachines.ai/blog/lora/}
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, \L., \& Polosukhin, I. (2017). Attention is all you need. In \textit{Advances in Neural Information Processing Systems 30} (pp. 5998--6008). \url{https://doi.org/10.48550/arXiv.1706.03762}
+
+Xiao, S., Liu, Z., Zhang, P., Muennighoff, N., Lian, D., \& Nie, J.-Y. (2023). \textit{C-Pack: Packed resources for general Chinese embeddings}. arXiv. \url{https://doi.org/10.48550/arXiv.2309.07597}
+
+\endgroup
+\end{document}

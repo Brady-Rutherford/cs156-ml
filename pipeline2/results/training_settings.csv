@@ -1,0 +1,32 @@
+setting,value,source
+LoRA rank r,16,brady-gpt/common.py LORA
+LoRA alpha,32,brady-gpt/common.py LORA
+LoRA dropout,0.05,brady-gpt/common.py LORA
+LoRA target modules,all-linear,brady-gpt/common.py LORA
+my examples: copies in training,3,brady-gpt/common.py
+classmates' examples: copies in training (variant B),1,brady-gpt/common.py
+extra copy when graded at least this many SDs above that grader's mean,0.5,brady-gpt/common.py
+"max sequence length, tokens",2048,brady-gpt/common.py
+SFT examples per optimizer step,32,brady-gpt/common.py
+"SFT learning rate, 1B",2e-4,brady-gpt/pod/run_v2.sh
+"SFT learning rate, 7B",1e-4,brady-gpt/pod/run_v2.sh
+SFT schedule,cosine,brady-gpt/train_sft.py
+SFT warm-up share of steps,0.03,brady-gpt/train_sft.py
+SFT epochs (my examples already repeat),1.0,brady-gpt/train_sft.py
+SFT validation every N steps; the lowest validation loss is kept,50,brady-gpt/train_sft.py
+"DPO learning rate, 1B",5e-5,brady-gpt/pod/run_v2.sh
+"DPO learning rate, 7B",2.5e-5,brady-gpt/pod/run_v2.sh
+DPO beta,0.1,brady-gpt/train_dpo.py
+DPO loss on the final models,sigmoid_norm + sft,brady-gpt/pod log step lines: --loss sigmoid_norm --sft-weight 1
+DPO weight of the SFT term,1.0,brady-gpt/train_dpo.py
+DPO pairs per optimizer step,16,brady-gpt/train_dpo.py
+DPO warm-up share of steps,0.05,brady-gpt/train_dpo.py
+SPIN: my answers shorter than this many words are skipped,15,brady-gpt/train_dpo.py
+sampling temperature,0.8,brady-gpt/generate.py SAMPLING
+sampling top-p,0.95,brady-gpt/generate.py SAMPLING
+max new tokens per answer,256,brady-gpt/generate.py SAMPLING
+"memorization gate: verbatim window, words",12,brady-gpt/eval_memorization.py
+memorization gate: largest allowed gap,0.1,brady-gpt/eval_memorization.py
+drift gate: median length within this fraction of mine,0.5,brady-gpt/eval_drift.py
+drift gate: largest share cut off,0.25,brady-gpt/eval_drift.py
+voice gate: smallest AUC,0.8,brady-gpt/voice_score.py

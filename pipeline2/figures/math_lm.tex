@@ -1,0 +1,61 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,-8.85) rectangle (\figwidth,4.45);
+  % ---------------- 1. the text as tokens ----------------
+  \node[tok=cPrompt,anchor=west] (p1) at (0.35,3.1) {Professor:};
+  \node[tok=cPrompt,anchor=west] (p2) at ($(p1.east)+(0.08,0)$) {why};
+  \node[tok=cPrompt,anchor=west] (p3) at ($(p2.east)+(0.08,0)$) {did};
+  \node[tok=cPrompt,anchor=west] (p4) at ($(p3.east)+(0.08,0)$) {it};
+  \node[tok=cPrompt,anchor=west] (p5) at ($(p4.east)+(0.08,0)$) {overfit};
+  \node[tok=cPrompt,anchor=west] (p6) at ($(p5.east)+(0.08,0)$) {?};
+  \node[tok=cMine,anchor=west] (a1) at ($(p6.east)+(0.45,0)$) {So};
+  \node[tok=cMine,anchor=west] (a2) at ($(a1.east)+(0.08,0)$) {I};
+  \node[tok=cMine,anchor=west] (a3) at ($(a2.east)+(0.08,0)$) {think};
+  \node[draw=cProb,dashed,line width=0.9pt,rounded corners=1.5pt,minimum height=14pt,minimum width=1.25cm,anchor=west,
+        font=\ttfamily\footnotesize,text=cProb] (nx) at ($(a3.east)+(0.08,0)$) {?};
+  \draw[decorate,decoration={brace,amplitude=4pt},draw=cPrompt,line width=0.7pt] ($(p1.north west)+(0,0.12)$) -- ($(p6.north east)+(0,0.12)$)
+        node[midway,above=5pt,lab,text=cPrompt] {$x$: the context (here, the professor's question)};
+  \draw[decorate,decoration={brace,amplitude=4pt},draw=cMine,line width=0.7pt] ($(a1.north west)+(0,0.12)$) -- ($(a3.north east)+(0,0.12)$)
+        node[midway,above=5pt,lab,text=cMine] {$y_{<t}$: my answer so far};
+  \node[lab,text=cProb,anchor=west] at ($(nx.east)+(0.25,0)$) {$y_t$: which token comes next?};
+  % ---------------- 2. the model ----------------
+  \node[draw=cFrozen,fill=cFrozen!10,line width=0.9pt,rounded corners=2pt,minimum width=15.4cm,minimum height=1.45cm,anchor=west,align=center,text=cFrozen,font=\small]
+        (model) at (0.35,1.05) {the language model, weights $\theta$: 32 blocks (attention, then an MLP), 7.3 billion numbers\\[1pt]
+        {\footnotesize learned once on general text. Each token becomes a vector of 4{,}096 numbers; the last position's vector}\\[-1pt]
+        {\footnotesize becomes one score $z_v$ for every token $v$ of the vocabulary.}};
+  \draw[flow] ($(p1.south)!0.5!(a3.south)+(0,-0.05)$) -- ++(0,-0.75);
+  \draw[flow] ($(model.south)+(0,-0.02)$) -- ++(0,-0.55);
+  % ---------------- 3. the next-token distribution ----------------
+  \node[lab,anchor=west] at (0.35,-0.55) {a probability for each of the 100{,}278 tokens (the softmax of the scores):};
+  \begin{scope}[shift={(1.9,-3.9)}]
+    \draw[draw=cAxis,line width=0.6pt] (0,0) -- (11.6,0);
+    \foreach \name/\p/\x in {the/0.34/0.6, it/0.21/2.4, like/0.14/4.2, that/0.08/6.0, we/0.05/7.8}{
+      \fill[fill=cProb!35] (\x,0) rectangle ++(1.1,{8.2*\p});
+      \node[font=\ttfamily\footnotesize,anchor=north,text height=1.55ex,text depth=0.45ex] at ({\x+0.55},-0.08) {\name};
+      \node[font=\footnotesize,text=cProb,anchor=south] at ({\x+0.55},{8.2*\p+0.02}) {\p};
+    }
+    \fill[fill=cProb!35] (9.6,0) rectangle ++(1.1,{8.2*0.18});
+    \node[font=\footnotesize,anchor=north,align=center,text=cInkTwo] at (10.15,-0.08) {all 100{,}273\\[-2pt]others};
+    \node[font=\footnotesize,text=cProb,anchor=south] at (10.15,{8.2*0.18+0.02}) {0.18};
+    \draw[draw=cMine,line width=1.4pt] (0.6,0) rectangle ++(1.1,{8.2*0.34});
+    \node[lab,text=cMine,anchor=west,align=left] at (1.95,2.45) {what I actually said next: ``the''\\[-1pt]its cost at this position: $-\log 0.34 = 1.08$};
+  \end{scope}
+  % ---------------- equations ----------------
+  \node[anchor=north,align=center] at (0.5*\figwidth,-4.95) {%
+    $\displaystyle \cm{cProb}{p}_{\cm{cFrozen}{\theta}}\!\left(v \mid \cm{cPrompt}{x},\, \cm{cMine}{y_{<t}}\right)
+      = \frac{e^{z_v}}{\sum_{u=1}^{100{,}278} e^{z_u}}
+      \qquad\qquad
+      \cm{cProb}{p}_{\cm{cFrozen}{\theta}}\!\left(\cm{cMine}{y} \mid \cm{cPrompt}{x}\right)
+      = \prod_{t=1}^{T} \cm{cProb}{p}_{\cm{cFrozen}{\theta}}\!\left(\cm{cMine}{y_t} \mid \cm{cPrompt}{x},\, \cm{cMine}{y_{<t}}\right)$};
+  \node[anchor=north,align=center,font=\footnotesize] at (0.5*\figwidth,-6.2) {%
+    one step: scores to probabilities \hspace{4.3cm} a whole answer: multiply the steps (add their logs)};
+  \node[anchor=north,align=center] at (0.5*\figwidth,-6.75) {%
+    $\displaystyle \text{pretraining:}\quad \cm{cFrozen}{\theta} = \arg\min_{\theta}\; -\frac{1}{N} \sum_{t=1}^{N} \log \cm{cProb}{p}_{\theta}\!\left(w_t \mid w_{<t}\right)$
+    \quad {\footnotesize over a very large body of general text $w_1, \dots, w_N$}};
+  \node[anchor=north] at (0.5*\figwidth,-8.25) {%
+    \keyitem{cPrompt}{context tokens the model reads}\quad \keyitem{cMine}{my words (the token that really came next)}\quad
+    \keyitem{cProb}{probabilities}\quad \keyitem{cFrozen}{the pretrained weights}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,9 @@
+what,count,source
+personal disclosure,286,data/stats.json
+intro segment,2211,data/stats.json
+spoken matched,73,data/stats.json
+spoken unmatched,5,data/stats.json
+spoken clock failed qa,2,data/stats.json
+poll graded,186,data/stats.json
+poll ungraded,683,data/stats.json
+poll placeholder,36,data/stats.json
