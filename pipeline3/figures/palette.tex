@@ -1,0 +1,30 @@
+% One palette for every diagram and coloured equation of Pipeline 2 (see palette.py for how it was chosen).
+% \input{palette.tex} after \usepackage{xcolor}. The same names are used in the notebook and the figures.
+\providecommand{\paletteloaded}{}
+\definecolor{cFrozen}{HTML}{4A3E46}  % frozen pretrained weights
+\definecolor{cLoraA}{HTML}{934F00}  % LoRA matrix A
+\definecolor{cLoraB}{HTML}{B10074}  % LoRA matrix B
+\definecolor{cPrompt}{HTML}{0072B2}  % prompt / context tokens
+\definecolor{cMine}{HTML}{009E73}  % my real answer (chosen)
+\definecolor{cModel}{HTML}{D55E00}  % the model's own answer (rejected)
+\definecolor{cRef}{HTML}{4F6C54}  % frozen reference model
+\definecolor{cPolicy}{HTML}{9E0200}  % the model being trained
+\definecolor{cAttn}{HTML}{3C93AC}  % attention
+\definecolor{cMLP}{HTML}{765AD4}  % MLP
+\definecolor{cProb}{HTML}{613897}  % probability / loss
+\definecolor{cInk}{HTML}{0B0B0B}
+\definecolor{cInkTwo}{HTML}{52514E}
+\definecolor{cMuted}{HTML}{898781}
+\definecolor{cAxis}{HTML}{C3C2B7}
+\definecolor{cSurface}{HTML}{FCFCFB}
+% Coloured math: \cm{cLoraA}{A} sets A in that colour (text or math mode).
+\providecommand{\cm}[2]{{\color{#1}#2}}
+% ---- the Final Pipeline: one meaning per colour in every equation and diagram
+\definecolor{cBrady}{HTML}{2A78D6}   % me and my models
+\definecolor{cWatson}{HTML}{EB6834}  % Prof. Watson and his models
+\definecolor{cHand}{HTML}{B07A00}    % the hand token
+\definecolor{cGen}{HTML}{765AD4}     % anything a model generated
+\definecolor{cFace}{HTML}{2E8396}    % the face code
+\definecolor{cNoise}{HTML}{6B6F76}   % noise
+% from above and unchanged: cMine (green) = what is real, cPolicy (red) = weights being trained,
+% cFrozen = frozen weights, cLoraA and cLoraB = the two LoRA matrices

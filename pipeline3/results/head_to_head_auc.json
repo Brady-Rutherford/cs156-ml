@@ -1,0 +1,44 @@
+[
+ {
+  "test": "Length alone",
+  "auc": 0.5925,
+  "low": 0.5408,
+  "high": 0.6469,
+  "ours": false
+ },
+ {
+  "test": "Length and seven surface features",
+  "auc": 0.7533,
+  "low": 0.7047,
+  "high": 0.7939,
+  "ours": false
+ },
+ {
+  "test": "Naive Bayes on words",
+  "auc": 0.9574,
+  "low": 0.9417,
+  "high": 0.9722,
+  "ours": false
+ },
+ {
+  "test": "Logistic regression on letters",
+  "auc": 0.9503,
+  "low": 0.9296,
+  "high": 0.9685,
+  "ours": false
+ },
+ {
+  "test": "Brady-GPT against Watson-GPT",
+  "auc": 0.9619,
+  "low": 0.9452,
+  "high": 0.9761,
+  "ours": true
+ },
+ {
+  "test": "The same, turns of equal length",
+  "auc": 0.9565,
+  "low": 0.9338,
+  "high": 0.9756,
+  "ours": true
+ }
+]

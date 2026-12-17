@@ -1,0 +1,64 @@
+# The invented session for the debate (wgdebate.py). Public: invented text, no class content.
+# Every field is editable. The prompts each model sees are built from these in exactly the layout
+# of its training prompts (wgformat.py), and the debate so far is the class so far.
+
+[session]
+# "auto": the course as it appears in Watson-GPT's own training headers, read on the pod and
+# never printed. Or write the course line here.
+course = "auto"
+title = "Wizards and magic in machine learning"
+activity = "Debate: is machine learning magic or engineering?"
+# Focused learning outcomes, as [tag, description] pairs (invented)
+los = [
+  ["#sufficientlyadvanced", "Distinguish what a model does from what it appears to do."],
+  ["#alchemy", "Explain why hyperparameter folklore works when it works, and when it stops working."],
+  ["#whoisthewizard", "Identify where the knowledge in a machine learning system lives: the data, the model or the engineer."],
+  ["#evidence", "Justify a claim about a model with an experiment rather than an anecdote."],
+]
+study_guide = """Any sufficiently advanced technology is indistinguishable from magic, or so the old \
+science fiction line goes. Is machine learning magic, or is it engineering? In 2017 a well known \
+conference talk argued that the field had become alchemy: methods that work without anyone being \
+able to say why, passed on as folklore about learning rates, batch sizes and initialisations. \
+Others answer that every spell in machine learning is just linear algebra, gradients and a lot \
+of data, and that calling it magic hides the engineering and the people behind the curtain. \
+Before class, decide where you stand. Who is the wizard: the model, the data, or the person who \
+tunes the hyperparameters at two in the morning? Bring one example of a model that looked like \
+magic and one experiment that would show whether it is."""
+brady_pcw = ""   # optional "My pre-class work:" line in Brady-GPT's prompt (its training prompts often have one)
+
+[debate]
+turns = 8                 # in total, both speakers, about 90 seconds of speech
+first_speaker = "watson"  # the professor opens
+opening = "so today we're doing something a little different."   # his first words, after the catchphrase
+min_words = 20            # per turn, spoken words
+max_words = 45
+max_new_tokens = 96       # per candidate; the turn is cut at its last full sentence under max_words
+candidates = 4            # sampled per round; the first one that passes every check is kept
+rounds = 3                # rounds of candidates before a turn is accepted with a flag
+temperature = 1.0         # Pipeline 2's final configuration
+top_p = 0.95
+brady_prompt = "full"     # "full": the class so far before the ask (Pipeline 2's final configuration); "window": exactly as trained
+debates = 12              # candidate debates, seeds seed .. seed+debates-1
+seed = 0
+
+[catchphrase]
+phrase = "Hey man,"
+# Where it is forced: "start" = the first words of his turn; "call_on" = his turn ends with a
+# sentence that starts with the phrase, which the model finishes (in his real turns the phrase is
+# almost always mid-turn, addressing a student); "none".
+opening = "start"         # his first turn
+later = "call_on"         # one later turn, the first after a student question or challenge
+call_on_words = 15        # the closing sentence's word limit
+challenge = "\\b(but|disagree|isn't|aren't|don't|why|how come|really|not sure|wrong|magic)\\b"
+
+[interrupt]
+# Second pass (--interrupts FILE): his turn is cut after sentence k and he yields with a short
+# call-on that the model writes after this prefix; the student answers next.
+call_on_prefix = "Yeah,"
+
+[scoring]
+# Declared criteria; a debate's score is the weighted sum (see wgdebate.score_debate).
+theme_words = ["magic", "magical", "wizard", "wizards", "spell", "spells", "alchemy", "engineering",
+               "engineer", "hyperparameter", "hyperparameters", "folklore", "technology", "black box",
+               "curtain", "experiment", "learning rate", "gradient", "gradients", "data"]
+weights = { balance = 1.0, on_topic = 1.0, responsive = 1.0, catchphrase = 1.0, failures = -0.5 }

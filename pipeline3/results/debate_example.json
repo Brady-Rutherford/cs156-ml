@@ -1,0 +1,61 @@
+{
+ "note": "Every word below was written by the two models or by me for the invented session; no class text.",
+ "session": {
+  "title": "Course synthesis: the best model we learned this semester",
+  "activity": "Debate: which model from this course is the best, and why?",
+  "study_guide": "This session looks back over the whole course. Unit 1, core mathematics: linear and logistic regression, decision trees, Naive Bayes, maximum likelihood, feed-forward neural networks, gradients and backpropagation, metrics and cross-validation. Unit 2, high-dimensional data: the bias-variance trade-off, basis functions, support vector machines and kernels, XGBoost, ridge and lasso, PCA, filters and convolutions, autoencoders, recurrent networks, transfer learning. Unit 3, generative models: hidden Markov models, attention, transformer-based large language models. Before class, pick the one model from this list that you would take to a desert island, and be ready to defend it: what does it do that the others cannot, where does it fail, and which model in the course is the most overrated?"
+ },
+ "turns": [
+  {
+   "line": 19,
+   "speaker": "brady",
+   "text": "Alright. I don't know. I'm just going off my memory from this class, so maybe it's wrong. But I think I said that neural networks are, like, the most robust thing that you could do, and that's why I chose it for a DM. And I... Sorry. That is why I chose it. So... Yeah."
+  },
+  {
+   "line": 20,
+   "speaker": "watson",
+   "text": "Oh, I I... I'm sorry. I'm not I'm not sure what robust means in the statistical model sense. Like, I'm only vaguely aware of that. I think that probably... So this might be going somewhere. It's... It's it's gonna depend on what exactly you mean by robustness in this situation. So I think you're... I... And this is totally fine. I get this a lot. I think you're mostly gonna..."
+  },
+  {
+   "line": 21,
+   "speaker": "brady",
+   "text": "I mean, just, like, based on... Or maybe it is just based on, like, the outputs, like, the y values, like the the predictions. If it can receive so much data and, like, use back propagation or forward propagation or whatever to train on so many different variables and have different outputs that kinda accounts for so much, that's why it's the best model ever because you're ready for any kind of data input you have."
+  },
+  {
+   "line": 22,
+   "speaker": "watson",
+   "text": "I disagree with that. What if... If I throw one datapoint at a neural network? Neural networks are not robust to outliers."
+  },
+  {
+   "line": 23,
+   "speaker": "brady",
+   "text": "I don't mean, like, outliers. Like, so many outliers because, obviously, neural networks will have so many more complexity than other models, but they can be... They have a lot of ability to take in different outliers and not have it massively affect the prediction."
+  }
+ ],
+ "candidates_for_line_23": [
+  {
+   "words": 73,
+   "engage": -0.0114,
+   "problem": null,
+   "chosen": null
+  },
+  {
+   "words": 17,
+   "engage": 0.0,
+   "problem": null,
+   "chosen": null
+  },
+  {
+   "words": 95,
+   "engage": 0.7917,
+   "problem": "too long",
+   "chosen": null
+  },
+  {
+   "words": 45,
+   "engage": 0.6184,
+   "problem": null,
+   "chosen": true
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "seconds": 513.84,
+ "lines": 34,
+ "words": 1910,
+ "words_by": {
+  "brady": 1002,
+  "watson": 908
+ },
+ "topics": 3,
+ "ended_naturally": 34,
+ "replies_sampled": 201,
+ "hand_raises_shown": 6,
+ "hand_raises_model_wanted": 12,
+ "professor_turns": 17,
+ "hands_at_s": [
+  127.34,
+  159.06,
+  223.81,
+  326.47,
+  381.34,
+  429.34
+ ],
+ "timeline": [
+  {
+   "speaker": "watson",
+   "start_s": 1.34,
+   "end_s": 46.58,
+   "topic": 1
+  },
+  {
+   "speaker": "brady",
+   "start_s": 47.18,
+   "end_s": 55.82,
+   "topic": 1
+  },
+  {
+   "speaker": "watson",
+   "start_s": 56.42,
+   "end_s": 64.1,
+   "topic": 1
+  },
+  {
+   "speaker": "brady",
+   "start_s": 64.7,
+   "end_s": 71.26,
+   "topic": 1
+  },
+  {
+   "speaker": "watson",
+   "start_s": 71.86,
+   "end_s": 80.66,
+   "topic": 1
+  },
+  {
+   "speaker": "brady",
+   "start_s": 81.26,
+   "end_s": 87.5,
+   "topic": 1
+  },
+  {
+   "speaker": "watson",
+   "start_s": 88.1,
+   "end_s": 94.82,
+   "topic": 1
+  },
+  {
+   "speaker": "brady",
+   "start_s": 95.42,
+   "end_s": 113.97,
+   "topic": 1
+  },
+  {
+   "speaker": "watson",
+   "start_s": 114.57,
+   "end_s": 130.4,
+   "topic": 1
+  },
+  {
+   "speaker": "brady",
+   "start_s": 131.0,
+   "end_s": 142.99,
+   "topic": 1
+  },
+  {
+   "speaker": "watson",
+   "start_s": 143.59,
+   "end_s": 160.06,
+   "topic": 1
+  },
+  {
+   "speaker": "brady",
+   "start_s": 160.66,
+   "end_s": 181.28,
+   "topic": 1
+  },
+  {
+   "speaker": "watson",
+   "start_s": 181.88,
+   "end_s": 201.54,
+   "topic": 2
+  },
+  {
+   "speaker": "brady",
+   "start_s": 202.14,
+   "end_s": 213.33,
+   "topic": 2
+  },
+  {
+   "speaker": "watson",
+   "start_s": 213.93,
+   "end_s": 224.81,
+   "topic": 2
+  },
+  {
+   "speaker": "brady",
+   "start_s": 225.41,
+   "end_s": 245.23,
+   "topic": 2
+  },
+  {
+   "speaker": "watson",
+   "start_s": 245.83,
+   "end_s": 251.75,
+   "topic": 2
+  },
+  {
+   "speaker": "brady",
+   "start_s": 252.35,
+   "end_s": 257.95,
+   "topic": 2
+  },
+  {
+   "speaker": "watson",
+   "start_s": 258.55,
+   "end_s": 267.03,
+   "topic": 2
+  },
+  {
+   "speaker": "brady",
+   "start_s": 267.63,
+   "end_s": 281.22,
+   "topic": 2
+  },
+  {
+   "speaker": "watson",
+   "start_s": 281.82,
+   "end_s": 301.33,
+   "topic": 2
+  },
+  {
+   "speaker": "brady",
+   "start_s": 301.93,
+   "end_s": 319.99,
+   "topic": 2
+  },
+  {
+   "speaker": "watson",
+   "start_s": 320.59,
+   "end_s": 327.47,
+   "topic": 2
+  },
+  {
+   "speaker": "brady",
+   "start_s": 328.07,
+   "end_s": 339.1,
+   "topic": 2
+  },
+  {
+   "speaker": "watson",
+   "start_s": 339.7,
+   "end_s": 355.53,
+   "topic": 3
+  },
+  {
+   "speaker": "brady",
+   "start_s": 356.13,
+   "end_s": 373.87,
+   "topic": 3
+  },
+  {
+   "speaker": "watson",
+   "start_s": 374.47,
+   "end_s": 394.13,
+   "topic": 3
+  },
+  {
+   "speaker": "brady",
+   "start_s": 394.73,
+   "end_s": 417.11,
+   "topic": 3
+  },
+  {
+   "speaker": "watson",
+   "start_s": 417.71,
+   "end_s": 438.17,
+   "topic": 3
+  },
+  {
+   "speaker": "brady",
+   "start_s": 438.77,
+   "end_s": 454.91,
+   "topic": 3
+  },
+  {
+   "speaker": "watson",
+   "start_s": 455.51,
+   "end_s": 467.19,
+   "topic": 3
+  },
+  {
+   "speaker": "brady",
+   "start_s": 467.79,
+   "end_s": 479.94,
+   "topic": 3
+  },
+  {
+   "speaker": "watson",
+   "start_s": 480.54,
+   "end_s": 496.37,
+   "topic": 3
+  },
+  {
+   "speaker": "brady",
+   "start_s": 496.97,
+   "end_s": 512.64,
+   "topic": 3
+  }
+ ]
+}

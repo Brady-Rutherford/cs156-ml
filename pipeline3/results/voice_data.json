@@ -1,0 +1,19 @@
+{
+ "brady": {
+  "train_minutes": 136.0,
+  "clips": 854,
+  "own_extra_recordings": 16,
+  "classes": 112
+ },
+ "watson": {
+  "train_minutes": 136.0,
+  "clips": 877,
+  "classes": 19
+ },
+ "lora_numbers_each": 18087936,
+ "model_numbers": 2290004544,
+ "rank": 32,
+ "alpha": 32,
+ "learning_rate": 0.0001,
+ "step_used": 650
+}

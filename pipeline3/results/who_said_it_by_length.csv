@@ -1,0 +1,31 @@
+comparison,answer_tokens,n_brady,n_watson,auc
+likelihood: brady_b vs watson_b,up to 32,178,177,0.6538
+likelihood: brady_b vs watson_b,33-64,125,106,0.8171
+likelihood: brady_b vs watson_b,65-128,146,126,0.9267
+likelihood: brady_b vs watson_b,129-256,166,270,0.9827
+likelihood: brady_b vs watson_b,over 256,60,128,0.9924
+likelihood: brady_b vs watson,up to 32,178,177,0.8222
+likelihood: brady_b vs watson,33-64,125,106,0.9374
+likelihood: brady_b vs watson,65-128,146,126,0.9748
+likelihood: brady_b vs watson,129-256,166,270,0.9936
+likelihood: brady_b vs watson,over 256,60,128,0.994
+likelihood: brady_a vs watson,up to 32,178,177,0.8699
+likelihood: brady_a vs watson,33-64,125,106,0.9675
+likelihood: brady_a vs watson,65-128,146,126,0.9884
+likelihood: brady_a vs watson,129-256,166,270,0.9982
+likelihood: brady_a vs watson,over 256,60,128,0.9996
+likelihood: brady_sft_b vs watson_b_sft,up to 32,178,177,0.6836
+likelihood: brady_sft_b vs watson_b_sft,33-64,125,106,0.8517
+likelihood: brady_sft_b vs watson_b_sft,65-128,146,126,0.9466
+likelihood: brady_sft_b vs watson_b_sft,129-256,166,270,0.9914
+likelihood: brady_sft_b vs watson_b_sft,over 256,60,128,0.9979
+likelihood: brady_sft_a vs watson_sft,up to 32,178,177,0.8754
+likelihood: brady_sft_a vs watson_sft,33-64,125,106,0.9682
+likelihood: brady_sft_a vs watson_sft,65-128,146,126,0.9892
+likelihood: brady_sft_a vs watson_sft,129-256,166,270,0.9983
+likelihood: brady_sft_a vs watson_sft,over 256,60,128,0.9996
+likelihood: brady_sft_b vs watson_sft,up to 32,178,177,0.8304
+likelihood: brady_sft_b vs watson_sft,33-64,125,106,0.9435
+likelihood: brady_sft_b vs watson_sft,65-128,146,126,0.9767
+likelihood: brady_sft_b vs watson_sft,129-256,166,270,0.9945
+likelihood: brady_sft_b vs watson_sft,over 256,60,128,0.9949

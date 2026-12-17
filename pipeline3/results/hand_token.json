@@ -1,0 +1,41 @@
+{
+ "classes": 90,
+ "moments": 126338,
+ "positives": 1891,
+ "train_classes": 320,
+ "val_classes": 36,
+ "trained_numbers": 39981057,
+ "lora_numbers": 39976960,
+ "loss_weights": {
+  "lm_weights": [
+   0.1,
+   0.1,
+   0.3,
+   1.0,
+   0.0,
+   1.0
+  ],
+  "lam_hand": 5.0,
+  "pos_weight": 4.0,
+  "lam_lm": 1.0
+ },
+ "steps": 557,
+ "minus_pipeline1": {
+  "mean": 0.009665008904867113,
+  "low": -0.0031981401907334285,
+  "high": 0.022800059112424758,
+  "share_above_0": 0.9295
+ },
+ "minus_frozen": {
+  "mean": 0.018938171455225992,
+  "low": 0.008839694850913755,
+  "high": 0.029586348365711425,
+  "share_above_0": 1.0
+ },
+ "both_minus_pipeline1": {
+  "mean": 0.015058771669866083,
+  "low": 0.002832824365806344,
+  "high": 0.02783345111812493,
+  "share_above_0": 0.992
+ }
+}

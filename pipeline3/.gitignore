@@ -1,0 +1,15 @@
+private/
+__pycache__/
+*.mp4
+*.wav
+*.ogg
+*.npy
+*.npz
+*.pt
+*.safetensors
+paper/eq/
+paper/*.aux
+paper/*.log
+.ipynb_checkpoints/
+# the short clips shown in the notebook (my own voice and face only)
+!media/*.mp4
