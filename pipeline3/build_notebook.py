@@ -24,7 +24,7 @@ between me and Prof. Watson in which the models write every reply and speak ever
 | 3. [The Watson Ego Ratatouille video]({D}1StEApifANBhr2gT-FnkkTSd-WZvLI0Xi) | last of all, a surprise for Prof. Watson |
 
 This notebook shows the models, one page each, next to their base rates. The math and the discussion
-are in the paper, `paper/paper.pdf`. It reads only saved results, so it runs in seconds with no GPU and no private data.
+are in the write-up, [**Replacing myself in class** (Google Docs)](https://docs.google.com/document/d/17ybPWHLjEEqpAh8SAPH6v86tr1i6VkuvKXqQV0Rww40/edit). It reads only saved results, so it runs in seconds with no GPU and no private data.
 
 **To hear the short clips,** open it in [nbviewer](https://nbviewer.org/github/Brady-Rutherford/cs156-ml/blob/main/pipeline3/final_pipeline.ipynb)
 or [Colab](https://colab.research.google.com/github/Brady-Rutherford/cs156-ml/blob/main/pipeline3/final_pipeline.ipynb): GitHub's own page shows
