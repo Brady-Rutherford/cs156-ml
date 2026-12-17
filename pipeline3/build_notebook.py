@@ -27,8 +27,8 @@ This notebook shows the models, one page each, next to their base rates. The mat
 are in the paper, `paper/paper.pdf`. It reads only saved results, so it runs in seconds with no GPU and no private data.
 
 **To hear the short clips,** open it in [nbviewer](https://nbviewer.org/github/Brady-Rutherford/cs156-ml/blob/main/pipeline3/final_pipeline.ipynb)
-or [Colab](https://colab.research.google.com/github/Brady-Rutherford/cs156-ml/blob/main/pipeline3/final_pipeline.ipynb): GitHub's preview shows
-the pictures and moving previews but may not play sound.
+or [Colab](https://colab.research.google.com/github/Brady-Rutherford/cs156-ml/blob/main/pipeline3/final_pipeline.ipynb): GitHub's own page shows
+the pictures and the moving previews, but no sound players.
 """)
 code("""
 import ast, base64, os, subprocess, sys, textwrap
@@ -135,7 +135,7 @@ speech and another on 136 minutes of Prof. Watson's. Each LoRA is 18 million tra
 """)
 code('core("voices/ft.py", "config", first="lambdas", last="lora")\npicture("math_voice")')
 code("charts.voices();")
-md("**Listen:** one sentence from a class none of the voice models trained on, four ways.")
+md("**Listen:** one sentence from a class none of the voice models trained on, four ways. ([Players missing? Open in nbviewer.](https://nbviewer.org/github/Brady-Rutherford/cs156-ml/blob/main/pipeline3/final_pipeline.ipynb))")
 code("""
 listen([("voice_real", "<b>me</b>, the real recording"),
         ("voice_untrained", "the <b>untrained</b> model, copying a clip of me"),
@@ -172,7 +172,7 @@ md("""
 | **Big tiles** | real footage | generated from the audio | LatentSync and GFPGAN, both pretrained |
 """)
 code('picture("math_face")')
-md("**Watch:** the same seconds of the debate, drawn by our PCA face (left) and by the pretrained lip-sync (right). The small player has the sound.")
+md("**Watch:** the same seconds of the debate, drawn by our PCA face (left) and by the pretrained lip-sync (right). The small player below has the sound. ([Missing? Open in nbviewer.](https://nbviewer.org/github/Brady-Rutherford/cs156-ml/blob/main/pipeline3/final_pipeline.ipynb))")
 code('watch("faces", 520)')
 md("""
 Our face is not lip-synced: its mouth moves when the person speaks and rests in pauses, but it does not form each sound.
