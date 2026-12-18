@@ -1,0 +1,10 @@
+model,label,loss_on_brady,perplexity_on_brady,answers_brady,loss_on_watson,perplexity_on_watson,turns_watson
+base,Pretrained (OLMo 3 7B),3.0553,21.23,675,2.8419,17.15,807
+brady_a,"Brady-GPT, own turns only",2.6461,14.1,675,2.7378,15.45,807
+brady_b,"Brady-GPT, final (with classmates)",2.6127,13.64,675,2.622,13.76,807
+brady_sft_a,"Brady-GPT own turns, before DPO",2.632,13.9,675,2.7173,15.14,807
+brady_sft_b,"Brady-GPT with classmates, before DPO",2.5999,13.46,675,2.6162,13.68,807
+watson,"Watson-GPT, own turns only",2.8665,17.58,675,2.4874,12.03,807
+watson_b,"Watson-GPT, with classmates",2.6553,14.23,675,2.4821,11.97,807
+watson_b_sft,"Watson-GPT with classmates, before DPO",2.6532,14.2,675,2.4689,11.81,807
+watson_sft,"Watson-GPT own turns, before DPO",2.8583,17.43,675,2.4836,11.98,807

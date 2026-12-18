@@ -1,0 +1,207 @@
+{
+ "arms": {
+  "A": {
+   "turn_mode": "capped"
+  },
+  "B": {
+   "turn_mode": "natural",
+   "engage": "none",
+   "pick": "first"
+  },
+  "C": {
+   "turn_mode": "natural",
+   "engage": "ask",
+   "pick": "first"
+  },
+  "D": {
+   "turn_mode": "natural",
+   "engage": "activity",
+   "pick": "first"
+  },
+  "E": {
+   "turn_mode": "natural",
+   "engage": "none",
+   "pick": "engage"
+  },
+  "F": {
+   "turn_mode": "natural",
+   "engage": "ask",
+   "pick": "engage"
+  },
+  "G": {
+   "turn_mode": "natural",
+   "engage": "readings",
+   "pick": "first"
+  }
+ },
+ "measures_doc": "Measures of one debate's turns, from the texts, so old and new candidates compare alike:\n      natural_end_share         turns that ended by themselves (None where not recorded)\n      continuation_start_share  turns (after the first, not prefilled at the start) that begin\n                                mid-sentence (mid_start)\n      engagement                mean engagement score against the other speaker's previous turn\n                                (default weights), over turns that have one\n      words_median, length_spread_iqr, words_min, words_max",
+ "engagement_doc": "Declared engagement score of a turn against the other speaker's last turn `prev` (and the\n    speaker's own previous turn `own`), with content words cw() (over 3 letters, not stop words):\n      uptake       share of cw(prev) that the turn takes up\n      question     if prev holds a question (its last sentence ending in \"?\"): share of that\n                   question's content words in the turn's first two sentences\n      answered     1 if a question was asked and the turn's first two sentences take up any of it\n      mid_start    1 if the turn begins mid-sentence (mid_start)\n      self_repeat  share of the turn's content words already in its own previous turn\n    score = w_uptake*uptake + w_question*question + w_answered*answered - w_mid*mid_start\n            - w_self*self_repeat (weights: ENGAGE_WEIGHTS, or the config's [engage.weights]).",
+ "table": {
+  "A brady_b-vs-watson": {
+   "arm": "A",
+   "settings": {
+    "turn_mode": "capped"
+   },
+   "debates": 2,
+   "turns": 24,
+   "turns_per_segment": 6.0,
+   "words_median": 52.5,
+   "words_min": 22,
+   "words_max": 60,
+   "words_median_watson": 50.5,
+   "words_median_brady": 56.0,
+   "natural_end_share": 0.20833333333333331,
+   "candidates_natural_end_share": null,
+   "continuation_start_share": 0.05,
+   "candidates_mid_start_share": null,
+   "engagement": -0.0699574146027847,
+   "on_topic_share": 0.625,
+   "instruction_leak_share": null,
+   "attempts_per_turn": 1.5833333333333333,
+   "flagged_turns": 0,
+   "watson_window_turns_mean": 4.583333333333333,
+   "professor_turns_over_ask_words": 0,
+   "seconds": 279.4
+  },
+  "B brady_b-vs-watson": {
+   "arm": "B",
+   "settings": {
+    "turn_mode": "natural",
+    "engage": "none",
+    "pick": "first"
+   },
+   "debates": 2,
+   "turns": 24,
+   "turns_per_segment": 6.0,
+   "words_median": 33.0,
+   "words_min": 2,
+   "words_max": 144,
+   "words_median_watson": 29.0,
+   "words_median_brady": 44.0,
+   "natural_end_share": 1.0,
+   "candidates_natural_end_share": 0.9568965517241379,
+   "continuation_start_share": 0.0,
+   "candidates_mid_start_share": 0.1206896551724138,
+   "engagement": 0.04887074089969985,
+   "on_topic_share": 0.5833333333333334,
+   "instruction_leak_share": null,
+   "attempts_per_turn": 4.958333333333333,
+   "flagged_turns": 1,
+   "watson_window_turns_mean": 4.333333333333333,
+   "professor_turns_over_ask_words": 0,
+   "seconds": 498.2
+  },
+  "C brady_b-vs-watson": {
+   "arm": "C",
+   "settings": {
+    "turn_mode": "natural",
+    "engage": "ask",
+    "pick": "first"
+   },
+   "debates": 2,
+   "turns": 24,
+   "turns_per_segment": 6.0,
+   "words_median": 77.0,
+   "words_min": 14,
+   "words_max": 208,
+   "words_median_watson": 93.5,
+   "words_median_brady": 58.0,
+   "natural_end_share": 1.0,
+   "candidates_natural_end_share": 0.9393939393939394,
+   "continuation_start_share": 0.0,
+   "candidates_mid_start_share": 0.06060606060606061,
+   "engagement": 0.04507096288521191,
+   "on_topic_share": 0.7916666666666666,
+   "instruction_leak_share": 0.045454545454545456,
+   "attempts_per_turn": 5.625,
+   "flagged_turns": 1,
+   "watson_window_turns_mean": 3.4166666666666665,
+   "professor_turns_over_ask_words": 1,
+   "seconds": 685.9
+  },
+  "D brady_b-vs-watson": {
+   "arm": "D",
+   "settings": {
+    "turn_mode": "natural",
+    "engage": "activity",
+    "pick": "first"
+   },
+   "debates": 2,
+   "turns": 24,
+   "turns_per_segment": 6.0,
+   "words_median": 27.0,
+   "words_min": 12,
+   "words_max": 107,
+   "words_median_watson": 40.0,
+   "words_median_brady": 24.5,
+   "natural_end_share": 1.0,
+   "candidates_natural_end_share": 0.9814814814814815,
+   "continuation_start_share": 0.0,
+   "candidates_mid_start_share": 0.09259259259259259,
+   "engagement": -0.05640654065576667,
+   "on_topic_share": 0.5833333333333334,
+   "instruction_leak_share": 0.0,
+   "attempts_per_turn": 4.625,
+   "flagged_turns": 0,
+   "watson_window_turns_mean": 4.75,
+   "professor_turns_over_ask_words": 0,
+   "seconds": 422.8
+  },
+  "E brady_b-vs-watson": {
+   "arm": "E",
+   "settings": {
+    "turn_mode": "natural",
+    "engage": "none",
+    "pick": "engage"
+   },
+   "debates": 2,
+   "turns": 24,
+   "turns_per_segment": 6.0,
+   "words_median": 51.5,
+   "words_min": 12,
+   "words_max": 145,
+   "words_median_watson": 45.5,
+   "words_median_brady": 60.0,
+   "natural_end_share": 1.0,
+   "candidates_natural_end_share": 0.9553571428571429,
+   "continuation_start_share": 0.0,
+   "candidates_mid_start_share": 0.125,
+   "engagement": 0.1487449102669738,
+   "on_topic_share": 0.7083333333333334,
+   "instruction_leak_share": null,
+   "attempts_per_turn": 4.791666666666667,
+   "flagged_turns": 0,
+   "watson_window_turns_mean": 3.8333333333333335,
+   "professor_turns_over_ask_words": 0,
+   "seconds": 461.5
+  },
+  "F brady_b-vs-watson": {
+   "arm": "F",
+   "settings": {
+    "turn_mode": "natural",
+    "engage": "ask",
+    "pick": "engage"
+   },
+   "debates": 2,
+   "turns": 24,
+   "turns_per_segment": 6.0,
+   "words_median": 63.5,
+   "words_min": 14,
+   "words_max": 229,
+   "words_median_watson": 62.5,
+   "words_median_brady": 73.0,
+   "natural_end_share": 1.0,
+   "candidates_natural_end_share": 0.9296875,
+   "continuation_start_share": 0.0,
+   "candidates_mid_start_share": 0.1015625,
+   "engagement": 0.05026825249819722,
+   "on_topic_share": 0.75,
+   "instruction_leak_share": 0.0,
+   "attempts_per_turn": 5.458333333333333,
+   "flagged_turns": 1,
+   "watson_window_turns_mean": 3.3333333333333335,
+   "professor_turns_over_ask_words": 1,
+   "seconds": 626.8
+  }
+ }
+}

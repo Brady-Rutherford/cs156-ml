@@ -1,0 +1,28 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,-5.6) rectangle (\figwidth,2.9);
+  \node[box=cMine,minimum width=1.9cm,minimum height=1.9cm,font=\footnotesize] (x) at (1.15,1.35) {\textbf{a frame $\cm{cMine}{x}$}\\[-1pt]96$\times$96$\times$3\\[-1pt]27{,}648 numbers};
+  \draw[draw=cPolicy,fill=cPolicy!9,line width=0.9pt] (3.1,2.3) -- (4.9,1.75) -- (4.9,0.95) -- (3.1,0.4) -- cycle;
+  \node[lab,text=cPolicy] at (4.0,1.35) {\textbf{encoder}};
+  \node[box=cFace,minimum width=0.5cm,minimum height=1.5cm] (z) at (6.1,1.35) {};
+  \node[lab,text=cFace] at (6.1,2.45) {code $\cm{cFace}{z}$: 512 numbers};
+  \draw[draw=cFace,fill=cFace!55,line width=0.7pt] (5.85,0.64) rectangle (6.35,0.95);
+  \node[lab,text=cFace,anchor=north] at (6.1,0.52) {the mouth's part};
+  \draw[draw=cPolicy,fill=cPolicy!9,line width=0.9pt] (7.3,1.75) -- (9.1,2.3) -- (9.1,0.4) -- (7.3,0.95) -- cycle;
+  \node[lab,text=cPolicy] at (8.2,1.35) {\textbf{decoder}};
+  \node[box=cGen,minimum width=1.9cm,minimum height=1.9cm,font=\footnotesize] (xh) at (11.05,1.35) {\textbf{the redrawn}\\[-1pt]\textbf{frame $\cm{cGen}{\hat x}$}};
+  \draw[flow] (x) -- (3.1,1.35); \draw[flow] (4.9,1.35) -- (z); \draw[flow] (z) -- (7.3,1.35); \draw[flow] (9.1,1.35) -- (xh);
+  \node[note,align=left,anchor=west] at (12.45,1.35) {PCA: both are one matrix\\[1pt]Networks: both are layers\\[1pt]with nonlinearities};
+  \node[anchor=north] at (0.5*\figwidth,-0.2) {$\displaystyle
+     \min\; \frac1N\sum_{n}\big\lVert \cm{cMine}{x_n} - \cm{cGen}{\hat x_n} \big\rVert^2,
+     \qquad \text{PCA: } \cm{cFace}{z} = \cm{cPolicy}{U}^{\top}(\cm{cMine}{x} - \mu),\quad \cm{cGen}{\hat x} = \mu + \cm{cPolicy}{U}\,\cm{cFace}{z},\quad U^{\top}U = I$};
+  \node[anchor=north,font=\footnotesize,text=cInk] at (0.5*\figwidth,-1.55) {To make the face talk, only the mouth's part of the code is changed, frame by frame:};
+  \node[anchor=north] at (0.5*\figwidth,-2.1) {$\displaystyle
+     \cm{cFace}{z_t} \;=\; \underbrace{\cm{cFace}{z^{\text{loop}}_t} - \cm{cFace}{P}\big(\cm{cFace}{z^{\text{loop}}_t} - \bar z\big)}_{\text{real head and blinks, mouth held still}}
+     \;+\; \underbrace{g_t}_{\substack{\text{is he}\\ \text{speaking?}}}\; \underbrace{\cm{cFace}{P}\,\cm{cMine}{m_t}}_{\text{real mouth motion}}$};
+  \node[anchor=north] at (0.5*\figwidth,-4.75) {%
+    \keyitem{cMine}{real}\quad \keyitem{cPolicy}{weights being trained}\quad \keyitem{cFace}{face code}\quad \keyitem{cGen}{what the model draws}};
+\end{tikzpicture}
+\end{document}

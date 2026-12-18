@@ -1,0 +1,37 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  card/.style={draw=#1,fill=#1!7,line width=0.8pt,rounded corners=3pt,align=left,font=\footnotesize,text=cInk,inner sep=6pt}]
+  \useasboundingbox (0,-6.5) rectangle (\figwidth,3.9);
+  \node[card=cInkTwo,text width=5.5cm,anchor=north west] (p) at (0,3.75) {%
+    \textbf{\color{cInk}What Brady-GPT reads before turn 24}\\[3pt]
+    {\ttfamily\scriptsize Answer as: Brady}\\[1pt]
+    {\color{cInkTwo}session}\; Course synthesis: the best model we learned this semester\\[1pt]
+    {\color{cInkTwo}activity}\; Debate: which model is the best, and why?\\[1pt]
+    {\color{cInkTwo}reading}\; the study guide\\[1pt]
+    {\color{cInkTwo}class so far}\; the 22 turns before\\[1pt]
+    {\color{cInkTwo}Professor}\; ``I disagree with that. [\,\ldots] If I throw one datapoint at a neural network? Neural networks are not robust to outliers.''};
+  \node[card=cBrady,text width=3.0cm,anchor=north west,align=center] (m) at (6.9,2.35) {\textbf{\color{cBrady}Brady-GPT}\\[2pt]writes four replies at temperature 1 and ends each one itself};
+  \node[card=cGen,text width=4.55cm,anchor=north west] (c) at (11.1,3.75) {%
+    \textbf{\color{cGen}Four replies}\hfill{\color{cInkTwo}words\quad score}\\[2pt]
+    reply 1\hfill 73\quad\;$-0.01$\\[0.5pt]
+    reply 2\hfill 17\quad\;\phantom{$-$}$0.00$\\[0.5pt]
+    reply 3\hfill 95\quad\;\phantom{$-$}$0.79$\\[0.5pt]
+    {\color{cInkTwo}\scriptsize\hspace*{1em}over the length limit}\\[0.5pt]
+    \textbf{\color{cGen}reply 4}\hfill\textbf{45}\quad\;\phantom{$-$}$\mathbf{0.62}$\\[0.5pt]
+    {\color{cGen}\scriptsize\hspace*{1em}kept: it answers him best}};
+  \node[card=cGen,text width=15.2cm,anchor=north west] (o) at (0,-1.75) {%
+    \textbf{\color{cGen}Turn 24, kept}\; ``I don't mean, like, outliers. Like, so many outliers because, obviously, neural networks will have so many more complexity than other models, but they can be\ldots{} They have a lot of ability to take in different outliers and not have it massively affect the prediction.''};
+  \draw[flow] (p.east |- m) -- (m.west); \draw[flow] (m.east) -- (c.west |- m);
+  \draw[flow] (c.south) -- (c.south |- o.north);
+  \draw[flow,dashed] (o.north -| 8.6,0) -- node[right,font=\scriptsize,text=cInkTwo,align=left]{becomes part of what\\[-1pt]Watson-GPT reads next} (m.south -| 8.6,0);
+  \node[anchor=north] at (0.5*\figwidth,-3.75) {$\displaystyle
+    \cm{cGen}{\hat y^{(k)}} \sim \cm{cBrady}{p_B}\big(\cdot \mid x,\, y_{1:n-1}\big),\; k = 1,\ldots,4
+    \qquad\quad
+    \cm{cGen}{y_n} = \arg\max_{k\ \text{allowed}}\ \mathrm{engage}\big(\cm{cGen}{\hat y^{(k)}},\, y_{n-1}\big)$};
+  \node[anchor=north,font=\footnotesize,text=cInk] at (0.5*\figwidth,-4.85) {For the professor's turns the same two lines run with $\cm{cWatson}{p_W}$. Given: the session I wrote, his first sentence on each topic, and two ``Hey man''s.};
+  \node[anchor=north] at (0.5*\figwidth,-5.55) {%
+    \keyitem{cInkTwo}{context}\quad \keyitem{cBrady}{my model}\quad \keyitem{cWatson}{his model}\quad \keyitem{cGen}{generated text}};
+\end{tikzpicture}
+\end{document}

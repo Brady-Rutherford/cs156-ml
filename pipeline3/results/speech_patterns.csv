@@ -1,0 +1,11 @@
+text,'I think' per 1000 words,'So at sentence start' per 1000 words,'like' per 1000 words,'yeah / yep' per 1000 words,answers,fillers_per_1000_words,first_person_plural_per_100_words,first_person_singular_per_100_words,hedges_per_1000_words,mean_words,median_words,questions_per_100_words
+"Brady, real test answers",5.364,10.855,47.515,6.107,675,5.437,1.758,3.041,11.127,81.751,59,1.12
+"Watson, real test turns",2.36,11.743,20.276,5.057,807,9.092,1.478,3.252,5.79,106.582,93,2.06
+brady_a on brady's prompts (own tag),6.692,11.051,48.852,5.835,675,4.614,1.628,3.366,11.652,81.243,67,1.207
+brady_a on watson's prompts (swapped tag),4.68,10.884,49.585,7.274,807,4.838,1.932,3.944,9.395,70.699,52,1.518
+brady_b on brady's prompts (own tag),5.889,11.4,49.672,6.079,675,4.886,1.788,3.045,11.874,78.231,66,1.242
+brady_b on watson's prompts (swapped tag),4.704,11.362,49.248,7.539,807,5.376,1.68,4.333,9.598,59.004,36,1.663
+watson on brady's prompts (swapped tag),2.011,14.184,20.234,3.966,675,8.81,1.917,3.581,5.538,81.052,61,2.071
+watson on watson's prompts (own tag),1.936,11.618,22.792,4.498,807,9.345,1.525,3.359,5.075,103.03,98,2.049
+watson_b on brady's prompts (swapped tag),6.147,11.679,31.643,7.499,675,7.72,1.832,3.735,11.359,60.256,38,1.581
+watson_b on watson's prompts (own tag),2.128,12.36,21.181,5.035,807,9.229,1.715,3.392,5.369,100.159,93,1.841

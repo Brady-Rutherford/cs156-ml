@@ -1,0 +1,12 @@
+voice,person,clips,sim_brady,sim_watson,wer
+Real recordings,brady,10,0.81619,0.08709999999999998,0.09128
+Real recordings,watson,10,0.08709,0.73685,0.12029999999999999
+"Base model, cloning from a clip",brady,8,0.716675,0.088475,0.0625
+"Base model, cloning from a clip",watson,8,-0.044875,0.5757125000000001,0.070275
+Fine-tuned (step 650),brady,8,0.7490375,0.07466249999999999,0.05515
+Fine-tuned (step 650),watson,8,0.013175000000000003,0.655425,0.0571875
+Second base model (Qwen3-TTS),brady,5,0.74198,0.05414,0.08757999999999999
+Second base model (Qwen3-TTS),watson,5,0.06108,0.63154,0.0839
+"Base model, long clip",watson,8,0.0680875,0.6990624999999999,0.07415
+"Fine-tuned, long clip",watson,8,0.08526249999999999,0.6917375,0.0668
+"Base model, long clip",brady,8,0.746625,0.1170375,0.065

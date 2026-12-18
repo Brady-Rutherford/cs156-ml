@@ -1,0 +1,30 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,-5.2) rectangle (\figwidth,3.3);
+  \node[note,anchor=west] at (0,3.0) {the class so far, as one stream of tokens ({\ttfamily ...} = two seconds in which nobody spoke)};
+  \foreach \x/\t/\c in {0.95/Professor:/cInkTwo,2.75/which/cInkTwo,4.05/model/cInkTwo,5.35/wins?/cInkTwo,6.55/\textellipsis/cInkTwo,7.55/\textellipsis/cInkTwo,8.75/Student:/cInkTwo,10.15/trees/cInkTwo,11.45/\textellipsis/cInkTwo}
+    \node[tok=\c] (t\x) at (\x,2.25) {\t};
+  \node[lab,text=cInkTwo] at (13.0,2.25) {$\cdots$};
+  \draw[draw=cPolicy,fill=cPolicy!9,line width=0.9pt,rounded corners=3pt] (0.1,0.55) rectangle (12.4,1.5);
+  \node[lab,text=cPolicy] at (6.25,1.02) {\textbf{OLMo 3 7B with LoRA}: each position reads everything before it and nothing after};
+  \foreach \x in {0.95,2.75,4.05,5.35,6.55,7.55,8.75,10.15,11.45} \draw[flow] (\x,1.93) -- (\x,1.55);
+  \foreach \x/\j/\p in {5.35/1/.02,7.55/2/.11,11.45/3/.04} {
+    \draw[flow,draw=cHand] (\x,0.5) -- (\x,-0.02);
+    \node[draw=cHand,fill=cHand!16,line width=0.8pt,rounded corners=2pt,font=\footnotesize,text=cInk,inner sep=3.4pt] at (\x,-0.3) {$\cm{cHand}{p_{\j}} = \p$}; }
+  \node[note,anchor=west,align=left] at (12.75,1.02) {39{,}976{,}960\\[-1pt]LoRA numbers};
+  \node[note,anchor=west,align=left,text=cHand] at (12.75,-0.3) {one new row:\\[-1pt]4{,}097 numbers};
+  \node[note,anchor=east,text=cHand] at (4.1,-0.3) {one answer every 2 seconds:};
+  \node[anchor=north] at (0.5*\figwidth,-1.05) {$\displaystyle
+     \cm{cHand}{p_j} = \sigma\big(\cm{cHand}{w}^{\top} h_j + \cm{cHand}{b}\big)
+     \qquad
+     \mathcal{L} \;=\; \underbrace{\frac{\sum_i \omega_i\, \mathrm{CE}_i}{\sum_i \omega_i}}_{\text{keep predicting the next word}}
+     \;+\; \lambda\; \underbrace{\frac{1}{M}\sum_{j=1}^{M} \mathrm{BCE}\big(\cm{cHand}{p_j},\, \cm{cMine}{y_j}\big)}_{\text{will my hand go up?}}$};
+  \node[anchor=north,font=\footnotesize,text=cInk,align=center] at (0.5*\figwidth,-3.2) {%
+     $\cm{cMine}{y_j} = 1$ if my hand really went up 2 to 15 seconds later, and a real raise counts 4 times \quad$\cdot$\quad $\lambda = 5$\\[2pt]
+     word weights $\omega$: me 1, classmates 0.3, the professor 0.1};
+  \node[anchor=north] at (0.5*\figwidth,-4.1) {%
+    \keyitem{cInkTwo}{the class}\quad \keyitem{cPolicy}{the model being trained}\quad \keyitem{cHand}{the hand token}\quad \keyitem{cMine}{what I really did}};
+\end{tikzpicture}
+\end{document}

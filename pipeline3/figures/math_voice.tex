@@ -1,0 +1,30 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,-5.0) rectangle (\figwidth,3.5);
+  \node[box=cInkTwo,minimum width=2.6cm,minimum height=0.95cm,font=\footnotesize] (txt) at (1.45,2.35) {\textbf{the text}\\[-1pt]``neural networks are''};
+  \node[box=cMine,minimum width=2.6cm,minimum height=0.95cm,font=\footnotesize] (ref) at (1.45,0.95) {\textbf{a real clip of me}\\[-1pt]sets the timbre};
+  \node[draw=cPolicy,fill=cPolicy!9,line width=0.9pt,rounded corners=3pt,minimum width=3.3cm,minimum height=2.4cm,align=center,font=\footnotesize,text=cInk] (lm) at (5.2,1.65) {\textbf{\color{cPolicy}language model}\\[1pt]reads the text and the\\[-1pt]speech so far, one step\\[-1pt]per 160 ms\\[3pt]{\color{cLoraB}+ LoRA}};
+  \node[draw=cPolicy,fill=cPolicy!9,line width=0.9pt,rounded corners=3pt,minimum width=3.6cm,minimum height=2.4cm,align=center,font=\footnotesize,text=cInk] (dit) at (9.6,1.65) {\textbf{\color{cPolicy}diffusion transformer}\\[1pt]turns \textcolor{cNoise}{noise} into the next\\[-1pt]160 ms of speech in\\[-1pt]10 small steps\\[3pt]{\color{cLoraB}+ LoRA}};
+  \node[box=cFrozen,minimum width=2.1cm,minimum height=0.95cm,font=\footnotesize] (vae) at (13.55,1.65) {\textbf{decoder}\\[-1pt]latents to 48 kHz};
+  \draw[flow] (txt.east) -- (lm.west |- txt.east);
+  \draw[flow] (ref.east) -- (lm.west |- ref.east);
+  \draw[flow] (lm) -- node[above,font=\footnotesize]{$c$} (dit);
+  \draw[flow] (dit) -- node[above,font=\footnotesize]{$\cm{cGen}{z}$} (vae);
+  \draw[flow] (vae.east) -- ++(0.55,0);
+  \draw[draw=cGen,line width=0.9pt] plot[smooth,domain=0:0.95,samples=40] (\x+15.2,{1.65+0.32*sin(\x*1900)*sin(\x*189)});
+  \draw[flow,dashed] (dit.north) -- ++(0,0.42) -| node[pos=0.25,above,font=\scriptsize,text=cInkTwo]{what was just said goes back in} (lm.north);
+  \node[anchor=north] at (0.5*\figwidth,-0.05) {$\displaystyle
+     z_t = (1-t)\,\cm{cMine}{z_0} + t\,\cm{cNoise}{\epsilon}
+     \qquad
+     \mathcal{L}_{\text{voice}} = \mathbb{E}_{t,\epsilon}\Big[\big\lVert \cm{cPolicy}{v_\theta}(z_t, t, c) - (\cm{cNoise}{\epsilon} - \cm{cMine}{z_0}) \big\rVert^2\Big] + \mathcal{L}_{\text{stop}}$};
+  \node[anchor=north,font=\footnotesize,text=cInk,align=center] at (0.5*\figwidth,-1.5) {%
+     $\cm{cMine}{z_0}$ is 160 ms of my real speech. The model sees it mixed with noise and learns the direction $\cm{cNoise}{\epsilon} - \cm{cMine}{z_0}$ between the two;\\[1pt]
+     to speak, it starts from pure noise ($t = 1$) and walks that direction back to $t = 0$.};
+  \node[anchor=north] at (0.5*\figwidth,-2.6) {$\displaystyle h = \cm{cFrozen}{W} x + \tfrac{\alpha}{r}\,\cm{cLoraB}{B\,A}\, x
+     \qquad r = \alpha = 32 \qquad 18{,}087{,}936 \text{ trained numbers per voice} = 0.8\% \text{ of } 2.29 \text{ billion}$};
+  \node[anchor=north] at (0.5*\figwidth,-3.75) {%
+    \keyitem{cInk}{text}\quad \keyitem{cMine}{real speech}\quad \keyitem{cNoise}{noise}\quad \keyitem{cPolicy}{model being trained}\quad \keyitem{cLoraB}{LoRA}\quad \keyitem{cGen}{generated speech}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+test,comparison,auc,ci_low,ci_high,n_brady,n_watson,classes,balanced_accuracy
+full text,"likelihood: brady_b vs watson_b, prompts as written",0.8553,0.8172,0.8842,675,807,92,0.8044
+full text,"likelihood: brady_b vs watson_b, each model under its own tag",0.9246,0.8983,0.9431,675,807,92,0.8763
+full text,"likelihood: brady_b vs watson, prompts as written",0.9371,0.91,0.9602,675,807,92,0.8975
+full text,"likelihood: brady_b vs watson, each model under its own tag",0.9535,0.9315,0.9711,675,807,92,0.9127
+full text,"likelihood: brady_a vs watson, prompts as written",0.9619,0.9452,0.9761,675,807,92,0.9201
+full text,"likelihood: brady_a vs watson, each model under its own tag",0.9627,0.9457,0.9766,675,807,92,0.9221
+full text,"likelihood: brady_sft_b vs watson_b_sft, prompts as written",0.8801,0.8452,0.9063,675,807,92,0.8315
+full text,"likelihood: brady_sft_b vs watson_b_sft, each model under its own tag",0.9316,0.9068,0.9501,675,807,92,0.8851
+full text,"likelihood: brady_sft_a vs watson_sft, prompts as written",0.9635,0.9474,0.977,675,807,92,0.9233
+full text,"likelihood: brady_sft_a vs watson_sft, each model under its own tag",0.9641,0.9478,0.9779,675,807,92,0.9234
+full text,"likelihood: brady_sft_b vs watson_sft, prompts as written",0.9419,0.9162,0.9638,675,807,92,0.9017
+full text,"likelihood: brady_sft_b vs watson_sft, each model under its own tag",0.9547,0.933,0.9726,675,807,92,0.9123
+full text,words: naive_bayes_words,0.9574,0.9417,0.9722,675,807,92,0.8892
+full text,words: logistic_char_ngrams,0.9503,0.9296,0.9685,675,807,92,0.8944
+simple features,"tokens, raw (shorter says Brady)",0.5921,0.5402,0.6463,675,807,92,
+simple features,"words, raw (shorter says Brady)",0.5925,0.5408,0.6469,675,807,92,
+simple features,"length only, fitted (log words)",0.5925,0.5408,0.6469,675,807,92,
+simple features,"surface features, fitted",0.7533,0.7047,0.7939,675,807,92,
+length-matched turns,likelihood: brady_b vs watson_b,0.8405,0.7863,0.8758,635,635,92,
+stratified by length,likelihood: brady_b vs watson_b,0.8659,,,,,,
+length-matched turns,likelihood: brady_b vs watson,0.9266,0.8879,0.9562,635,635,92,
+stratified by length,likelihood: brady_b vs watson,0.9375,,,,,,
+length-matched turns,likelihood: brady_a vs watson,0.9565,0.9338,0.9756,635,635,92,
+stratified by length,likelihood: brady_a vs watson,0.9583,,,,,,
+length-matched turns,likelihood: brady_sft_b vs watson_b_sft,0.8657,0.8169,0.8978,635,635,92,
+stratified by length,likelihood: brady_sft_b vs watson_b_sft,0.8848,,,,,,
+length-matched turns,likelihood: brady_sft_a vs watson_sft,0.9581,0.9364,0.9764,635,635,92,
+stratified by length,likelihood: brady_sft_a vs watson_sft,0.96,,,,,,
+length-matched turns,likelihood: brady_sft_b vs watson_sft,0.9322,0.8957,0.9597,635,635,92,
+stratified by length,likelihood: brady_sft_b vs watson_sft,0.9412,,,,,,

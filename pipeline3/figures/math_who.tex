@@ -1,0 +1,22 @@
+\documentclass[border=5pt]{standalone}
+\input{mathstyle.tex}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \useasboundingbox (0,-3.5) rectangle (\figwidth,2.5);
+  \node[box=cMine,minimum width=4.1cm,minimum height=1.15cm,font=\footnotesize] (y) at (2.2,0.85) {\textbf{a held-out turn $\cm{cMine}{y}$}\\[-1pt]mine or his?};
+  \node[box=cBrady,minimum width=3.4cm,minimum height=0.95cm,font=\footnotesize] (b) at (7.6,1.65) {\textbf{Brady-GPT}};
+  \node[box=cWatson,minimum width=3.4cm,minimum height=0.95cm,font=\footnotesize] (w) at (7.6,0.05) {\textbf{Watson-GPT}};
+  \node[lab,text=cBrady] (lb) at (11.3,1.65) {$\log \cm{cBrady}{p_B}(\cm{cMine}{y} \mid x)$};
+  \node[lab,text=cWatson] (lw) at (11.3,0.05) {$\log \cm{cWatson}{p_W}(\cm{cMine}{y} \mid x)$};
+  \node[circle,draw=cInkTwo,line width=0.7pt,inner sep=2pt] (m) at (13.5,0.85) {$-$};
+  \node[lab,align=left,anchor=west] at (14.05,0.85) {$s > 0$: me\\$s < 0$: him};
+  \draw[flow] (y.east) -- ++(0.6,0) |- (b.west);
+  \draw[flow] (y.east) -- ++(0.6,0) |- (w.west);
+  \draw[flow] (b) -- (lb); \draw[flow] (w) -- (lw);
+  \draw[flow] (lb.east) -| (m.north); \draw[flow] (lw.east) -| (m.south);
+  \node[anchor=north] at (0.5*\figwidth,-0.95) {$\displaystyle
+    s(\cm{cMine}{y}) \;=\; \frac{1}{T}\sum_{t=1}^{T}\Big[\log \cm{cBrady}{p_B}(\cm{cMine}{y_t} \mid x, \cm{cMine}{y_{<t}}) \;-\; \log \cm{cWatson}{p_W}(\cm{cMine}{y_t} \mid x, \cm{cMine}{y_{<t}})\Big]$};
+  \node[anchor=north] at (0.5*\figwidth,-2.6) {%
+    \keyitem{cMine}{what was really said}\quad \keyitem{cBrady}{my model}\quad \keyitem{cWatson}{his model}};
+\end{tikzpicture}
+\end{document}

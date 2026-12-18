@@ -1,0 +1,94 @@
+{
+ "trained_on_real_turns": {
+  "brady": 1886,
+  "watson": 1759
+ },
+ "real_test_turns": {
+  "brady": 675,
+  "watson": 807
+ },
+ "logistic_char_ngrams": {
+  "real_test": {
+   "auc": 0.9517279361145533,
+   "accuracy": 0.8967611336032388
+  },
+  "debate_in_the_video": {
+   "turns": 34,
+   "auc": 0.903114186851211,
+   "right": 29,
+   "accuracy": 0.8529411764705882,
+   "accuracy_brady": 0.7647058823529411,
+   "accuracy_watson": 0.9411764705882353
+  },
+  "all_16_natural_debates": {
+   "turns": 566,
+   "auc": 0.8882493226285757,
+   "right": 464,
+   "accuracy": 0.8197879858657244,
+   "accuracy_brady": 0.8091872791519434,
+   "accuracy_watson": 0.8303886925795053
+  },
+  "early_debates_our_models": {
+   "turns": 96,
+   "auc": 0.8758680555555556,
+   "right": 78,
+   "accuracy": 0.8125,
+   "accuracy_brady": 0.9166666666666666,
+   "accuracy_watson": 0.7083333333333334
+  },
+  "pretrained_control_debates": {
+   "turns": 96,
+   "auc": 0.591796875,
+   "right": 52,
+   "accuracy": 0.5416666666666666,
+   "accuracy_brady": 0.7291666666666666,
+   "accuracy_watson": 0.3541666666666667
+  }
+ },
+ "naive_bayes_words": {
+  "real_test": {
+   "auc": 0.9572610032585249,
+   "accuracy": 0.8913630229419703
+  },
+  "debate_in_the_video": {
+   "turns": 34,
+   "auc": 0.9446366782006921,
+   "right": 29,
+   "accuracy": 0.8529411764705882,
+   "accuracy_brady": 0.8235294117647058,
+   "accuracy_watson": 0.8823529411764706
+  },
+  "all_16_natural_debates": {
+   "turns": 566,
+   "auc": 0.8976825781318284,
+   "right": 464,
+   "accuracy": 0.8197879858657244,
+   "accuracy_brady": 0.7879858657243817,
+   "accuracy_watson": 0.8515901060070671
+  },
+  "early_debates_our_models": {
+   "turns": 96,
+   "auc": 0.87890625,
+   "right": 77,
+   "accuracy": 0.8020833333333334,
+   "accuracy_brady": 0.8333333333333334,
+   "accuracy_watson": 0.7708333333333334
+  },
+  "pretrained_control_debates": {
+   "turns": 96,
+   "auc": 0.5015190972222223,
+   "right": 49,
+   "accuracy": 0.5104166666666666,
+   "accuracy_brady": 0.625,
+   "accuracy_watson": 0.3958333333333333
+  }
+ },
+ "voice_of_each_line": {
+  "lines": 34,
+  "right": 34,
+  "brady_lines_to_brady": 0.9593591690063477,
+  "brady_lines_to_watson": 0.791316831813139,
+  "watson_lines_to_brady": 0.7590634577414569,
+  "watson_lines_to_watson": 0.9606315528645235
+ }
+}
